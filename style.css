@@ -603,9 +603,7 @@ footer strong{color:#fff;font-family:'Space Grotesk',sans-serif;letter-spacing:1
 .to-top.show{opacity:1;visibility:visible;transform:none}
 
 /* ---------- Bloom-in on scroll ---------- */
-.js .section-heading:not(.bloomed),.js .card:not(.bloomed),.js .chips:not(.bloomed),.js .search:not(.bloomed),
-.js .stage:not(.bloomed),.js .practice:not(.bloomed),.js .tl-legend:not(.bloomed),.js .sub-head:not(.bloomed),
-.js .gloss-grid:not(.bloomed){opacity:0}
+.js .pre-bloom:not(.bloomed){opacity:0}
 .js .bloomed{animation:bloomIn 1s var(--ease) backwards;animation-delay:var(--d,0ms)}
 .js .card.bloomed{animation:bloomIn 1s var(--ease) backwards,glowBurst 1.7s ease-out backwards;animation-delay:var(--d,0ms),var(--d,0ms)}
 .js .wv.win.bloomed{
@@ -889,6 +887,6 @@ footer strong{color:#fff;font-family:'Space Grotesk',sans-serif;letter-spacing:1
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
-  .js .section-heading,.js .card,.js .chips,.js .search,.js .stage,.js .practice,.js .tl-legend,.js .sub-head,.js .gloss-grid{opacity:1 !important}
+  .js .pre-bloom{opacity:1 !important}
   .ring{display:none}
 }

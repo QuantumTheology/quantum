@@ -1,236 +1,568 @@
-/* Arena data: fallacy quiz, accuracy check, boss battles, memory verses. */
+/* The Training Arena: ten activities, XP, streaks and badges. */
 (function () {
-  var Q = window.QT = window.QT || {};
+  "use strict";
+  var Q = window.QT;
+  var stage = document.getElementById("arenaStage"), tabs = document.getElementById("arenaTabs"), stats = document.getElementById("arenaStats");
+  if (!Q || !stage || !tabs || !Q.qa) return;
 
-  /* Fallacy Spotter: [what the opponent says, the fallacy, why] */
-  Q.fallacyPool = [
-    "Genetic Fallacy", "Straw Man", "Special Pleading", "Begging the Question", "Ad Hominem", "False Dilemma",
-    "Equivocation", "Red Herring", "Self-Refutation", "Appeal to Popularity", "Argument from Ignorance",
-    "Moving the Goalposts", "Category Error", "Hasty Generalization", "Appeal to Authority", "Tu Quoque",
-    "Slippery Slope", "Post Hoc (False Cause)", "Non Sequitur", "Presentism", "Stolen Concept", "Scientism",
-    "False Equivalence", "Invincible Ignorance", "Proof-Texting", "Guilt by Association", "Appeal to Ridicule",
-    "Chronological Snobbery", "Argument from Personal Incredulity", "Burden-Shifting"
-  ];
-  Q.fallacyDefs = {
-    "Genetic Fallacy": "Judging a claim by where it came from instead of whether it's true.",
-    "Straw Man": "Attacking a distorted version of the other person's view.",
-    "Special Pleading": "Applying a rule to others but exempting yourself without a good reason.",
-    "Begging the Question": "Assuming the conclusion you're trying to prove.",
-    "Ad Hominem": "Attacking the person instead of the argument.",
-    "False Dilemma": "Pretending there are only two options when there are more.",
-    "Equivocation": "Switching the meaning of a word in the middle of an argument.",
-    "Red Herring": "Changing the subject to something irrelevant.",
-    "Self-Refutation": "A claim that defeats itself, like “there is no truth.”",
-    "Appeal to Popularity": "Saying something is true because many people believe it.",
-    "Argument from Ignorance": "Saying something is true because it hasn't been disproved (or false because it hasn't been proved).",
-    "Moving the Goalposts": "Changing the standard of proof after it has been met.",
-    "Category Error": "Treating something as if it belonged to a category it doesn't.",
-    "Hasty Generalization": "Drawing a broad conclusion from too few examples.",
-    "Appeal to Authority": "Saying something is true only because an authority said it.",
-    "Tu Quoque": "“You too!”: dodging a criticism by pointing at the critic.",
-    "Slippery Slope": "Claiming a small step will inevitably lead to a terrible end, without showing why.",
-    "Post Hoc (False Cause)": "Assuming that because B followed A, A caused B.",
-    "Non Sequitur": "A conclusion that doesn't follow from the premises.",
-    "Presentism": "Judging the past by modern standards without understanding its context.",
-    "Stolen Concept": "Using an idea while denying what it depends on.",
-    "Scientism": "The self-refuting claim that only science can tell us what's true.",
-    "False Equivalence": "Treating two different things as the same.",
-    "Invincible Ignorance": "Refusing to accept any evidence no matter how strong.",
-    "Proof-Texting": "Quoting a verse out of its context to make it say something it doesn't.",
-    "Guilt by Association": "Rejecting a claim because of who else believes it.",
-    "Appeal to Ridicule": "Mocking a view instead of answering it.",
-    "Chronological Snobbery": "Assuming something is wrong because it's old.",
-    "Argument from Personal Incredulity": "“I can't imagine it, so it's false.”",
-    "Burden-Shifting": "Making a claim and then demanding that others disprove it."
-  };
-  Q.fallacyQuiz = [
-    ["“You only believe in God because your parents raised you that way.”", "Genetic Fallacy", "How you got a belief doesn't decide whether it's true. By that logic atheists are atheists because of how they were raised."],
-    ["“Richard Dawkins says religion is a delusion, so it is.”", "Appeal to Authority", "An expert's opinion isn't an argument. What are his reasons, and are they good?"],
-    ["“You can't prove God doesn't exist, so He must exist.”", "Argument from Ignorance", "Lack of disproof isn't proof. (Don't use this one yourself.)"],
-    ["“Either God stops all evil, or He doesn't exist.”", "False Dilemma", "There's a third option: God has morally good reasons for allowing evil and has acted to defeat it."],
-    ["“Christians are hypocrites, so Christianity is false.”", "Ad Hominem", "People failing their teacher doesn't show the teaching is wrong."],
-    ["“If everything needs a cause, then God needs a cause.”", "Straw Man", "Nobody argued that everything needs a cause, only things that begin to exist."],
-    ["“Hitler was a Christian, so look what Christianity produces.”", "Guilt by Association", "Even if a bad person used a label, that doesn't test the claim. And Hitler's actions contradict Jesus."],
-    ["“I accept an invisible multiverse, but an invisible God? That's silly.”", "Special Pleading", "Both are unobserved. You can't accept one and reject the other with no consistent reason."],
-    ["“I can't believe a good God would allow this, so there is no God.”", "Argument from Personal Incredulity", "Not being able to imagine a reason isn't proof there isn't one."],
-    ["“Only what science can measure is real.”", "Scientism", "That claim can't be measured by science, so it defeats itself."],
-    ["“There's no absolute truth.”", "Self-Refutation", "Is that statement absolutely true? If yes, it's false. If no, why believe it?"],
-    ["“How can God be good when the Old Testament God killed people? (Also, there's no objective morality.)”", "Stolen Concept", "Using “evil” while denying the standard that makes something evil."],
-    ["“The Bible says the earth is flat.”", "Straw Man", "Isaiah 40:22 says “circle of the earth,” and “four corners” is an idiom. That isn't what the Bible teaches."],
-    ["“You don't believe in Zeus, so you're a hypocrite for believing in Jesus.”", "False Equivalence", "Zeus has no historical evidence or philosophical case. They aren't the same kind of claim."],
-    ["“Most people in my country don't go to church, so Christianity must be false.”", "Appeal to Popularity", "Truth isn't decided by a poll, and the first Christians were a small minority."],
-    ["“If prayer worked, hospitals would be empty.”", "Straw Man", "Christians don't claim prayer guarantees outcomes. It's a relationship with a Person, not a vending machine."],
-    ["“Your argument is 2,000 years old, so it's wrong.”", "Chronological Snobbery", "Age doesn't determine truth, whether it's Euclid or the Gospels."],
-    ["“I prayed once for something and nothing happened, so God isn't real.”", "Hasty Generalization", "One unanswered prayer isn't enough data to conclude anything."],
-    ["“After the church grew, the Roman Empire fell. Christianity destroyed Rome.”", "Post Hoc (False Cause)", "Rome fell for many reasons, and happening later doesn't mean caused by."],
-    ["“Science will explain the origin of life someday, so I don't need to explain it now.”", "Argument from Ignorance", "A promise of a future explanation isn't an explanation. It's a hope."],
-    ["“The Gospels were written by Christians, so you can't trust them.”", "Genetic Fallacy", "Who wrote something doesn't decide whether it's true. Test the claims."],
-    ["“You think God is real? Then so is the Flying Spaghetti Monster.”", "False Equivalence", "A noodle monster isn't claimed to be a necessary, uncaused mind, and nobody gives evidence for him."],
-    ["“If God created everything, He created evil, so He's evil.”", "Equivocation", "Evil is a corruption of good, not a created thing. “Everything” means things, not privations."],
-    ["“Why criticize atheists? Christians had the Crusades!”", "Tu Quoque", "Pointing out someone else's faults doesn't answer the argument."],
-    ["“Atheism is just a lack of belief.” (while arguing that God is impossible)", "Moving the Goalposts", "When asked for evidence, the claim shrinks to “no belief.” When arguing, it's a position again."],
-    ["“A little religion leads to extremism, then violence. Ban it all.”", "Slippery Slope", "You haven't shown that step A leads to step Z."],
-    ["“Either accept evolution or believe the earth is 6,000 years old. Nothing else.”", "False Dilemma", "Christians hold many views of Genesis, and evolution isn't the only question."],
-    ["“Even if you showed me evidence, I wouldn't believe it.”", "Invincible Ignorance", "A closed mind isn't a counter-argument."],
-    ["“Your God is just a magic sky wizard.”", "Appeal to Ridicule", "Mockery isn't an answer. The case is the beginning, tuning, code and resurrection."],
-    ["“Psalm 14:1 says ‘There is no God,’ so the Bible admits it.” (a skeptic's quote)", "Proof-Texting", "The verse says the fool says it in his heart."],
-    ["“The Bible allows slavery, so I won't listen to it on morality.”", "Presentism", "Judge the text in its context, and look at what it actually regulates and what its message did."],
-    ["“The burden of proof is on you, not me.”", "Burden-Shifting", "Anyone who claims “the universe is eternal” or “life came from non-life” has a burden too."],
-    ["“Everything we know comes from the senses, and it's all unreliable. So Christianity is false.”", "Non Sequitur", "Even if true, it wouldn't single out Christianity."],
-    ["You ask about the beginning of the universe. “But what about the Crusades?”", "Red Herring", "The Crusades are a separate topic. Come back to the question that was asked."],
-    ["“God can't exist because I've never seen Him.”", "Argument from Personal Incredulity", "You haven't seen gravity or logic either. Not seeing isn't disproof."],
-    ["“My honest doubts mean Christians are intellectually dishonest.”", "Ad Hominem", "Disagreeing doesn't make someone dishonest."],
-    ["“The earliest copies of the Gospels aren't original, so we can't know anything.”", "Non Sequitur", "Not having the originals is true of all ancient history. We use many copies to recover the text."],
-    ["“Richard Carrier says Jesus didn't exist, so he didn't.”", "Appeal to Authority", "One fringe authority isn't a consensus. Most historians, believers or not, say Jesus existed."]
-  ];
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function plain(h) { var d = document.createElement("div"); d.innerHTML = h; return d.textContent; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pick(a, n) { return shuffle(a).slice(0, n); }
+  function seedRand(str) {
+    var h = 1779033703 ^ str.length;
+    for (var i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    return function () {
+      h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16;
+      return (h >>> 0) / 4294967296;
+    };
+  }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function award(n, k) { return Q.award ? Q.award(n, k) : null; }
+  var timers = [];
+  function clearTimers() { timers.forEach(function (t) { clearInterval(t); clearTimeout(t); }); timers = []; }
+  function panel(html) { var c = el("article", "card arena-card bloomed", html); return c; }
+  function enhance(node) { if (Q.enhance) Q.enhance(node); }
 
-  /* Accuracy check: [claim, verdict (safe|soften|wrong), why / how to say it] */
-  Q.accuracy = [
-    ["The BGV theorem shows any universe that has on average been expanding has a past boundary.", "safe", "Correct and precise. Say “average expansion” so no one can say you overreached."],
-    ["The BGV theorem proves the universe came from nothing.", "wrong", "BGV says nothing about “from nothing.” It shows a past boundary for universes with average expansion."],
-    ["The first living cell had 3.2 billion DNA letters.", "wrong", "That's the human genome. The smallest synthetic cell (JCVI-syn3.0) has about 531,000 letters and 473 genes."],
-    ["The smallest synthetic cell needs about 531,000 letters of DNA and 473 genes.", "safe", "Correct (Hutchison et al., Science 2016)."],
-    ["The 2nd Law of Thermodynamics disproves evolution.", "wrong", "Earth is an open system. Use the 2nd Law only for the universe as a whole (heat death in an eternal past)."],
-    ["Bart Ehrman admits the tomb was empty.", "wrong", "He concedes the crucifixion, the disciples' belief that they saw Jesus, and the conversions of Paul and James. He doesn't concede the empty tomb."],
-    ["Bart Ehrman accepts that Jesus was crucified and that the disciples sincerely believed they saw him alive.", "safe", "Correct. Both are in his own books."],
-    ["All twelve apostles were martyred for their faith.", "soften", "Only a few deaths are well-attested (James, Peter, Paul; plus James the brother of Jesus). Say “several, including James and Peter and Paul.”"],
-    ["Jesus fulfilled over 300 prophecies.", "soften", "That number is inflated. Use the 5–6 strongest: Isaiah 53, Psalm 22, Micah 5:2, Zechariah 12:10, Daniel 9."],
-    ["The Dead Sea Scrolls prove the New Testament is reliable.", "wrong", "They contain Old Testament books, not the New Testament. They show how accurately Scripture was copied."],
-    ["The Great Isaiah Scroll (about 125 BC) contains Isaiah 53.", "safe", "Correct. It predates Jesus by about a century."],
-    ["Gödel's theorems prove God exists.", "wrong", "They show limits on formal systems. They don't prove God, so don't use them that way."],
-    ["Fine-tuning proves God exists.", "soften", "Say “design is the best explanation of fine-tuning.” Some physicists dispute the probabilities."],
-    ["Atheists can't be moral.", "wrong", "They can. The argument is about what grounds morality, not who can act well."],
-    ["Atheism can't ground objective morality, even though atheists can be good people.", "safe", "That's the accurate version of Axiom 9."],
-    ["Science has proven the universe had a beginning.", "soften", "Say “the best evidence and the BGV theorem point to a beginning.” Don't say “proven.”"],
-    ["The Council of Nicaea decided which books are in the Bible.", "wrong", "Nicaea (AD 325) never discussed the canon."],
-    ["Most scholars date the Gospel of Thomas to the second century.", "safe", "Correct. It's a Gnostic-era text, not an eyewitness one."],
-    ["With 5,800 manuscripts, every verse in the New Testament is certain.", "soften", "The text is extremely well preserved, but Mark 16:9–20 and John 7:53–8:11 are disputed. Be upfront about them."],
-    ["Hitler was an atheist.", "soften", "His private views were hostile to Christianity, but it's more accurate to say he used religious language politically and wasn't a Christian disciple."],
-    ["Stalin and Mao killed millions, so atheism is false.", "wrong", "That's a Non Sequitur. Bad actors don't disprove a view. Show that the worldview can't ground morality instead."],
-    ["Quantum mechanics proves consciousness creates reality.", "wrong", "“Observer” in physics means any interaction. Don't build your case on this."],
-    ["Muhammad tried to commit suicide (Bukhari 6982).", "soften", "The report says he was despondent and thought of it, and Muslims note that part is a later addition by al-Zuhri. Present it carefully."],
-    ["Most historians accept that Jesus was crucified under Pontius Pilate.", "safe", "Correct, including skeptics like Crossan and Ehrman."],
-    ["Josephus' passage on Jesus (Antiquities 18.3.3) is completely authentic as written.", "soften", "Most scholars see an authentic core with some Christian additions. The James passage (20.9.1) is rarely disputed."],
-    ["Science proves the earth is exactly 6,000 years old.", "wrong", "Science doesn't say that. Christians hold different views on Genesis' timeline."],
-    ["The Septuagint's “parthenos” in Isaiah 7:14 predates Jesus.", "safe", "Correct. It was translated by Jews in the 2nd century BC or earlier."],
-    ["The Dead Sea Scroll 4QPs-f contains “they pierced my hands and feet.”", "wrong", "The “pierced/dug” reading is found in the Nahal Hever Psalms scroll. Check before you cite."],
-    ["The word “Easter” comes from the goddess Ishtar.", "wrong", "“Easter” is from Old English (Eostre, per Bede). “Ishtar” isn't the source, and the Greek name is Pascha (Passover)."],
-    ["Only about 7% of wars in the Encyclopedia of Wars were mainly religious.", "safe", "Correct (Phillips and Axelrod, about 123 of 1,763)."],
-    ["David Hume proved miracles are impossible.", "wrong", "His argument assumes the conclusion, and philosophers like John Earman have criticized it."],
-    ["Plantinga's EAAN proves naturalism is false.", "soften", "Say “gives serious reason to doubt naturalism plus unguided evolution.” It's respected, not universally accepted."],
-    ["Jesus, according to the Gospels, claimed God's name in John 8:58.", "safe", "Correct. He said “before Abraham was, I am,” and they tried to stone Him."],
-    ["The New Testament was written centuries after Jesus.", "wrong", "Paul's letters are about 20–25 years after, and the earliest creed is within 3–5 years."],
-    ["Evolution and Christianity can't both be true.", "soften", "Christians disagree. Many accept evolution as God's method. Don't make it a gospel issue."],
-    ["The Qur'an affirms the Torah and Gospel as being with the Christians of Muhammad's day (5:47).", "safe", "Correct, and it's your strongest point in the Islamic dilemma."]
-  ];
+  /* ---------- progress card ---------- */
+  function paintStats() {
+    var s = Q.prog(), lv = Q.level(s.xp), lo = Q.levelFloor(lv), hi = Q.levelFloor(lv + 1);
+    var pct = Math.max(0, Math.min(100, Math.round((s.xp - lo) / (hi - lo) * 100)));
+    stats.innerHTML =
+      '<div class="as-top"><div><span class="label">Your progress</span><h3>Level ' + lv + '</h3></div>' +
+      '<div class="as-nums"><strong>' + s.xp + '</strong> XP · <strong>' + s.streak + '</strong>-day streak · best <strong>' + (s.best || 0) + '</strong></div></div>' +
+      '<div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pct + '%"></span></div>' +
+      '<p class="sheet-note">' + (hi - s.xp) + ' XP to level ' + (lv + 1) + '. Saved in this browser only.</p>' +
+      '<div class="badges">' + Q.badges.map(function (b) {
+        var on = !!s.badges[b[0]];
+        return '<span class="bdg ' + (on ? "on" : "") + '" title="' + esc(b[2]) + '"><b>' + esc(b[1]) + '</b><i>' + (on ? "Unlocked" : esc(b[2])) + '</i></span>';
+      }).join("") + '</div>' +
+      '<button class="copy-btn" id="resetProg" type="button">Reset progress</button>';
+    var r = $("#resetProg", stats);
+    if (r) r.addEventListener("click", function () {
+      if (window.confirm("Reset all XP, streaks and badges? This can't be undone.")) { Q.store.set("progress", null); Q.store.set("fc", {}); Q.paintXP(); }
+    });
+  }
+  var origPaint = Q.paintXP;
+  Q.paintXP = function () { if (origPaint) origPaint(); paintStats(); };
 
-  /* Boss battles. s: 2 = strong answer, 1 = weak or incomplete, 0 = loses ground. */
-  Q.bosses = [
-    { id: "sci", name: "The Science Guy", sub: "Naturalist · knows physics", color: "#a78bfa",
-      intro: "He's calm, smart, and he's heard every Christian slogan. Win with accuracy, not volume.",
-      rounds: [
-        { say: "“I don't need God. Science explains everything.”", opts: [
-          { t: "Which experiment showed that only science gives truth? That claim isn't scientific, so it refutes itself.", s: 2, why: "Names the Scientism problem and asks a question instead of attacking." },
-          { t: "Science is great, but it can't explain everything.", s: 1, why: "True but empty. You gave no argument for the limit." },
-          { t: "Scientists are wrong about almost everything.", s: 0, why: "A Straw Man that costs you credibility." }] },
-        { say: "“The universe could be eternal. No beginning, no God.”", opts: [
-          { t: "Which model? An eternal past would already be in heat death, and BGV shows expanding universes have a past boundary. Name the model and we'll test it.", s: 2, why: "Specific, accurate, and invites him to name a model." },
-          { t: "The Big Bang proves God created the universe.", s: 1, why: "Overclaims. The Big Bang doesn't say who or why." },
-          { t: "The Bible says so, so it's true.", s: 0, why: "Circular. He doesn't accept the Bible yet." }] },
-        { say: "“Evolution explains everything about life.”", opts: [
-          { t: "I accept that it describes change in living things. It doesn't explain the first replicating cell and its code, which comes before selection can start.", s: 2, why: "Accurate and focused on origin of life, not evolution." },
-          { t: "We don't know how life started, so God did it.", s: 1, why: "A gaps argument. Add the positive point that codes come from minds." },
-          { t: "Evolution violates the 2nd Law.", s: 0, why: "Wrong. Earth is an open system, and he'll win that point." }] },
-        { say: "“Morality is just evolved instinct. We don't need God for it.”", opts: [
-          { t: "Evolution may explain why we feel moral pressure, not why anything is actually wrong. If it's just instinct, was the Holocaust wrong, or just unpopular?", s: 2, why: "Separates explanation from grounding and asks a hard question." },
-          { t: "Atheists can't be moral.", s: 0, why: "False and it loses him. The argument is about grounding, not behavior." },
-          { t: "So you think people have no worth?", s: 1, why: "Gets at the issue, but sounds like an accusation. Ask it gently." }] },
-        { say: "“You can't prove God. Where's your evidence?”", opts: [
-          { t: "Four lines: the universe began, it's fine-tuned, life runs on code, and the earliest creed of the resurrection is within five years. Which premise do you deny, and what does denying it cost?", s: 2, why: "Clear, short, and uses the Premise Challenge." },
-          { t: "Faith doesn't need proof.", s: 0, why: "Biblical faith is trust based on evidence (Acts 1:3). You've conceded the point." },
-          { t: "Prove that God doesn't exist.", s: 1, why: "Burden-Shifting. Give your positive case first." }] }
-      ] },
-    { id: "isl", name: "The Respectful Muslim Friend", sub: "Kind · knows the Qur'an", color: "#fbbf77",
-      intro: "He's sincere and polite, and loves his faith. Stay gracious, and let the evidence do the work.",
-      rounds: [
-        { say: "“We both believe in one God. Why complicate it with a Trinity?”", opts: [
-          { t: "We agree there's one God. Christians don't teach three gods, but one God in three persons. And the Qur'an's version (God, Jesus and Mary) isn't what Christians believe.", s: 2, why: "Gracious, accurate, and points out a misunderstanding." },
-          { t: "God is love, so He needs three persons.", s: 1, why: "Part of the case, but starting there skips shared ground." },
-          { t: "You worship a false god.", s: 0, why: "Ad hominem. It ends the conversation." }] },
-        { say: "“The Bible has been corrupted.”", opts: [
-          { t: "Your book tells people to believe the Gospel in their hands (5:47). Our manuscripts are centuries older than Muhammad. When was it corrupted?", s: 2, why: "Uses his own text and a clear timeline." },
-          { t: "No, it wasn't.", s: 1, why: "A bare assertion with no reason." },
-          { t: "Your Qur'an was corrupted too.", s: 0, why: "Tu Quoque. It sounds defensive." }] },
-        { say: "“Jesus wasn't crucified. God wouldn't let a prophet die like that.”", opts: [
-          { t: "That claim comes six centuries later. Tacitus, Josephus and Paul's creed say He was crucified, and skeptic historians agree. What's your source before Muhammad?", s: 2, why: "Strong historical case in one breath." },
-          { t: "Jesus predicted it, so it must have happened.", s: 1, why: "He doesn't accept that source yet." },
-          { t: "Muhammad was a false prophet.", s: 0, why: "Ad hominem, and it escalates." }] },
-        { say: "“Jesus never said He was God.”", opts: [
-          { t: "He forgave sins, used God's name in John 8:58, and accepted worship. The leaders tried to stone Him for it. They understood what He meant.", s: 2, why: "Shows how first-century Jews read it." },
-          { t: "John 1:1 says the Word was God.", s: 1, why: "True, but he'll say John was corrupted." },
-          { t: "Of course He did, just read it.", s: 0, why: "Bare assertion." }] },
-        { say: "“Islam is simple: submit and you're safe. Where's your assurance?”", opts: [
-          { t: "Mine isn't based on my works but on Christ's finished work (John 19:30; Romans 8:1). I'm not weighing my deeds against His, He paid.", s: 2, why: "Gospel clarity without attacking." },
-          { t: "Islam gives no assurance.", s: 1, why: "Partly true, but he'll cite verses that say otherwise." },
-          { t: "Islam is a violent religion.", s: 0, why: "Hasty Generalization and it ends the talk." }] }
-      ] },
-    { id: "ns", name: "The Spiritual Seeker", sub: "New Age · warm and curious", color: "#67e8f9",
-      intro: "She's not hostile. She's curious, hurt by church, and fond of the universe. Ask good questions.",
-      rounds: [
-        { say: "“I'm spiritual, but not religious. I feel connected to the universe.”", opts: [
-          { t: "That's real. Is the universe aware of you? If yes, that's a mind, and we should ask who. If not, what's it connecting with?", s: 2, why: "Respectful, and moves her from a feeling to a question." },
-          { t: "Feelings can be misleading.", s: 1, why: "True, but cold, and no question." },
-          { t: "That's witchcraft and you're going to hell.", s: 0, why: "Harsh and inaccurate. She'll walk away." }] },
-        { say: "“All religions lead to the same place.”", opts: [
-          { t: "They teach opposite things: one says Jesus is the only way, one says He wasn't crucified, one says there's no God. They can't all be true.", s: 2, why: "Clear, concrete contradiction." },
-          { t: "No they don't.", s: 1, why: "No reason offered." },
-          { t: "That's a stupid idea.", s: 0, why: "Ad hominem." }] },
-        { say: "“My truth is my truth. You have yours.”", opts: [
-          { t: "Is it objectively true that there's no objective truth? I'm not asking you to adopt my truth, just to test claims against evidence.", s: 2, why: "Gently exposes the self-refutation." },
-          { t: "Truth is truth.", s: 1, why: "A slogan without an argument." },
-          { t: "You're lost.", s: 0, why: "Judgmental." }] },
-        { say: "“I manifest my reality. The universe responds to my energy.”", opts: [
-          { t: "Would that mean people with cancer caused their own illness? Is there a way to test it?", s: 2, why: "Shows the cost of the claim and invites testing." },
-          { t: "That's pseudoscience.", s: 1, why: "Correct, but a label isn't an argument." },
-          { t: "That's demonic.", s: 0, why: "Overclaim, and it shuts her down." }] },
-        { say: "“Why would I need Jesus?”", opts: [
-          { t: "Because if there's a real moral law, we've broken it, and a good judge doesn't ignore wrong. Jesus paid for it Himself and rose. You receive it, you don't earn it.", s: 2, why: "Simple gospel with the logic." },
-          { t: "Because you'll go to hell.", s: 1, why: "True in part, but it skips the good news." },
-          { t: "Because the Bible says so.", s: 0, why: "She doesn't start from the Bible." }] }
-      ] },
-    { id: "cat", name: "The Catholic Apologist", sub: "Well-read · sincere believer", color: "#f0abfc",
-      intro: "He loves Jesus and knows the Church Fathers. The fight is about the gospel and authority, so stay respectful.",
-      rounds: [
-        { say: "“Jesus founded one Church on Peter, the first pope.”", opts: [
-          { t: "Matthew 16 names Peter's confession as the rock, and nothing says it passes to successors. Paul corrected Peter (Galatians 2:11), James led Acts 15, and Peter isn't greeted in Romans 16.", s: 2, why: "Uses Scripture and history together." },
-          { t: "That's just Catholic tradition.", s: 1, why: "Dismissive with no argument." },
-          { t: "The pope is the antichrist.", s: 0, why: "Inflammatory and unhelpful." }] },
-        { say: "“Scripture alone is unbiblical. 2 Thessalonians 2:15 commands tradition.”", opts: [
-          { t: "Paul means apostolic teaching, which is now in the New Testament. Jesus condemned traditions that cancel God's word (Mark 7:8). Which tradition can be tested against Scripture?", s: 2, why: "Defines the tradition and applies Jesus' standard." },
-          { t: "Tradition is evil.", s: 1, why: "Overstated. Some traditions are good." },
-          { t: "The church added things.", s: 0, why: "A vague accusation." }] },
-        { say: "“James 2:24 says we're justified by works, not by faith alone.”", opts: [
-          { t: "James is about showing faith before others. Paul says Abraham was justified in Genesis 15 before the work in Genesis 22 (Romans 4). Works prove faith, they don't earn it.", s: 2, why: "Harmonizes James and Paul." },
-          { t: "Paul and James disagree, so I'll go with Paul.", s: 0, why: "It concedes a contradiction." },
-          { t: "James isn't Scripture.", s: 0, why: "Wrong, and ends the talk." }] },
-        { say: "“You reject the Church that gave you the Bible. Trent defines the gospel.”", opts: [
-          { t: "The church recognized books God's people already used, it didn't create them. And Trent cursed justification by faith alone, which Paul preached (Galatians 1:8–9).", s: 2, why: "Answers the Genetic Fallacy and the Trent problem." },
-          { t: "Trent was a Counter-Reformation overreaction.", s: 1, why: "A label, not an argument." },
-          { t: "The Catholic Church is the whore of Babylon.", s: 0, why: "Unkind and unhelpful." }] },
-        { say: "“Where does Scripture say we can't pray to Mary and the saints?”", opts: [
-          { t: "1 Timothy 2:5 says one mediator, Hebrews 4:16 invites direct access, and Deuteronomy 18:11 forbids contacting the dead. No one in Scripture prays to Mary. Asking living believers to pray is biblical (James 5:16).", s: 2, why: "Positive, clear, and fair to the other side." },
-          { t: "Mary was a sinner too.", s: 1, why: "Partly true, but unkind." },
-          { t: "That's idolatry and you're all going to hell.", s: 0, why: "Unloving." }] }
-      ] }
-  ];
+  /* ---------- shared quiz engine ---------- */
+  function runQuiz(box, cfg) {
+    var items = cfg.items, i = 0, right = 0;
+    function show() {
+      if (i >= items.length) return done();
+      var q = cfg.build(items[i]);
+      box.innerHTML = "";
+      var c = panel('<div class="card-top"><span class="label">' + cfg.name + ' · ' + (i + 1) + ' of ' + items.length + '</span><span class="qscore">' + right + ' correct</span></div>' +
+        '<h3 class="qprompt">' + q.prompt + '</h3>' + (q.sub ? '<p class="sheet-note">' + q.sub + "</p>" : "") + '<div class="opts"></div><div class="reveal" hidden></div>');
+      var opts = $(".opts", c), reveal = $(".reveal", c), done1 = false;
+      q.choices.forEach(function (ch) {
+        var b = el("button", "opt", ch.label);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          if (done1) return;
+          done1 = true;
+          var all = opts.querySelectorAll(".opt");
+          Array.prototype.forEach.call(all, function (x, idx) {
+            x.disabled = true;
+            if (q.choices[idx].ok) x.classList.add("good");
+          });
+          if (ch.ok) { right++; award(cfg.xp, cfg.kind); } else b.classList.add("bad");
+          reveal.hidden = false;
+          reveal.innerHTML = '<p class="verdict ' + (ch.ok ? "ok" : "no") + '">' + (ch.ok ? "Correct." : "Not quite.") + '</p><p class="body">' + q.explain + '</p>' +
+            '<button class="fc-btn fc-flip nxt" type="button">' + (i + 1 >= items.length ? "See results" : "Next →") + '</button>';
+          $(".nxt", reveal).addEventListener("click", function () { i++; show(); });
+          $(".nxt", reveal).focus();
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(c);
+      enhance(c);
+    }
+    function done() {
+      var perfect = right === items.length;
+      if (perfect) { award(5, null); }
+      box.innerHTML = "";
+      var c = panel('<span class="label">' + cfg.name + ' · results</span><h3>' + right + ' of ' + items.length + (perfect ? " · Perfect!" : "") + '</h3>' +
+        '<p class="body">' + (perfect ? "Flawless. +5 bonus XP." : right >= items.length * 0.7 ? "Solid round. A few more and you'll be airtight." : "Good practice. Read the explanations and go again.") + '</p>' +
+        '<button class="fc-btn fc-flip" id="again" type="button">Play again</button>');
+      box.appendChild(c);
+      $("#again", c).addEventListener("click", function () { cfg.again(); });
+    }
+    show();
+  }
 
-  /* Scripture memory: references fetched in KJV at runtime. */
-  Q.memVerses = [
-    "Genesis 1:1", "Genesis 1:27", "Deuteronomy 6:4", "Psalm 19:1", "Psalm 22:16", "Isaiah 43:10", "Isaiah 44:6", "Isaiah 53:5",
-    "Micah 5:2", "Matthew 11:28", "Matthew 28:19", "Mark 2:5", "John 1:1", "John 1:14", "John 3:16", "John 8:58", "John 10:30",
-    "John 14:6", "John 19:30", "John 20:28", "Acts 4:12", "Acts 17:11", "Romans 1:20", "Romans 3:23", "Romans 3:28", "Romans 5:8",
-    "Romans 6:23", "Romans 8:1", "Romans 10:9", "1 Corinthians 15:3", "1 Corinthians 15:4", "Galatians 1:8", "Ephesians 2:8", "Ephesians 2:9",
-    "Colossians 1:16", "Titus 2:13", "Hebrews 1:3", "Hebrews 10:10", "1 Timothy 2:5", "2 Timothy 3:16", "1 Peter 3:15", "2 Peter 1:21",
-    "2 Peter 3:9", "1 John 4:8"
+  /* ---------- 1. Rebuttal Cards ---------- */
+  function cards(box) {
+    var fc = Q.store.get("fc", {}), cat = "all", mode = "all", order = [], pos = 0, seen = 0;
+    function build() {
+      order = [];
+      Q.qa.forEach(function (x, i) {
+        if (cat !== "all" && x.c !== cat) return;
+        if (mode === "missed" && fc[i] !== 1) return;
+        order.push(i);
+      });
+      order = shuffle(order); pos = 0;
+    }
+    var c = panel(
+      '<div class="chips fc-cats" id="fcCats"></div>' +
+      '<div class="fc-mode"><button class="tgl" id="fcAll" type="button" aria-pressed="true">All cards</button><button class="tgl" id="fcMissed" type="button" aria-pressed="false">Only ones I missed</button></div>' +
+      '<div class="practice"><div class="fc-meta"><span id="fcCount"></span><span class="fc-cat" id="fcCat"></span></div>' +
+      '<div class="flashcard" id="flashcard"><div class="fc-inner"><div class="fc-face fc-front"><span class="label">Objection</span><h3 id="fcQ"></h3><span class="fc-hint">Say your answer out loud, then tap to flip ↻</span></div><div class="fc-face fc-back" id="fcA"></div></div></div>' +
+      '<div class="fc-controls"><button class="fc-btn" id="fcPrev" type="button" aria-label="Previous card">←</button><button class="fc-btn fc-flip" id="fcFlip" type="button">Flip ↻</button><button class="fc-btn" id="fcNext" type="button" aria-label="Next card">→</button></div>' +
+      '<div class="fc-controls fc-grade" id="fcGrade" hidden><button class="fc-btn good" id="fcGot" type="button">I had it</button><button class="fc-btn bad" id="fcMiss" type="button">I missed it</button></div></div>');
+    box.appendChild(c);
+    $("#fcCats", c).innerHTML = Q.qaCats.map(function (k, i) { return '<button class="chip" type="button" data-cat="' + k[0] + '" aria-pressed="' + (i === 0) + '">' + k[1] + "</button>"; }).join("");
+    var card = $("#flashcard", c), flipped = false;
+    function fill() {
+      var fcA = $("#fcA", c);
+      if (!order.length) {
+        $("#fcQ", c).textContent = mode === "missed" ? "No missed cards here yet. Nice." : "No cards.";
+        fcA.innerHTML = ""; $("#fcCount", c).textContent = "0 / 0"; $("#fcCat", c).textContent = ""; $("#fcGrade", c).hidden = true;
+        card.classList.remove("flipped"); return;
+      }
+      var i = order[pos], x = Q.qa[i];
+      $("#fcQ", c).innerHTML = x.q;
+      $("#fcCat", c).textContent = Q.catName[x.c];
+      $("#fcCount", c).textContent = (pos + 1) + " / " + order.length;
+      fcA.innerHTML = '<div class="fallacy"><strong>Fallacy:</strong> ' + x.f + '</div><div class="evidence" data-link><strong>Quick answer:</strong> ' + x.a + '</div><div class="evidence" data-link><strong>Full:</strong> ' + x.b + '</div>';
+      enhance(fcA);
+      $("#fcGrade", c).hidden = true;
+    }
+    function go(d) {
+      if (!order.length) return;
+      pos = (pos + d + order.length) % order.length;
+      if (flipped) { card.classList.remove("flipped"); flipped = false; setTimeout(fill, Q.reduceMotion ? 0 : 300); } else fill();
+    }
+    function flip() {
+      if (!order.length) return;
+      flipped = !flipped; card.classList.toggle("flipped", flipped);
+      $("#fcGrade", c).hidden = !flipped;
+    }
+    function grade(ok) {
+      var i = order[pos]; fc[i] = ok ? 2 : 1; Q.store.set("fc", fc); award(1, "card");
+      if (mode === "missed" && ok) { order.splice(pos, 1); if (pos >= order.length) pos = 0; }
+      else pos = (pos + 1) % Math.max(1, order.length);
+      card.classList.remove("flipped"); flipped = false; setTimeout(fill, Q.reduceMotion ? 0 : 300);
+    }
+    card.addEventListener("click", function (e) { if (e.target.closest("a, button")) return; flip(); });
+    $("#fcFlip", c).addEventListener("click", flip);
+    $("#fcNext", c).addEventListener("click", function () { go(1); });
+    $("#fcPrev", c).addEventListener("click", function () { go(-1); });
+    $("#fcGot", c).addEventListener("click", function () { grade(true); });
+    $("#fcMiss", c).addEventListener("click", function () { grade(false); });
+    $("#fcCats", c).addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cat]"); if (!b) return;
+      cat = b.getAttribute("data-cat");
+      Array.prototype.forEach.call($("#fcCats", c).children, function (n) { n.setAttribute("aria-pressed", String(n === b)); });
+      build(); card.classList.remove("flipped"); flipped = false; fill();
+    });
+    function setMode(m) { mode = m; $("#fcAll", c).setAttribute("aria-pressed", String(m === "all")); $("#fcMissed", c).setAttribute("aria-pressed", String(m === "missed")); build(); card.classList.remove("flipped"); flipped = false; fill(); }
+    $("#fcAll", c).addEventListener("click", function () { setMode("all"); });
+    $("#fcMissed", c).addEventListener("click", function () { setMode("missed"); });
+    c.querySelector(".practice").addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { go(1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
+    });
+    var sx = 0, sy = 0;
+    card.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    card.addEventListener("touchend", function (e) {
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    build(); fill();
+  }
+
+  /* ---------- 2. Fallacy Spotter ---------- */
+  function fallacy(box) {
+    function play() {
+      var items = pick(Q.fallacyQuiz, 10);
+      runQuiz(box, {
+        name: "Fallacy Spotter", kind: "fallacy", xp: 3, items: items, again: play,
+        build: function (it) {
+          var others = shuffle(Q.fallacyPool.filter(function (f) { return f !== it[1]; })).slice(0, 3);
+          var choices = shuffle([it[1]].concat(others)).map(function (f) { return { label: f, ok: f === it[1] }; });
+          return { prompt: it[0], sub: "Which fallacy is this?", choices: choices, explain: "<strong>" + it[1] + ":</strong> " + (Q.fallacyDefs[it[1]] || "") + " " + it[2] };
+        }
+      });
+    }
+    play();
+  }
+
+  /* ---------- 3. Accuracy Check ---------- */
+  function accuracy(box) {
+    var LABEL = { safe: "Safe to say", soften: "Overclaim: soften it", wrong: "Wrong: don't say it" };
+    function play() {
+      runQuiz(box, {
+        name: "Accuracy Check", kind: "accuracy", xp: 3, items: pick(Q.accuracy, 10), again: play,
+        build: function (it) {
+          return {
+            prompt: "“" + it[0] + "”", sub: "Could an informed opponent catch you saying this?",
+            choices: ["safe", "soften", "wrong"].map(function (v) { return { label: LABEL[v], ok: v === it[1] }; }),
+            explain: "<strong>" + LABEL[it[1]] + ".</strong> " + it[2]
+          };
+        }
+      });
+    }
+    play();
+  }
+
+  /* ---------- 4. Boss Battles ---------- */
+  function boss(box) {
+    function menu() {
+      var prog = Q.prog();
+      box.innerHTML = "";
+      var c = panel('<span class="label">Boss Battles</span><h3>Pick your opponent</h3><p class="body">Five rounds each. Strong answers hurt the boss. Weak answers do nothing. Bad ones cost you credibility. Win with 7 of 10 points or more.</p><div class="bosses"></div>');
+      Q.bosses.forEach(function (b) {
+        var best = prog.bosses[b.id];
+        var card = el("button", "boss-card", '<span class="boss-dot" style="background:' + b.color + '"></span><strong>' + esc(b.name) + '</strong><em>' + esc(b.sub) + '</em><span class="boss-best">' + (best !== undefined ? "Best: " + best + " / 10" : "Not beaten yet") + "</span>");
+        card.type = "button";
+        card.addEventListener("click", function () { fight(b); });
+        $(".bosses", c).appendChild(card);
+      });
+      box.appendChild(c);
+    }
+    function fight(b) {
+      var i = 0, total = 0, cred = 100;
+      function round() {
+        if (i >= b.rounds.length) return end();
+        var r = b.rounds[i], bossHp = Math.max(0, 100 - total * 10);
+        box.innerHTML = "";
+        var c = panel('<div class="card-top"><span class="label" style="color:' + b.color + '">' + esc(b.name) + ' · round ' + (i + 1) + ' of ' + b.rounds.length + '</span></div>' +
+          '<div class="hp"><div><small>Boss</small><div class="bar boss"><span style="width:' + bossHp + '%"></span></div></div><div><small>Your credibility</small><div class="bar you"><span style="width:' + cred + '%"></span></div></div></div>' +
+          '<blockquote class="say">' + r.say + '</blockquote><p class="sheet-note">Your reply:</p><div class="opts"></div><div class="reveal" hidden></div>');
+        var opts = $(".opts", c), reveal = $(".reveal", c), locked = false;
+        var order = shuffle(r.opts);
+        order.forEach(function (o) {
+          var bt = el("button", "opt", o.t); bt.type = "button";
+          bt.addEventListener("click", function () {
+            if (locked) return; locked = true;
+            total += o.s; if (o.s === 0) cred = Math.max(0, cred - 25);
+            Array.prototype.forEach.call(opts.children, function (x, idx) { x.disabled = true; if (order[idx].s === 2) x.classList.add("good"); });
+            bt.classList.add(o.s === 2 ? "good" : o.s === 1 ? "meh" : "bad");
+            reveal.hidden = false;
+            reveal.innerHTML = '<p class="verdict ' + (o.s === 2 ? "ok" : o.s === 1 ? "meh" : "no") + '">' + (o.s === 2 ? "Direct hit! +2" : o.s === 1 ? "A glancing blow. +1" : "That cost you. +0") + '</p><p class="body">' + o.why + '</p><button class="fc-btn fc-flip nxt" type="button">' + (i + 1 >= b.rounds.length ? "Finish" : "Next round →") + "</button>";
+            $(".nxt", reveal).addEventListener("click", function () { i++; round(); });
+            $(".nxt", reveal).focus();
+          });
+          opts.appendChild(bt);
+        });
+        box.appendChild(c);
+        enhance(c);
+      }
+      function end() {
+        var win = total >= 7 && cred > 0, prog = Q.prog(), first = win && prog.bosses[b.id] === undefined;
+        var best = Math.max(total, prog.bosses[b.id] || 0);
+        if (win) { var s = Q.prog(); s.bosses[b.id] = best; Q.store.set("progress", s); }
+        award(5 + total * 3 + (first ? 15 : 0), win ? "boss" : null);
+        box.innerHTML = "";
+        var c = panel('<span class="label" style="color:' + b.color + '">' + esc(b.name) + '</span><h3>' + (total === 10 ? "Flawless victory" : win ? "Victory" : "Defeated, for now") + ' · ' + total + ' / 10</h3>' +
+          '<p class="body">' + (win ? (total === 10 ? "Every answer landed. That's debate-ready." : "You held the line. Replay to turn the weaker answers into direct hits.") : "You didn't lose. You learned where to sharpen. Read the explanations and run it again.") + (first ? " First win: +15 bonus XP." : "") + '</p>' +
+          '<div class="fc-controls"><button class="fc-btn fc-flip" id="rematch" type="button">Rematch</button><button class="fc-btn" id="menuBtn" type="button">All bosses</button></div>');
+        box.appendChild(c);
+        $("#rematch", c).addEventListener("click", function () { fight(b); });
+        $("#menuBtn", c).addEventListener("click", menu);
+      }
+      box.innerHTML = "";
+      var intro = panel('<span class="label" style="color:' + b.color + '">' + esc(b.sub) + '</span><h3>' + esc(b.name) + '</h3><p class="body">' + esc(b.intro) + '</p><button class="fc-btn fc-flip" id="startFight" type="button">Start the debate</button>');
+      box.appendChild(intro);
+      $("#startFight", intro).addEventListener("click", round);
+    }
+    menu();
+  }
+
+  /* ---------- 5. Live Panel ---------- */
+  function panelSim(box) {
+    var secs = 20, cat = "all";
+    function intro() {
+      box.innerHTML = "";
+      var c = panel('<span class="label">Live Panel Simulator</span><h3>Five objections. Twenty seconds each.</h3><p class="body">Answer out loud in one or two sentences, like you would on a TikTok panel. Then reveal the quick answer and grade yourself honestly.</p>' +
+        '<div class="chips" id="lpCats"></div><div class="fc-controls"><button class="fc-btn" id="lpFast" type="button" aria-pressed="false">Speed mode: 12 seconds</button><button class="fc-btn fc-flip" id="lpGo" type="button">Start</button></div>');
+      box.appendChild(c);
+      $("#lpCats", c).innerHTML = Q.qaCats.map(function (k, i) { return '<button class="chip" type="button" data-cat="' + k[0] + '" aria-pressed="' + (i === 0) + '">' + k[1] + "</button>"; }).join("");
+      $("#lpCats", c).addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cat]"); if (!b) return; cat = b.getAttribute("data-cat");
+        Array.prototype.forEach.call($("#lpCats", c).children, function (n) { n.setAttribute("aria-pressed", String(n === b)); });
+      });
+      $("#lpFast", c).addEventListener("click", function () { secs = secs === 20 ? 12 : 20; this.textContent = secs === 12 ? "Speed mode: ON (12 seconds)" : "Speed mode: 12 seconds"; });
+      $("#lpGo", c).addEventListener("click", function () {
+        var pool = Q.qa.filter(function (x) { return cat === "all" || x.c === cat; });
+        run(pick(pool, 5));
+      });
+    }
+    function run(list) {
+      var i = 0, nailed = 0;
+      function next() {
+        clearTimers();
+        if (i >= list.length) return fin();
+        var x = list[i], left = secs;
+        box.innerHTML = "";
+        var c = panel('<div class="card-top"><span class="label">Objection ' + (i + 1) + ' of ' + list.length + '</span><span class="timer" id="lpT">' + left + 's</span></div><div class="bar timerbar"><span id="lpBar" style="width:100%"></span></div>' +
+          '<h3 class="qprompt">' + x.q + '</h3><div class="fc-controls"><button class="fc-btn fc-flip" id="lpShow" type="button">Reveal the answer</button></div><div class="reveal" hidden></div>');
+        box.appendChild(c);
+        var t = setInterval(function () {
+          left--; $("#lpT", c).textContent = Math.max(0, left) + "s"; $("#lpBar", c).style.width = Math.max(0, left / secs * 100) + "%";
+          if (left <= 0) { clearInterval(t); reveal(); }
+        }, 1000);
+        timers.push(t);
+        var shown = false;
+        function reveal() {
+          if (shown) return; shown = true; clearInterval(t);
+          $("#lpShow", c).hidden = true;
+          var r = $(".reveal", c); r.hidden = false;
+          r.innerHTML = '<div class="fallacy"><strong>Fallacy:</strong> ' + x.f + '</div><div class="evidence" data-link><strong>Quick answer:</strong> ' + x.a + '</div>' +
+            '<div class="fc-controls"><button class="fc-btn good" id="lpOk" type="button">Nailed it</button><button class="fc-btn bad" id="lpNo" type="button">Missed it</button></div>';
+          enhance(r);
+          function grade(ok) { if (ok) { nailed++; award(3, "panel"); } else award(1, null); i++; next(); }
+          $("#lpOk", r).addEventListener("click", function () { grade(true); });
+          $("#lpNo", r).addEventListener("click", function () { grade(false); });
+        }
+        $("#lpShow", c).addEventListener("click", reveal);
+      }
+      function fin() {
+        box.innerHTML = "";
+        var c = panel('<span class="label">Panel over</span><h3>' + nailed + ' of ' + list.length + ' answered cleanly</h3><p class="body">' + (nailed >= 4 ? "You're panel-ready." : "Run it again. Speed comes from repetition.") + '</p><button class="fc-btn fc-flip" id="lpAgain" type="button">New round</button>');
+        box.appendChild(c);
+        $("#lpAgain", c).addEventListener("click", intro);
+      }
+      next();
+    }
+    intro();
+  }
+
+  /* ---------- 6. Gate Explorer ---------- */
+  function gates(box) {
+    var worlds = Q.worldviews.filter(function (w) { return !w.win; });
+    var short = ["A mind?", "One or many?", "Distinct from creation?", "One person or Tri-Une?", "Jesus in history?", "Gospel by grace alone?"];
+    var c = panel('<span class="label">Gate Explorer</span><h3>Follow a worldview through the gates</h3><p class="body">Pick a worldview and see which gate stops it, and why.</p>' +
+      '<label class="bfield"><span>Worldview</span><select id="gxSel"></select></label><div id="gxOut"></div>' +
+      '<hr class="sep"><span class="label">Quiz</span><h3>Which gate stops it?</h3><div id="gxQuiz"></div>');
+    box.appendChild(c);
+    $("#gxSel", c).innerHTML = worlds.map(function (w, i) { return '<option value="' + i + '">' + plain(w.name) + "</option>"; }).join("");
+    function show() {
+      var w = worlds[+$("#gxSel", c).value], h = "";
+      for (var g = 1; g <= 6; g++) {
+        var cls = g < w.g ? "pass" : g === w.g ? "stop" : "dim";
+        h += '<div class="gx ' + cls + '"><b>Gate ' + g + '</b><span>' + short[g - 1] + '</span><em>' + (g < w.g ? "Passes" : g === w.g ? "Stopped here" : "Never reached") + "</em></div>";
+      }
+      $("#gxOut", c).innerHTML = '<div class="gx-row">' + h + '</div><p class="body" data-link>' + w.text + ' <span class="axnote">(Axioms ' + w.ax + ')</span></p><p class="reply" data-link><strong>Their best reply:</strong> ' + w.reply + '</p>';
+      enhance($("#gxOut", c));
+    }
+    $("#gxSel", c).addEventListener("change", show); show();
+    var qbox = $("#gxQuiz", c), score = 0, asked = 0;
+    function ask() {
+      var w = pick(worlds, 1)[0];
+      qbox.innerHTML = '<p class="qprompt">' + plain(w.name) + '</p><div class="opts gxopts"></div><div class="reveal" hidden></div><p class="sheet-note">' + score + ' of ' + asked + ' correct</p>';
+      var opts = $(".gxopts", qbox);
+      for (var g = 1; g <= 6; g++) (function (g) {
+        var b = el("button", "opt", "Gate " + g + ": " + short[g - 1]); b.type = "button";
+        b.addEventListener("click", function () {
+          if (qbox.querySelector(".opt:disabled")) return;
+          Array.prototype.forEach.call(opts.children, function (x) { x.disabled = true; });
+          asked++; var ok = g === w.g; if (ok) { score++; award(2, "gate"); b.classList.add("good"); } else { b.classList.add("bad"); opts.children[w.g - 1].classList.add("good"); }
+          var r = $(".reveal", qbox); r.hidden = false;
+          r.innerHTML = '<p class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "Correct." : "It's Gate " + w.g + ".") + '</p><p class="body">' + w.text + '</p><button class="fc-btn fc-flip nxt" type="button">Next →</button>';
+          $(".nxt", r).addEventListener("click", ask);
+        });
+        opts.appendChild(b);
+      })(g);
+    }
+    ask();
+  }
+
+  /* ---------- 7. Timeline Duel ---------- */
+  function duel(box) {
+    var rows = Q.timeline.filter(function (r) { return r[3] !== "debated"; });
+    var streak = 0, best = 0;
+    function round() {
+      var a, b, tries = 0;
+      do { var p = pick(rows, 2); a = p[0]; b = p[1]; tries++; } while (Math.abs(a[0] - b[0]) < 8 && tries < 40);
+      box.innerHTML = "";
+      var c = panel('<div class="card-top"><span class="label">Timeline Duel</span><span class="qscore">Streak ' + streak + ' · best ' + best + '</span></div><h3 class="qprompt">Which happened first?</h3><div class="opts duelopts"></div><div class="reveal" hidden></div>');
+      var first = a[0] < b[0] ? a : b, opts = $(".opts", c);
+      [a, b].forEach(function (r) {
+        var bt = el("button", "opt", '<strong>' + r[4] + '</strong>'); bt.type = "button";
+        bt.addEventListener("click", function () {
+          if (opts.querySelector(":disabled")) return;
+          var ok = r === first;
+          Array.prototype.forEach.call(opts.children, function (x, idx) { x.disabled = true; var rr = idx === 0 ? a : b; x.innerHTML += '<small>' + rr[1] + "</small>"; if (rr === first) x.classList.add("good"); });
+          if (ok) { streak++; best = Math.max(best, streak); award(2, "duel"); } else { streak = 0; bt.classList.add("bad"); }
+          var rv = $(".reveal", c); rv.hidden = false;
+          var gap = Math.abs(Math.floor(a[0]) - Math.floor(b[0]));
+          rv.innerHTML = '<p class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "Correct." : "Not that one.") + '</p><p class="body">' + gap + ' years apart. ' + first[5] + '</p><button class="fc-btn fc-flip nxt" type="button">Next pair →</button>';
+          $(".nxt", rv).addEventListener("click", round);
+        });
+        opts.appendChild(bt);
+      });
+      box.appendChild(c);
+    }
+    round();
+  }
+
+  /* ---------- 8. Memory Verses ---------- */
+  function verses(box) {
+    var ref = "";
+    function load() {
+      ref = pick(Q.memVerses, 1)[0];
+      box.innerHTML = "";
+      var c = panel('<span class="label">Memory Verses · KJV</span><h3 id="mvRef">' + ref + '</h3><div id="mvBody"><p class="sheet-note"><span class="loading"></span>Loading…</p></div>');
+      box.appendChild(c);
+      fetch("https://bible-api.com/" + encodeURIComponent(ref) + "?translation=kjv").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+        var text = (d.verses || []).map(function (v) { return v.text; }).join(" ").replace(/\s+/g, " ").trim();
+        if (!text) throw new Error("empty");
+        build(c, text);
+      }).catch(function () {
+        $("#mvBody", c).innerHTML = '<p class="body">Couldn\'t load that verse right now (the free reader allows about 15 loads per 30 seconds, and it needs a connection).</p><button class="fc-btn fc-flip" id="mvRetry" type="button">Try another</button>';
+        $("#mvRetry", c).addEventListener("click", load);
+      });
+    }
+    function build(c, text) {
+      var words = text.split(" "), cand = [];
+      words.forEach(function (w, i) { var clean = w.replace(/[^A-Za-z']/g, ""); if (i > 0 && clean.length >= 5) cand.push(i); });
+      var blanks = {};
+      shuffle(cand).slice(0, Math.min(4, cand.length)).forEach(function (i) { blanks[i] = words[i].replace(/[^A-Za-z']/g, ""); });
+      var html = words.map(function (w, i) {
+        if (blanks[i] === undefined) return esc(w);
+        var lead = w.match(/^[^A-Za-z']*/)[0], tail = w.match(/[^A-Za-z']*$/)[0];
+        return esc(lead) + '<input class="blank" data-a="' + esc(blanks[i].toLowerCase()) + '" size="' + (blanks[i].length + 1) + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word">' + esc(tail);
+      }).join(" ");
+      $("#mvBody", c).innerHTML = '<p class="verse-text mv">' + html + '</p><div class="fc-controls"><button class="fc-btn fc-flip" id="mvCheck" type="button">Check</button><button class="fc-btn" id="mvShow" type="button">Show answers</button><button class="fc-btn" id="mvNew" type="button">New verse</button></div><p class="sheet-note" id="mvMsg"></p>';
+      var inputs = c.querySelectorAll(".blank"), done = false;
+      $("#mvCheck", c).addEventListener("click", function () {
+        var ok = 0;
+        Array.prototype.forEach.call(inputs, function (inp) {
+          var good = inp.value.trim().toLowerCase() === inp.getAttribute("data-a");
+          inp.classList.toggle("good", good); inp.classList.toggle("bad", !good && !!inp.value); if (good) ok++;
+        });
+        $("#mvMsg", c).textContent = ok + " of " + inputs.length + " correct.";
+        if (ok === inputs.length && !done) { done = true; award(5, "verse"); $("#mvMsg", c).textContent += " +5 XP."; }
+      });
+      $("#mvShow", c).addEventListener("click", function () { Array.prototype.forEach.call(inputs, function (inp) { inp.value = inp.getAttribute("data-a"); inp.classList.add("good"); }); });
+      $("#mvNew", c).addEventListener("click", load);
+    }
+    load();
+  }
+
+  /* ---------- 9. Reply Builder ---------- */
+  function builder(box) {
+    var asks = ["What would change your mind?", "Which premise of that argument do you deny, and what does denying it cost you?", "What's your evidence for that?", "Can I ask what you think grounds that?"];
+    var c = panel('<span class="label">Reply Builder</span><h3>Build a paste-ready reply</h3><p class="body">Search the objection, choose a length, and copy.</p>' +
+      '<input class="search" id="rbSearch" type="search" placeholder="What did they say? (try “Judas” or “multiverse”)" aria-label="Search objections">' +
+      '<select id="rbList" size="7" class="rb-list" aria-label="Matching objections"></select>' +
+      '<div class="fc-mode"><button class="tgl" data-len="ultra" type="button" aria-pressed="true">Ultra-short</button><button class="tgl" data-len="short" type="button" aria-pressed="false">Short + fallacy</button><button class="tgl" data-len="full" type="button" aria-pressed="false">Full</button><button class="tgl" id="rbAsk" type="button" aria-pressed="false">+ question back</button></div>' +
+      '<textarea id="rbOut" class="rb-out" rows="7" readonly aria-label="Your reply"></textarea><div class="fc-controls"><button class="fc-btn fc-flip" id="rbCopy" type="button">Copy reply</button></div>');
+    box.appendChild(c);
+    var list = $("#rbList", c), out = $("#rbOut", c), len = "ultra", ask = false, cur = null;
+    function fillList() {
+      var q = Q.norm($("#rbSearch", c).value.trim()), n = 0, h = "";
+      Q.qa.forEach(function (x, i) {
+        if (n >= 60) return;
+        var hay = Q.norm(plain(x.q) + " " + x.k);
+        if (q && hay.indexOf(q) === -1) return;
+        h += '<option value="' + i + '">' + esc(plain(x.q).slice(0, 110)) + "</option>"; n++;
+      });
+      list.innerHTML = h || "<option disabled>No match</option>";
+      if (n && cur === null) { list.selectedIndex = 0; cur = +list.value; }
+      compose();
+    }
+    function compose() {
+      if (cur === null || !Q.qa[cur]) { out.value = ""; return; }
+      var x = Q.qa[cur], fal = plain(x.f), quick = plain(x.a), full = plain(x.b), t;
+      if (len === "ultra") t = quick;
+      else if (len === "short") t = fal + ".\n" + quick;
+      else t = "Q: " + plain(x.q) + "\nFallacy: " + fal + "\n" + quick + "\n" + full;
+      if (ask) t += "\n" + asks[Math.floor(Math.random() * asks.length)];
+      out.value = t;
+    }
+    $("#rbSearch", c).addEventListener("input", function () { cur = null; fillList(); });
+    list.addEventListener("change", function () { cur = +list.value; compose(); });
+    c.querySelectorAll("[data-len]").forEach(function (b) {
+      b.addEventListener("click", function () { len = b.getAttribute("data-len"); c.querySelectorAll("[data-len]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); }); compose(); });
+    });
+    $("#rbAsk", c).addEventListener("click", function () { ask = !ask; this.setAttribute("aria-pressed", String(ask)); compose(); });
+    $("#rbCopy", c).addEventListener("click", function () {
+      var btn = this;
+      Q.copy(out.value).then(function (ok) { Q.flashButton(btn, ok, "Copied ✓", "Copy reply"); if (ok) award(1, "copy"); });
+    });
+    fillList();
+  }
+
+  /* ---------- 11. Daily Challenge ---------- */
+  function daily(box) {
+    var d = today(), rnd = seedRand(d), doneToday = Q.store.get("daily", "") === d;
+    var qa = Q.qa[Math.floor(rnd() * Q.qa.length)], fq = Q.fallacyQuiz[Math.floor(rnd() * Q.fallacyQuiz.length)], ac = Q.accuracy[Math.floor(rnd() * Q.accuracy.length)];
+    var step = 0, right = 0;
+    var LABEL = { safe: "Safe to say", soften: "Overclaim: soften it", wrong: "Wrong: don't say it" };
+    function show() {
+      box.innerHTML = "";
+      if (step === 0) {
+        var c0 = panel('<span class="label">Daily Challenge · ' + d + '</span><h3>Today\'s objection</h3><p class="qprompt">' + qa.q + '</p><p class="sheet-note">Say your answer out loud, then reveal.</p><div class="fc-controls"><button class="fc-btn fc-flip" id="dcShow" type="button">Reveal</button></div><div class="reveal" hidden></div>');
+        box.appendChild(c0);
+        $("#dcShow", c0).addEventListener("click", function () {
+          this.hidden = true; var r = $(".reveal", c0); r.hidden = false;
+          r.innerHTML = '<div class="fallacy"><strong>Fallacy:</strong> ' + qa.f + '</div><div class="evidence" data-link><strong>Quick answer:</strong> ' + qa.a + '</div><div class="fc-controls"><button class="fc-btn good" id="dcOk" type="button">I had it</button><button class="fc-btn bad" id="dcNo" type="button">I missed it</button></div>';
+          enhance(r);
+          $("#dcOk", r).addEventListener("click", function () { right++; step++; show(); });
+          $("#dcNo", r).addEventListener("click", function () { step++; show(); });
+        });
+        return;
+      }
+      var cfg = step === 1 ?
+        { name: "Spot the fallacy", prompt: fq[0], sub: "Which fallacy is this?", choices: shuffle([fq[1]].concat(shuffle(Q.fallacyPool.filter(function (f) { return f !== fq[1]; })).slice(0, 3))).map(function (f) { return { label: f, ok: f === fq[1] }; }), explain: "<strong>" + fq[1] + ":</strong> " + (Q.fallacyDefs[fq[1]] || "") + " " + fq[2] } :
+        { name: "Accuracy check", prompt: "“" + ac[0] + "”", sub: "Could an informed opponent catch you saying this?", choices: ["safe", "soften", "wrong"].map(function (v) { return { label: LABEL[v], ok: v === ac[1] }; }), explain: "<strong>" + LABEL[ac[1]] + ".</strong> " + ac[2] };
+      var c = panel('<span class="label">Daily Challenge · ' + cfg.name + '</span><h3 class="qprompt">' + cfg.prompt + '</h3><p class="sheet-note">' + cfg.sub + '</p><div class="opts"></div><div class="reveal" hidden></div>');
+      var opts = $(".opts", c), locked = false;
+      cfg.choices.forEach(function (ch) {
+        var b = el("button", "opt", ch.label); b.type = "button";
+        b.addEventListener("click", function () {
+          if (locked) return; locked = true;
+          Array.prototype.forEach.call(opts.children, function (x, idx) { x.disabled = true; if (cfg.choices[idx].ok) x.classList.add("good"); });
+          if (ch.ok) right++; else b.classList.add("bad");
+          var r = $(".reveal", c); r.hidden = false;
+          r.innerHTML = '<p class="verdict ' + (ch.ok ? "ok" : "no") + '">' + (ch.ok ? "Correct." : "Not quite.") + '</p><p class="body">' + cfg.explain + '</p><button class="fc-btn fc-flip nxt" type="button">' + (step === 2 ? "Finish" : "Next →") + '</button>';
+          $(".nxt", r).addEventListener("click", function () { step++; if (step > 2) finish(); else show(); });
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(c);
+    }
+    function finish() {
+      var fresh = !doneToday;
+      if (fresh) { Q.store.set("daily", d); award(10 + right * 2, "daily"); }
+      box.innerHTML = "";
+      var c = panel('<span class="label">Daily Challenge</span><h3>' + right + ' of 3 today</h3><p class="body">' + (fresh ? "Daily bonus earned. Come back tomorrow to keep your streak alive." : "Already counted today, so no extra XP. Practice is still practice.") + '</p>');
+      box.appendChild(c);
+    }
+    if (doneToday) {
+      var info = panel('<span class="label">Daily Challenge · ' + d + '</span><h3>You\'ve done today\'s challenge</h3><p class="body">Come back tomorrow for a new one, or play it again for practice (no extra XP).</p><button class="fc-btn fc-flip" id="dcAgain" type="button">Play again</button>');
+      box.appendChild(info);
+      $("#dcAgain", info).addEventListener("click", show);
+    } else show();
+  }
+
+  /* ---------- tabs ---------- */
+  var GAMES = [
+    { id: "cards", name: "Rebuttal Cards", fn: cards }, { id: "fallacy", name: "Fallacy Spotter", fn: fallacy },
+    { id: "accuracy", name: "Accuracy Check", fn: accuracy }, { id: "boss", name: "Boss Battles", fn: boss },
+    { id: "panel", name: "Live Panel", fn: panelSim }, { id: "gates", name: "Gate Explorer", fn: gates },
+    { id: "duel", name: "Timeline Duel", fn: duel }, { id: "verses", name: "Memory Verses", fn: verses },
+    { id: "builder", name: "Reply Builder", fn: builder },
+    { id: "daily", name: "Daily Challenge", fn: daily }
   ];
+  tabs.innerHTML = GAMES.map(function (g) { return '<button class="chip" type="button" role="tab" data-game="' + g.id + '" aria-pressed="false">' + g.name + "</button>"; }).join("");
+  function open(id) {
+    var g = GAMES.filter(function (x) { return x.id === id; })[0] || GAMES[0];
+    clearTimers();
+    Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-game") === g.id)); });
+    stage.innerHTML = "";
+    try { g.fn(stage); } catch (e) { stage.appendChild(panel('<p class="body">Something went wrong loading this activity.</p>')); if (window.console) console.error(e); }
+    Q.store.set("arenaTab", g.id);
+  }
+  tabs.addEventListener("click", function (e) { var b = e.target.closest("[data-game]"); if (b) open(b.getAttribute("data-game")); });
+  Q.openArena = open;
+  paintStats();
+  open(Q.store.get("arenaTab", "cards"));
+  if (Q.paintXP) Q.paintXP();
 })();

@@ -12,10 +12,10 @@
     "Almost everyone now believes that the universe, and time itself, had a beginning at the big bang.",
     "Hawking & Penrose, The Nature of Space and Time (1996)",
     "A beginning isn't a religious claim. It was the mainstream view of an atheist physicist.");
-  c(3, "Fred Hoyle", "Astronomer, atheist at the time", true,
+  c(3, "Fred Hoyle", "Astronomer, long-time atheist, never a Christian", true,
     "A common sense interpretation of the facts suggests that a superintellect has monkeyed with physics, as well as with chemistry and biology.",
     "Engineering and Science (1981)",
-    "The scientist who coined “Big Bang” and rejected God still saw design in the numbers.");
+    "The scientist who coined “Big Bang”, and who never became a Christian, still saw design in the numbers.");
   c(3, "Martin Rees", "Astronomer Royal, not religious", false,
     "Argues that six physical numbers must be tuned within narrow limits for a universe that can contain life, and prefers a multiverse to explain it.",
     "Just Six Numbers (1999)",
@@ -79,7 +79,7 @@
   c(15, "Bart Ehrman", "New Testament scholar, agnostic", false,
     "Has acknowledged that the essential Christian beliefs are not affected by the textual variants in the New Testament manuscripts.",
     "Misquoting Jesus (2005), paperback edition",
-    "The most famous critic of the text grants the core doctrines aren't in doubt.");
+    "The most famous critic of the text grants that no core doctrine depends on a disputed reading.");
   c(16, "Bart Ehrman", "New Testament scholar, agnostic", false,
     "Wrote a whole book arguing that Jesus certainly existed, and that virtually every expert in the field agrees.",
     "Did Jesus Exist? (2012)",

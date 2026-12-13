@@ -22,6 +22,9 @@
   /* ---------- 0. Bloom-in (runs first so content can never get stuck hidden) ---------- */
   try {
     var bloomEls = $$(".section-heading, .card, .chips, .search, .stage, .practice, .tl-legend, .sub-head, .gloss-grid");
+    /* Only elements that exist now are hidden until they scroll in. Anything built later
+       (filters, arena panels, search results) shows immediately and can never get stuck invisible. */
+    bloomEls.forEach(function (e) { if (!e.classList.contains("bloomed")) e.classList.add("pre-bloom"); });
     if (reduceMotion || !("IntersectionObserver" in window)) {
       bloomEls.forEach(function (e) { e.classList.add("bloomed"); });
     } else {
@@ -34,7 +37,7 @@
           en.target.classList.add("bloomed");
           bloomIO.unobserve(en.target);
         });
-      }, { rootMargin: "0px 0px -5% 0px", threshold: 0.05 });
+      }, { rootMargin: "100000px 0px -5% 0px", threshold: 0 }); /* huge top margin: anything you scroll (or jump) past counts as seen, so fast scrolling never leaves cards invisible */
       bloomEls.forEach(function (e) { bloomIO.observe(e); });
     }
     window.__qtReady = true;
@@ -56,7 +59,7 @@
     "|\\b(Axioms?\\s)(\\d+(?:[–-]\\d+)?(?:" + SEP + "\\d+(?:[–-]\\d+)?)*)",
     "g"
   );
-  function ext(href, text, attrs) { return '<a class="ref" href="' + href + '" target="_blank" rel="noopener"' + (attrs || "") + ">" + text + "</a>"; }
+  function ext(href, text, attrs) { return '<a class="ref" href="' + href + '" target="_blank" rel="noopener noreferrer"' + (attrs || "") + ">" + text + "</a>"; }
   function dash(s) { return s.replace(/–/g, "-"); }
   function bibleUrl(ref) { return "https://www.biblegateway.com/passage/?search=" + encodeURIComponent(dash(ref)) + "&version=ESV"; }
   function quranUrl(ref) { var p = dash(ref).split(":"); return "https://quran.com/" + p[0] + (p[1] ? "/" + p[1] : ""); }
@@ -124,9 +127,9 @@
   /* ---------- 2. Glossary data ---------- */
   var GLOSS_GROUPS = ["Science & Cosmos", "Philosophy & Logic", "Theology", "Other Religions", "Bible & History", "Fallacies"];
   var GLOSSARY = [
-    ["BGV Theorem", "BGV Theorem|BGV", 0, "A 2003 theorem by physicists Arvind Borde, Alan Guth, and Alexander Vilenkin: any universe that has, on average, been expanding cannot be infinite in the past—it must have a past boundary, a beginning."],
-    ["Laws of Thermodynamics", "Laws of Thermodynamics|Thermodynamics", 0, "The 1st Law: energy can't be created or destroyed, only changed in form. The 2nd Law: in a closed system, usable energy runs down and disorder (entropy) increases over time."],
-    ["Entropy", "entropy", 0, "A measure of disorder—how spread out and unusable energy has become. The 2nd Law says it always increases in a closed system."],
+    ["BGV Theorem", "BGV Theorem|BGV", 0, "A 2003 theorem by physicists Arvind Borde, Alan Guth and Alexander Vilenkin: any spacetime that has, on average, been expanding can't be extended infinitely into the past. It has a past boundary. It applies to classical spacetime and doesn't say by itself what happens at that boundary."],
+    ["Laws of Thermodynamics", "Laws of Thermodynamics|Thermodynamics", 0, "The 1st Law: energy can't be created or destroyed, only changed in form. The 2nd Law: in an isolated system, entropy (roughly, how spread out and unusable energy is) never decreases."],
+    ["Entropy", "entropy", 0, "A measure of how spread out energy is, or how many ways a system's parts can be arranged without changing how it looks overall. It's often described as disorder. The 2nd Law says it never decreases in an isolated system."],
     ["Heat Death", "Heat Death", 0, "The predicted end of the universe, when all usable energy is evenly spread out and nothing more can happen."],
     ["Big Bang nucleosynthesis", "Big Bang nucleosynthesis", 0, "The formation of the first light elements (hydrogen, helium, lithium) in the first minutes after the Big Bang. Heavier elements were forged later inside stars."],
     ["Spacetime", "spacetime", 0, "Einstein's union of three dimensions of space and one of time into a single fabric that matter and energy bend."],
@@ -135,17 +138,17 @@
     ["Measurement problem", "measurement problem", 0, "The unsolved question of how and why quantum possibilities become one definite outcome."],
     ["Hilbert space", "Hilbert space", 0, "The mathematical space used to describe every possible state of a quantum system."],
     ["Fine-tuning", "Fine-Tuning|fine-tuned", 0, "The observation that the constants and starting conditions of physics fall within extremely narrow ranges that allow life to exist."],
-    ["Multiverse", "multiverse", 0, "The hypothesis that our universe is one of many—possibly infinitely many—universes. None has ever been observed."],
-    ["Boltzmann Brain", "Boltzmann Brains|Boltzmann Brain", 0, "A hypothetical lone brain that randomly fluctuates into existence with false memories. Some multiverse models predict these should vastly outnumber real observers—which would destroy trust in our own minds."],
-    ["String landscape", "String Theorists|string landscape", 0, "String theory's estimated 10^500 possible vacuum states, often used to prop up multiverse ideas—none of them observed."],
+    ["Multiverse", "multiverse", 0, "The hypothesis that our universe is one of many, possibly infinitely many. Some versions are predicted by theories like eternal inflation. No other universe has been observed."],
+    ["Boltzmann Brain", "Boltzmann Brains|Boltzmann Brain", 0, "A hypothetical lone brain that randomly fluctuates into existence with false memories. In some multiverse models such brains should vastly outnumber normal observers. Physicists treat that result as a sign the model has gone wrong."],
+    ["String landscape", "String Theorists|string landscape", 0, "The huge number of possible vacuum states in string theory, often estimated at 10^500. Some physicists combine it with inflation to propose a multiverse. None of the other states has been observed."],
     ["Quantum vacuum", "quantum vacuum", 0, "The lowest-energy state of quantum fields. It isn't \"nothing\"—it's a sea of fields governed by physical laws."],
-    ["Abiogenesis", "Abiogenesis", 0, "The idea that life arose naturally from non-living chemicals."],
-    ["Specified information", "specified digital software|specified information", 0, "Information that is both complex and matches an independent functional pattern—like letters forming a sentence, or DNA bases coding for a working protein."],
+    ["Abiogenesis", "Abiogenesis", 0, "Life arising from non-living chemistry by natural processes. How (and whether) this happened is an open research question."],
+    ["Specified information", "specified digital software|specified information", 0, "A concept from intelligent-design theorist William Dembski: information that is both complex and matches an independent functional pattern, like letters forming a sentence or DNA coding for a working protein. Most biologists dispute whether it can be measured the way he proposes."],
     ["Panspermia", "panspermia", 0, "The idea that life or its building blocks came to Earth from space. \"Directed panspermia\" (Crick & Orgel, 1973) proposes aliens seeded it on purpose."],
     ["It from Bit", "It from Bit", 0, "Physicist John Wheeler's idea that every physical \"thing\" ultimately comes from information—yes-or-no answers."],
-    ["Asphalt paradox", "asphalt paradox", 0, "Chemist Steven Benner's name for how prebiotic chemistry tends to produce useless tar instead of the precise molecules life needs."],
-    ["Contingency", "Contingency|contingent", 1, "Something is contingent if it exists but didn't have to—it depends on something else. Everything contingent ultimately depends on something necessary."],
-    ["Necessary Being", "Necessary Being", 1, "A being that cannot fail to exist. It depends on nothing else and explains everything else."],
+    ["Asphalt paradox", "asphalt paradox", 0, "Chemist Steven Benner's name for how prebiotic chemistry tends to produce useless tar instead of the precise molecules life needs. Benner himself researches ways around it, such as mineral-guided chemistry."],
+    ["Contingency", "Contingency|contingent", 1, "Something is contingent if it exists but didn't have to; it depends on something else. The contingency argument claims every chain of contingent things must ultimately depend on something necessary."],
+    ["Necessary Being", "Necessary Being", 1, "A being that cannot fail to exist and depends on nothing else. Theists argue God is the necessary being; some naturalists propose the universe or its laws instead."],
     ["Kalam Cosmological Argument", "Kalam", 1, "Whatever begins to exist has a cause; the universe began to exist; therefore the universe has a cause."],
     ["Agent causation", "Agent Causation", 1, "The idea that a free personal agent can start a chain of effects by choice, not just through prior mechanical causes."],
     ["Law of Non-Contradiction", "Law of Non-Contradiction", 1, "Something can't be both true and not true at the same time and in the same sense."],
@@ -155,9 +158,9 @@
     ["Qualia", "qualia", 1, "The subjective \"what it's like\" of experience—the redness of red, the taste of coffee."],
     ["EAAN", "EAAN|Evolutionary Argument Against Naturalism", 1, "Alvin Plantinga's Evolutionary Argument Against Naturalism: if naturalism and unguided evolution are both true, we'd have no good reason to trust that our beliefs are true—so believing both defeats itself."],
     ["Naturalism", "Naturalism", 1, "The view that nature is all there is—no God, no soul, nothing beyond the physical world."],
-    ["Materialism", "Materialism", 1, "The view that only matter and energy exist."],
+    ["Materialism", "Materialism", 1, "The view that only matter and energy (or, more broadly, physical things) exist. Today it's usually called physicalism."],
     ["Objective morality", "objective morality|objective moral", 1, "Moral truths that are true whether or not anyone believes them—like \"torturing children for fun is evil.\""],
-    ["Moral anti-realism", "Moral Anti-Realism|moral realism", 1, "Moral realism says objective moral facts exist; anti-realism denies it, treating morality as opinion or feeling."],
+    ["Moral anti-realism", "Moral Anti-Realism|moral realism", 1, "Moral realism says objective moral facts exist. Anti-realism denies it: moral claims express attitudes, are all false (error theory), or are true only relative to people or cultures."],
     ["Axiology", "Axiological|axiology", 1, "The study of value—what is good, valuable, and worth pursuing."],
     ["Teleology", "Teleology|teleological", 1, "Purpose or goal-directedness—what something is for."],
     ["Intentionality", "Intentionality", 1, "The \"aboutness\" of thoughts—your thoughts are about things beyond themselves."],
@@ -166,8 +169,8 @@
     ["Maximally Great Being", "Maximally Great Being", 1, "A being with every perfection to the greatest possible degree—all-powerful, all-knowing, perfectly good, and necessary."],
     ["Divine Simplicity", "Divine Simplicity", 1, "The teaching that God isn't made of parts—His attributes are identical with His being."],
     ["Transcendental argument", "Transcendental", 1, "An argument that something (like God) must exist for logic, reason, or knowledge to be possible at all."],
-    ["Disjunctive syllogism", "Disjunctive Syllogism", 1, "Either A or B; not A; therefore B. S-GUOT applies it to worldviews: eliminate the false options, and the one left standing is true."],
-    ["Trilemma", "Trilemma|Liar, Lunatic, or Lord", 1, "C.S. Lewis' argument that, given Jesus' claims, He was either a liar, a lunatic, or Lord—not merely a good teacher."],
+    ["Disjunctive syllogism", "Disjunctive Syllogism", 1, "Either A or B; not A; therefore B. S-GUOT applies it to worldviews: eliminate the false options, and the one left standing is true. It only works if the list of options is complete, so the Six Gates are built to cover every option."],
+    ["Trilemma", "Trilemma|Liar, Lunatic, or Lord", 1, "C.S. Lewis' argument that, given Jesus' claims, He was either a liar, a lunatic, or Lord, not merely a good teacher. Critics add a fourth option, legend (the claims were added later), which is why the history in Axioms 15–17 matters."],
     ["Minimal Facts", "Minimal-Facts|Minimal Facts", 1, "Gary Habermas' method of arguing for the resurrection using only facts accepted by the vast majority of scholars, including skeptics."],
     ["Hilbert's Hotel", "Hilbert's Hotel", 1, "Mathematician David Hilbert's thought experiment about a hotel with infinitely many rooms, used to show the absurdities of an actual infinite."],
     ["Trinity", "Trinity|Tri-Une", 2, "One God eternally existing as three distinct persons—Father, Son, and Holy Spirit—who fully share the one divine nature."],
@@ -175,7 +178,7 @@
     ["Incarnation", "incarnate", 2, "God the Son becoming fully human in Jesus while remaining fully God (John 1:14)."],
     ["Privatio boni", "Privatio Boni|privation", 2, "\"Privation of good\"—Augustine's teaching that evil isn't a created thing but a lack or corruption of good, like rust or a hole."],
     ["Theodicy", "Theodicy", 2, "A defense of God's goodness and justice in light of evil and suffering."],
-    ["Libertarian free will", "Libertarian Free Will", 2, "The ability to genuinely choose between options, rather than just acting out prior causes."],
+    ["Libertarian free will", "Libertarian Free Will", 2, "The view that free choices aren't fully determined by prior causes: in the same situation, you really could have chosen otherwise. Compatibilists define free will differently, as acting on your own desires without being forced."],
     ["Imago Dei", "Imago Dei", 2, "\"Image of God\"—the biblical teaching that every human being is made in God's image, giving each person inherent worth (Genesis 1:27)."],
     ["Sola Fide", "Sola Fide", 2, "\"Faith alone\"—salvation is received through faith in Christ, not earned by works (Ephesians 2:8–9)."],
     ["Sola Scriptura", "Sola Scriptura", 2, "\"Scripture alone\"—the Bible is the final, highest authority for faith and life."],
@@ -183,23 +186,23 @@
     ["Typology", "Typology", 2, "When Old Testament people, events, or rituals foreshadow Christ—like the Passover lamb."],
     ["Messianic prophecy", "Messianic prophecies|Messianic Prophecy", 2, "Old Testament predictions about the coming Messiah."],
     ["Caritas", "caritas", 2, "Latin for self-giving love—the love the Father, Son, and Spirit have shared eternally."],
-    ["Raqia", "raqia", 2, "The Hebrew word in Genesis 1:6–8 translated \"firmament\" or \"expanse\"—something spread or stretched out."],
+    ["Raqia", "raqia", 2, "The Hebrew word in Genesis 1:6–8 translated “firmament” or “expanse.” Its root means to beat or spread out, as with metal. Scholars debate whether ancient readers pictured a solid dome or an open expanse."],
     ["Karma", "karma", 3, "In Hinduism, Buddhism, Jainism, and Sikhism, the moral law of cause and effect that shapes future rebirths."],
     ["Samsara", "Samsara", 3, "The endless cycle of birth, death, and rebirth in Indian religions."],
     ["Anatta", "Anatta", 3, "The Buddhist teaching of \"no-self\"—that there is no permanent, unchanging self."],
     ["Tawhid", "Tawhid", 3, "The Islamic doctrine of God's absolute oneness, which rejects the Trinity."],
     ["Surah", "Surah", 3, "A chapter of the Quran. There are 114."],
     ["Hadith", "hadith", 3, "Reports of Muhammad's words and actions. Sahih al-Bukhari is considered the most authentic collection in Sunni Islam."],
-    ["Satanic Verses", "Satanic Verses", 3, "An incident recorded by early Muslim historians (al-Tabari, Ibn Sa'd) in which Muhammad recited verses praising pagan goddesses, later said to have come from Satan."],
+    ["Satanic Verses", "Satanic Verses", 3, "An incident recorded by early Muslim historians (al-Tabari, Ibn Sa'd) in which Muhammad recited verses praising pagan goddesses, later said to have come from Satan. Many Muslim scholars reject the story as unreliable."],
     ["Tao", "Tao", 3, "In Taoism, the impersonal, nameless \"Way\" said to underlie all things."],
     ["Kami", "kami", 3, "Spirits or divine powers worshiped in Shinto—found in nature, places, and ancestors."],
-    ["Exaltation", "exalted", 3, "In Mormon teaching, the process by which faithful humans can become gods, as God the Father is said to have done."],
+    ["Exaltation", "exalted", 3, "In Latter-day Saint teaching, the process by which faithful humans can become gods, as God the Father is said to have done (a teaching associated with Joseph Smith's King Follett sermon and Lorenzo Snow)."],
     ["Textual criticism", "textual criticism", 4, "The science of comparing manuscripts to recover the original wording of a text."],
     ["Codex Sinaiticus & Vaticanus", "Codex Sinaiticus/Vaticanus|Codex Vaticanus|Codex Sinaiticus", 4, "Two of the oldest near-complete Bibles, written in Greek in the 300s AD."],
     ["Dead Sea Scrolls", "Dead Sea Scrolls", 4, "Ancient Jewish manuscripts discovered near Qumran beginning in 1947, including the oldest known copies of Old Testament books."],
     ["Great Isaiah Scroll", "Great Isaiah Scroll", 4, "A complete Dead Sea Scroll of Isaiah dated to about 125 BC—about 1,000 years older than the oldest copies known before it."],
     ["Koine Greek", "Koine Greek", 4, "The common Greek of the first-century Mediterranean world—the language of the New Testament."],
-    ["Gnostic gospels", "Gnostic gospels", 4, "Writings like the Gospel of Judas, mostly from the second century and later, that claim secret knowledge—written long after the eyewitnesses."],
+    ["Gnostic gospels", "Gnostic gospels", 4, "Writings like the Gospel of Judas and the Gospel of Philip, mostly from the second century and later, that claim secret knowledge. They were written well after the eyewitness generation. (The date of the Gospel of Thomas is debated.)"],
     ["P52", "P52", 4, "A papyrus fragment of John 18, often dated around AD 125–175—one of the oldest New Testament manuscripts."],
     ["Council of Nicaea", "Council of Nicaea", 4, "The AD 325 gathering of church leaders that formally affirmed Jesus is fully God, of the same nature as the Father."],
     ["Ignoratio Elenchi", "Ignoratio Elenchi", 5, "\"Missing the point\"—an argument that may be valid but proves a different conclusion than the one in question."],
@@ -229,13 +232,13 @@
     ["Begging the Question", "Begging the Question", 5, "Assuming the very conclusion you're trying to prove."],
     ["Appeal to Authority", "Appeal to Authority", 5, "Claiming something is true only because an authority said so, without the evidence."],
     ["Self-refutation", "Self-Refutation|self-refuting", 5, "A claim that defeats itself—like \"there is no truth.\""],
-    ["Argument from Silence", "Argument from Silence", 5, "Concluding something is false just because a source doesn't say it in the exact words you expect."],
+    ["Argument from Silence", "Argument from Silence", 5, "Concluding something didn't happen (or isn't true) because a source doesn't mention it. It's weak unless the source would certainly have mentioned it."],
     ["Proof-Texting", "Proof-Texting", 5, "Pulling a verse out of its context to make it say something it doesn't."],
     ["False Dilemma", "False Dilemma", 5, "Pretending there are only two options when there are more."],
-    ["Scientism", "Scientism", 5, "The self-refuting claim that only science can tell us what's true."],
-    ["Infinite Regress", "Infinite Regress", 5, "An endless chain of causes or explanations that never gets started—like aliens made by aliens made by aliens."],
-    ["Historical Revisionism", "Historical Revisionism", 5, "Rewriting history against the evidence to fit a theory."],
-    ["Magic-Wand Hand-Waving", "Magic-Wand Hand-Waving", 5, "Waving away a real problem with a vague \"it just happened somehow.\""]
+    ["Scientism", "Scientism", 5, "The view that science is the only (or by far the best) way to know what's true. Critics argue the strong version refutes itself, since that claim can't be tested scientifically."],
+    ["Infinite Regress", "Infinite Regress", 5, "An endless chain of causes or explanations with no first member, like aliens made by aliens made by aliens. A regress is vicious when each step depends on the one before it to exist or to be explained."],
+    ["Historical Revisionism", "Historical Revisionism", 5, "In its negative sense: rewriting history against the evidence to fit a theory. (Historians also use “revisionism” for honest re-examination of old views.)"],
+    ["Magic-Wand Hand-Waving", "Magic-Wand Hand-Waving", 5, "An informal name for waving away a real problem with a vague “it just happened somehow” instead of a mechanism."]
   ];
   if (window.QT && window.QT.glossExtra) GLOSSARY = GLOSSARY.concat(window.QT.glossExtra);
   var gloss = GLOSSARY.map(function (g) {
@@ -1147,6 +1150,9 @@
     if (!navLinks) return;
     navLinks.classList.toggle("open", open);
     menuButton.setAttribute("aria-expanded", String(open));
+    /* Freeze the page behind the menu so scrolling the menu can't scroll (or pull-to-refresh) the page. */
+    document.documentElement.classList.toggle("menu-open", !!open);
+    if (open) navLinks.scrollTop = 0;
   }
   if (menuButton) {
     menuButton.addEventListener("click", function (e) { e.stopPropagation(); setMenu(!navLinks.classList.contains("open")); });
@@ -1288,28 +1294,9 @@
     document.addEventListener("mouseout", function (e) { if (!e.relatedTarget) glow.classList.remove("on"); });
   });
 
-  /* ---------- 18. TikTok clips (load the embed only when you scroll near it) ---------- */
-  safe("tiktok", function () {
-    var clips = $("#clips");
-    if (!clips) return;
-    var loaded = false;
-    function load() {
-      if (loaded) return;
-      loaded = true;
-      var s = el("script");
-      s.async = true;
-      s.src = "https://www.tiktok.com/embed.js";
-      document.body.appendChild(s);
-    }
-    if ("IntersectionObserver" in window) {
-      var tio = new IntersectionObserver(function (entries) {
-        if (entries.some(function (en) { return en.isIntersecting; })) { tio.disconnect(); load(); }
-      }, { rootMargin: "700px 0px" });
-      tio.observe(clips);
-    } else {
-      load();
-    }
-  });
+  /* ---------- 18. TikTok clips ----------
+     The TikTok embed script was removed on purpose: third-party scripts run with full access
+     to this page (including saved Bible API keys). The Clips section links out instead. */
 
   /* ---------- 19. Landing on a #link ---------- */
   function landOnHash() {
@@ -1356,7 +1343,7 @@
         { t: "Why is there anything at all?", ax: [1], q: ["just here", "who created God"], ask: "Would I accept “it just exists” as an explanation for anything else?",
           x: "If only physical things exist, the universe either explains itself or simply is. But the universe could have been otherwise, and what could have been otherwise needs an explanation outside itself (Axiom 1). “It's a brute fact” hands the universe a free pass you wouldn't give God. That's Special Pleading." },
         { t: "Did it have a beginning?", ax: [2], q: ["quantum vacuum", "Energy can create itself"], ask: "Which model of an eternal past would I defend, and how does it handle entropy?",
-          x: "Three independent routes point to a beginning: an eternal past would already be in heat death, an actual infinite past can't be crossed, and the BGV theorem says an expanding universe has a past boundary. The escape routes (cyclic, emergent) each have unsolved problems, and Axiom 1 still stands even if one worked." },
+          x: "Two scientific routes and one philosophical route point to a beginning: an eternal past would already be in heat death, the BGV theorem says a universe that has on average been expanding has a past boundary (in classical spacetime), and an actual infinite past can't be crossed. The escape routes (cyclic, emergent) each have unsolved problems, and Axiom 1 still stands even if one worked." },
         { t: "Tuned and coded", ax: [3, 5], q: ["multiverse explains", "RNA world solves"], ask: "What evidence would count for design, on my view?",
           x: "The constants sit in a razor-thin life-permitting range, and the first cell needed a code plus a machine to read it. A multiverse needs its own tuned generator, and no unguided path to a genetic code is known. This is the best explanation on the table, not a proof." },
         { t: "Can I trust my own mind?", ax: [6, 7, 8], q: ["Brain damage", "only path to truth"], ask: "On my view, why should I trust my reasoning about this very question?",
@@ -1392,9 +1379,9 @@
         { t: "The crucifixion", ax: [17], q: ["Jesus wasn't crucified"], ask: "What's the oldest source that says He wasn't crucified?",
           x: "Paul's creed (within 3 to 5 years), Tacitus, Josephus and nearly every historian, skeptics included, say Jesus was crucified. Qur'an 4:157 denies it six centuries later, with no earlier source." },
         { t: "What Christians actually teach", ax: [13, 14], q: ["Trinity is polytheism"], ask: "Is the Trinity I'm rejecting the one Christians actually hold?",
-          x: "Qur'an 5:116 describes the Trinity as God, Jesus and Mary. No Christian teaches that. Christians believe in one God in three persons. The love argument for the Trinity (Axiom 13) is support only, because Muslims reply with God's eternal attributes." },
+          x: "Qur'an 5:116 rebukes taking Jesus and Mary as gods besides God. That isn't the Trinity, and no Christian teaches it. Christians believe in one God in three persons. The love argument for the Trinity (Axiom 13) is support only, because Muslims reply with God's eternal attributes." },
         { t: "Assurance and grace", ax: [20], q: ["Muslims honor Jesus"], ask: "How can I know I'm forgiven if my deeds are weighed?",
-          x: "Islam weighs good deeds against bad with no guarantee (Qur'an 46:9; 21:47). The gospel says Christ's work is finished (John 19:30) and that there is no condemnation for those in Him (Romans 8:1)." }
+          x: "Islam weighs good deeds against bad, with hope in God's mercy but no guarantee (Qur'an 46:9; 21:47). The gospel says Christ's work is finished (John 19:30) and that there is no condemnation for those in Him (Romans 8:1)." }
       ],
       best: ["“The Gospel was corrupted. The real Injil is lost.”", "Qur'an 5:47 tells Christians of Muhammad's day to judge by the Gospel in their hands, which is our New Testament. No lost Injil has ever been found."],
       fair: "Be gracious: Muslims are people made in God's image first. Press the argument and keep the kindness." },
@@ -1422,7 +1409,7 @@
         { t: "What “all paths” claims", ax: [8], q: ["All religions teach"], ask: "Do I think the religions that claim to be the only way are mistaken?",
           x: "“All paths lead to God” is a claim about every religion at once, and it's an exclusive one: it says anyone who thinks their path is the only one is wrong." },
         { t: "Where the paths collide", ax: [16, 17], q: ["Muslims honor Jesus", "Buddhism needs no God"], ask: "Which of these can I accept without rejecting another?",
-          x: "Jesus says He is the only way (John 14:6). Islam says He wasn't crucified. Buddhism says there is no Creator. Hinduism says all is one. These aren't different views of one thing, they're contradictions." },
+          x: "Jesus says He is the only way (John 14:6). Islam says He wasn't crucified. Buddhism says there is no Creator. Advaita Hinduism says all is one. These aren't different views of one thing, they're contradictions." },
         { t: "The elephant problem", ax: [8], q: ["blind men and the elephant"], ask: "On what basis do I see more than they do?",
           x: "The “blind men and the elephant” parable only works if the storyteller can see the whole elephant. That's a claim to a view above every religion." },
         { t: "Respect vs. truth", ax: [20], q: ["only way is arrogant"], ask: "Would I want a doctor who said all diagnoses are equally valid?",
@@ -1443,7 +1430,7 @@
         { t: "Karma with no judge", ax: [9, 10], q: ["Reincarnation explains"], ask: "Who or what makes karma moral?",
           x: "If karma is impersonal cause and effect, it can't tell right from wrong, and no one is wronged or able to forgive. Moral law implies a lawgiver (Axioms 9 and 10)." },
         { t: "Desire to end desire", ax: [8], q: ["Suffering comes from desire"], ask: "Is the longing itself a clue?",
-          x: "Wanting to end desire is itself a desire, while Christianity answers longing instead of erasing it (Psalm 16:11; John 6:35). Fair note: Buddhists have a reply on “no-self” and rebirth (a flowing stream), so the first-cause and no-judge points are the stronger ones." },
+          x: "Buddhism aims to end craving; Christianity answers our deepest longing instead of extinguishing it (Psalm 16:11; John 6:35). Fair note: Buddhists have a reply on “no-self” and rebirth (a flowing stream), so the first-cause and no-judge points are the stronger ones." },
         { t: "Self-effort or grace?", ax: [20], q: ["only way is arrogant"], ask: "What if the problem is bigger than self-improvement can fix?",
           x: "The Eightfold Path is a ladder you climb. The gospel is a gift you receive (Ephesians 2:8–9): God came down because the debt couldn't be paid from below." }
       ],
@@ -1458,7 +1445,7 @@
         { t: "The gospel itself", ax: [20], q: ["faith plus works"], ask: "Does my church's teaching match what Paul preached?",
           x: "Paul says we're justified by faith apart from works (Romans 3:28; Ephesians 2:8–9) and that any other gospel is cursed (Galatians 1:8–9). Trent (Session 6, canon 9) anathematizes the teaching of faith alone. James 2 is about faith shown before others, and Abraham was credited righteous in Genesis 15 before the work in Genesis 22." },
         { t: "Peter and the pope", ax: [15], q: ["first pope", "Pope is infallible"], ask: "Where does Scripture say the office continues?",
-          x: "Matthew 16 names Peter's confession as the rock, and nothing says it passes to successors. Paul corrected Peter (Galatians 2:11), James led the council in Acts 15, and Pope Honorius I was condemned by a council in AD 680, which complicates infallibility (defined in 1870)." },
+          x: "Protestants often read the rock as Peter's confession, and even if it's Peter himself, nothing says the role passes to successors. Paul corrected Peter (Galatians 2:11), James led the council in Acts 15, and Pope Honorius I was condemned by a council in AD 680, which complicates infallibility (defined in 1870)." },
         { t: "Mary, the saints and purgatory", ax: [20], q: ["pray to Mary", "Purgatory"], ask: "Is there a New Testament example of praying to Mary?",
           x: "There is one mediator (1 Timothy 2:5), Christ's sacrifice was once for all (Hebrews 10:10–14), and Mary called God her Savior (Luke 1:47). Honor Mary as blessed without building doctrines on silence." },
         { t: "Scripture and tradition", ax: [15], q: ["Sacred Tradition", "Mass re-presents"], ask: "Which traditions can be tested against Scripture?",
@@ -1473,7 +1460,7 @@
         { t: "Know your own labels", ax: [13, 14, 19], q: ["ontological argument", "Daniel was written"], ask: "Which of my arguments would I lead with, and which would I hold back?",
           x: "Not every axiom is a proof. Axiom 13 (Tri-Une love) is a best-fit argument, Axiom 14's ontological piece is supplementary, and Axiom 19 (prophecy) is cumulative and partly debated. Say so before an opponent does." },
         { t: "Evil and hell", ax: [12, 20], q: ["why is there so much evil", "Hell is unfair"], ask: "What would I say to someone who is hurting, before I say anything philosophical?",
-          x: "The logical problem of evil is answered. The emotional and evidential problem is harder, and the honest reply is humility plus the Cross. On hell, Christians differ on its nature, so don't overclaim." },
+          x: "The logical problem of evil is widely considered answered (Plantinga). The emotional and evidential problem is harder, and the honest reply is humility plus the Cross. On hell, Christians differ on its nature, so don't overclaim." },
         { t: "Contradictions and copyists", ax: [15], q: ["contradictory creation accounts", "400,000 variants"], ask: "Can I explain the difference between a difference and a contradiction?",
           x: "Most alleged contradictions are differences in detail, viewpoint or idiom. A few numbers are likely copyist slips, which affect no doctrine. Be upfront about Mark 16:9–20 and John 7:53–8:11." },
         { t: "Everything hinges on the resurrection", ax: [16, 17], q: ["hallucinated", "stole the body"], ask: "Could I lay out the evidence in three minutes without overclaiming?",
@@ -1737,7 +1724,7 @@
           { t: "Not fully. My reasoning might be unreliable.", d: 15, n: "Consistent, but it cuts both ways: you've also lowered your confidence in the reasoning that led you to atheism." }] },
         { ax: 6, q: "Is your conscious experience (what it's like to see red or feel pain) nothing but neurons firing?", o: [
           { t: "Yes, experience is identical to brain activity.", d: 5, n: "Consistent. The price: nobody has shown how physical facts produce what-it's-like, the Hard Problem (Axiom 6). Correlation isn't identity." },
-          { t: "Consciousness is an illusion.", d: 25, n: "An illusion needs someone to experience it. If the experience is an illusion, who's being fooled? That's Self-Refutation." },
+          { t: "Consciousness is an illusion.", d: 25, n: "An illusion needs someone to experience it. If the experience is an illusion, who's being fooled? Critics call that view self-refuting." },
           { t: "It's something more than physical.", d: 35, n: "That's a step out of materialism. If mind is more than matter, Gate 1 is already open (Axiom 6)." }] },
         { ax: 8, q: "Were the laws of logic (nothing can be true and false at once) true before any humans existed?", o: [
           { t: "Yes, they're true everywhere and always.", d: 20, n: "Then something immaterial, universal and necessary exists that isn't matter. What grounds it? (Axiom 8)" },
@@ -1783,8 +1770,8 @@
           { t: "Yes, I'm sure.", d: 15, n: "On what basis? Qur'an 46:9 has Muhammad saying he doesn't know what will be done with him." },
           { t: "No, it depends on my deeds and God's will.", d: 0, n: "Consistent with Islam. The price: no assurance. The gospel offers it because Christ's work is finished (Romans 8:1; John 19:30)." },
           { t: "God is merciful, so probably.", d: 5, n: "A hope, not an assurance. The real question is what satisfies justice, and that's where the Cross comes in (Axiom 20)." }] },
-        { ax: 14, q: "The Qur'an rejects a Trinity of God, Jesus and Mary (5:116). Is that what Christians believe?", o: [
-          { t: "Yes.", d: 20, n: "No Christian teaches that Mary is part of the Trinity. The Qur'an argues against a view Christians don't hold (Axiom 14)." },
+        { ax: 14, q: "Qur'an 5:116 rebukes taking Jesus and Mary as gods besides God. Is that what Christians believe?", o: [
+          { t: "Yes.", d: 20, n: "No Christian worships Mary as God. If the verse is aimed at the Trinity, it argues against a view Christians don't hold (Axiom 14)." },
           { t: "No, but the real Trinity is wrong too.", d: 5, n: "Consistent, and fair. Now the debate is about the real doctrine: one God in three persons." },
           { t: "I'm not sure what Christians believe.", d: 10, n: "Worth finding out before rejecting it: one essence, three persons, never three gods." }] }
       ] },
@@ -2330,7 +2317,7 @@
       { id: "general", name: "General audience", ax: [2, 3, 9, 17],
         open: "Every worldview has to answer four questions: why there's a universe at all, why it's tuned for life, why right and wrong are real, and what happened to Jesus. Tonight I'll show you that only one worldview answers all four, and I'll do it using what the other side already admits." },
       { id: "atheist", name: "Atheist", ax: [2, 3, 5, 9, 17],
-        open: "I'm not going to ask you to take anything on faith tonight. Every point I make is backed by something atheist and agnostic experts have already admitted. At the end, I'll ask you one question: which premise do you deny, and what does denying it cost you?" },
+        open: "I'm not going to ask you to take anything on faith tonight. Every point I make rests on evidence, and most are backed by what atheist and agnostic experts have already admitted. At the end, I'll ask you one question: which premise do you deny, and what does denying it cost you?" },
       { id: "agnostic", name: "Agnostic", ax: [2, 3, 6, 17],
         open: "You've said you don't know whether God exists. That's an honest place to start. So let's not start with what we don't know. Let's start with what we do, and see where it points." },
       { id: "muslim", name: "Muslim", ax: [15, 17, 16, 11],

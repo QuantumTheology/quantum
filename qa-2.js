@@ -28,7 +28,7 @@
   q("mor", "“Where was God during the Holocaust?”",
     "Stolen Concept",
     "Calling the Holocaust evil assumes objective right and wrong. Humans did it by abusing freedom, and God entered the worst of it in the Cross.",
-    "Many Christians died resisting it (Bonhoeffer, Corrie ten Boom). The question assumes God owes us an explanation for every atrocity, yet the Bible says He suffers with the innocent (Isaiah 63:9) and will judge every evil (Revelation 20:12).",
+    "Many Christians resisted it, some at the cost of their lives: Bonhoeffer was executed, and Corrie ten Boom's family hid Jews, with her father and sister dying in custody. The question assumes God owes us an explanation for every atrocity, yet the Bible says He suffers with the innocent (Isaiah 63:9) and will judge every evil (Revelation 20:12).",
     "holocaust where was god nazi genocide", 12);
   q("mor", "“Hell is unfair. Why punish finite sins forever?”",
     "Category Error",
@@ -68,7 +68,7 @@
   q("mor", "“The Bible is sexist and oppresses women.”",
     "Chronological Snobbery",
     "Genesis 1:27 makes men and women equally the image of God, women were the first witnesses of the resurrection, and Paul says husbands are to love like Christ (Ephesians 5:25).",
-    "Compared with the ancient world, Jesus' treatment of women was radical (John 4; Luke 10:38–42; Matthew 28:1–10). Women led (Deborah, Priscilla, Phoebe). Women's testimony wasn't valued in Roman law, yet all four Gospels put women first at the empty tomb, which is an embarrassing detail nobody would invent.",
+    "Compared with the ancient world, Jesus' treatment of women was radical (John 4; Luke 10:38–42; Matthew 28:1–10). Women led (Deborah, Priscilla, Phoebe). Women's testimony carried little weight in Jewish courts (Josephus, Antiquities 4.219), yet all four Gospels put women first at the empty tomb, which is an embarrassing detail nobody would invent.",
     "women misogyny sexist bible equality patriarchy", 9);
   q("mor", "“The Bible is homophobic and outdated.”",
     "Chronological Snobbery & Equivocation",
@@ -92,8 +92,8 @@
     "witches kill exodus 22 18 witchcraft law", 9);
   q("mor", "“God sent bears to kill children for mocking Elisha (2 Kings 2:23–24).”",
     "Straw Man",
-    "The Hebrew describes a mob of young men, not little kids, who threatened God's prophet at Bethel, a center of idol worship. It's a hard passage, but it isn't a story of a mean God.",
-    "The Hebrew <i>na'arim</i> can mean youths. “Go up, baldhead” was a taunt to leave (Elijah had just gone up). It happened in the context of covenant curses (Leviticus 26:21–22) and a hostile city. Don't pretend it's easy: say it's in the category of rare and sober warnings.",
+    "The Hebrew can describe a gang of youths rather than little kids: who threatened God's prophet at Bethel, a center of idol worship. It's a hard passage, but it isn't a story of a mean God.",
+    "The text says <i>ne'arim qetannim</i>, “young lads,” and <i>na'ar</i> is used of teenagers and young men (Joseph at 17, Absalom as a soldier), so it doesn't have to mean small children. “Go up, baldhead” was a taunt to leave (Elijah had just gone up). It happened in the context of covenant curses (Leviticus 26:21–22) and a hostile city. Don't pretend it's easy: say it's in the category of rare and sober warnings.",
     "elisha bears children mocking bald 2 kings", 9);
   q("mor", "“In Job, God gambles with Satan for fun.”",
     "Straw Man",
@@ -118,7 +118,7 @@
   q("mor", "“Religion causes most wars.”",
     "Hasty Generalization",
     "In the <i>Encyclopedia of Wars</i> (Phillips and Axelrod), only about 7% of 1,763 conflicts were primarily religious.",
-    "Charles Phillips and Alan Axelrod catalogued 1,763 wars and found about 123 (7%) religiously motivated, and about half of those involved Islam. Most wars were about land, power and wealth. Be fair: this doesn't excuse religious violence.",
+    "Charles Phillips and Alan Axelrod catalogued 1,763 wars and found about 123 (7%) religiously motivated,. Most wars were about land, power and wealth. Be fair: this doesn't excuse religious violence.",
     "religion causes wars violence encyclopedia of wars", 19);
   q("mor", "“Hitler was a Christian.”",
     "Equivocation",
@@ -168,7 +168,7 @@
   q("mor", "“Original sin is unfair. Why are we punished for Adam's sin?”",
     "Straw Man",
     "We aren't punished only for Adam. We each sin, and Jesus offers an even bigger gift, righteousness that comes the same way (Romans 5:12–19).",
-    "Paul's argument is that we inherited a broken nature and then add our own sins, and Christ's obedience reverses the whole thing. Chesterton called Original Sin the one empirically verifiable doctrine: look around.",
+    "Paul's argument is that we inherited a broken nature and then add our own sins, and Christ's obedience reverses the whole thing. Chesterton called Original Sin the only part of Christian theology that can really be proved: look around.",
     "original sin adam unfair punished inherited", 20);
 
   /* ---------- BIBLE & HISTORY ---------- */
@@ -190,12 +190,12 @@
   q("bib", "“Constantine and Nicaea picked the books of the Bible.”",
     "Historical Revisionism",
     "Nicaea (AD 325) didn't discuss the canon at all. The four Gospels were recognized by AD 180 (Irenaeus), and Athanasius listed all 27 books in AD 367.",
-    "The church recognized books that were already in use based on apostolic origin, consistency with the faith, and wide acceptance, it didn't create them. The “vote on Jesus' divinity” story comes from The Da Vinci Code, not history: Arius lost by about two votes to 300, and worship of Jesus as God is attested centuries earlier (Pliny, AD 112).",
+    "The church recognized books that were already in use based on apostolic origin, consistency with the faith, and wide acceptance, it didn't create them. The “vote on Jesus' divinity” story comes from The Da Vinci Code, not history: only two of roughly 300 bishops refused to sign against Arius, and worship of Jesus as God is attested centuries earlier (Pliny, AD 112).",
     "constantine nicaea canon picked books da vinci code", 15);
   q("bib", "“What about the lost gospels (Thomas, Judas, Mary)?”",
     "Appeal to Novelty",
-    "They were written in the 2nd–4th centuries, long after the eyewitnesses, by Gnostics who taught that the material world is evil. They aren't lost, they were rejected.",
-    "The Gospel of Thomas is usually dated about AD 140–180, and Judas about AD 280. No eyewitness is in them. The four Gospels were written within the lifetimes of eyewitnesses and accepted early. The Nag Hammadi library (1945) shows a different religion, not an alternative Jesus.",
+    "They were written in the 2nd–4th centuries, long after the eyewitnesses, mostly from Gnostic-leaning groups who taught that the material world is evil. They aren't lost, they were rejected.",
+    "Most scholars date the Gospel of Thomas to the 2nd century (a minority argue some sayings are earlier), and the Gospel of Judas to about AD 150–180 (our only copy is from around AD 280). No eyewitness is in them. The four Gospels were written within the lifetimes of eyewitnesses and accepted early. The Nag Hammadi library (1945) shows a different religion, not an alternative Jesus.",
     "lost gospels thomas judas gnostic nag hammadi mary", 15);
   q("bib", "“The Gospels are anonymous and written decades later.”",
     "Chronological Snobbery",
@@ -215,7 +215,7 @@
   q("bib", "“Jesus is a copy of Horus, Mithras or other pagan gods.”",
     "Parallelomania",
     "The claims about Horus (virgin birth, Dec 25, 12 disciples, crucified) come from modern books and videos, not Egyptian sources. Even skeptics like Ehrman reject the copycat theory.",
-    "Horus was conceived through Isis and the dead Osiris, not a virgin, and wasn't crucified. Roman Mithraism emerged in the first century AD, and Mithras has no death-and-resurrection story. The film <i>Zeitgeist</i> made these claims up.",
+    "Horus was conceived through Isis and the dead Osiris, not a virgin, and wasn't crucified. Roman Mithraism emerged in the first century AD, and Mithras has no death-and-resurrection story. The film <i>Zeitgeist</i> popularized these claims from 19th- and 20th-century writers like Gerald Massey, not from ancient sources.",
     "copy horus mithras pagan dionysus krishna zeitgeist copycat", 17);
   q("bib", "“Constantine invented Christianity (or Jesus' divinity).”",
     "Historical Revisionism",
@@ -230,7 +230,7 @@
   q("bib", "“Archaeology contradicts the Bible. Jericho, for example.”",
     "Hasty Generalization",
     "Archaeology has confirmed Pilate, Caiaphas, Gallio, Erastus, the Pool of Siloam, and the Tel Dan “House of David.” Jericho's dating is debated among archaeologists.",
-    "The Pilate Stone (1961), Caiaphas' ossuary, the Gallio inscription at Delphi, the Erastus inscription at Corinth (Romans 16:23), the Siloam pool (John 9), and the Tel Dan Stele all confirm Bible people and places. Jericho depends on how you date the pottery (Kenyon vs. Wood).",
+    "The Pilate Stone (1961), Caiaphas' ossuary, the Gallio inscription at Delphi, the Erastus inscription at Corinth (Romans 16:23; whether it's the same Erastus is debated), the Siloam pool (John 9), and the Tel Dan Stele all confirm Bible people and places. Jericho depends on how you date the pottery (Kenyon vs. Wood).",
     "archaeology contradicts bible jericho pilate stone", 15);
   q("bib", "“Nazareth didn't exist.”",
     "Argument from Silence",
@@ -259,12 +259,12 @@
     "methuselah ages 900 years lifespan genesis", 15);
   q("bib", "“The firmament is a solid dome. The Bible is pre-scientific.”",
     "Word-Concept Fallacy & Presentism",
-    "The Hebrew <i>raqia</i> means “expanse,” and Genesis 1 defines it as the sky where birds fly (Genesis 1:20). It's not a glass dome.",
-    "God calls the <i>raqia</i> “Sky” (Genesis 1:8), the sun and stars are set in it (1:14–17), and Isaiah 40:22 says God “stretches out the heavens like a curtain.” That fits the expanding universe.",
+    "The Hebrew <i>raqia</i> comes from a word for spreading or hammering out, and scholars debate whether ancient readers pictured a solid dome. Either way, Genesis uses everyday language of appearance, and its point is theological: the sky is something God made, not a god.",
+    "God calls the <i>raqia</i> “Sky” (Genesis 1:8), the sun and stars are set in it (1:14–17), and Isaiah 40:22 says God “stretches out the heavens like a curtain.” Describing the sky as it looks isn't teaching cosmology, any more than saying “sunrise” is. Don't claim these verses predicted modern science either.",
     "firmament dome flat earth outer space raqia", 15);
   q("bib", "“The Bible teaches a flat earth: the ‘circle of the earth,’ the ‘four corners.’”",
     "Word-Concept Fallacy",
-    "Isaiah 40:22 says “circle” (<i>khug</i>, a sphere or circuit). “Four corners” is an idiom for the four compass directions, like “the ends of the earth.”",
+    "Isaiah 40:22 says “circle” (<i>khug</i>, a circle, circuit or horizon; it doesn't teach a flat disk, and it isn't a modern word for “sphere” either). “Four corners” is an idiom for the four compass directions, like “the ends of the earth.”",
     "Job 26:7 says God hangs the earth on nothing. People today say “sunrise” and “the four corners of the globe” without teaching a flat earth. Medieval scholars like Bede and Aquinas taught a round earth.",
     "flat earth circle four corners bible round", 15);
   q("bib", "“Bible science errors: bats as birds, rabbits chewing cud, pi = 3, the mustard seed.”",
@@ -280,11 +280,11 @@
   q("bib", "“Daniel was written after the events, so the prophecy is fake.”",
     "Begging the Question",
     "Even on the late (165 BC) dating, Daniel's picture of the Messiah being cut off and the Temple destroyed (9:26) was still centuries ahead. And the date is disputed.",
-    "Fragments of Daniel at Qumran are dated to the late 2nd century BC, leaving little time for it to become authoritative if written about 165 BC. Daniel has early Aramaic features, and Josephus says Daniel was shown to Alexander. Be honest that the debate is real.",
+    "Fragments of Daniel at Qumran are dated to the late 2nd century BC, leaving little time for it to become authoritative if written about 165 BC. Daniel has early Aramaic features, and Josephus says Daniel was shown to Alexander (a story historians doubt). Be honest that the debate is real.",
     "daniel late date maccabean prophecy after the fact", 19);
   q("bib", "“Isaiah has multiple authors, so the prophecies are post-dated.”",
     "Non Sequitur",
-    "Even if chapters 40–66 were written in the 500s BC, that's still centuries before Jesus. And the Great Isaiah Scroll (125 BC) shows chapters 39 and 40 with no break.",
+    "Even if chapters 40–66 were written in the 500s BC, that's still centuries before Jesus.",
     "Critics debate the authorship of Isaiah. But the Great Isaiah Scroll, including chapter 53, is dated to about 125 BC, a century before Jesus, and the Septuagint translated Isaiah in the 2nd century BC. Any date for the text beats Jesus.",
     "isaiah multiple authors deutero isaiah late prophecy", 19);
 })();

@@ -1,0 +1,101 @@
+/* =========================================================
+   QuantumTheology · style4.css (v2.1 additions)
+   Part 5 rebuild, Clips card, skip link, no-JS notice, polish
+   ========================================================= */
+
+/* ---------- skip link (keyboard + screen readers) ---------- */
+.skip{
+  position:absolute;left:12px;top:-60px;z-index:200;padding:10px 16px;border-radius:12px;
+  background:linear-gradient(100deg,#7c5cf0,#3b82f6);color:#fff;font-weight:800;transition:top .2s var(--ease);
+}
+.skip:focus{top:12px;opacity:1}
+
+/* ---------- no-JS notice ---------- */
+.nojs{
+  margin:90px auto 0;max-width:760px;padding:16px 20px;border-radius:16px;text-align:center;
+  border:1px solid rgba(251,191,119,.4);background:rgba(251,191,119,.08);color:#f5dfbd;
+}
+
+/* ---------- Part 5 · Why Atheism Fails ---------- */
+#atheism .def-note{
+  margin-top:16px;padding:14px 17px;border-radius:14px;
+  background:rgba(255,255,255,.035);border:1px dashed rgba(167,139,250,.35);font-size:15px;
+}
+#atheism .def-note a{font-weight:800;white-space:nowrap}
+.debts{counter-reset:debt}
+.card.debt{position:relative;display:flex;flex-direction:column;overflow:hidden}
+.card.debt::before{
+  counter-increment:debt;content:counter(debt);
+  position:absolute;right:14px;bottom:-26px;font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:130px;line-height:1;color:rgba(167,139,250,.07);pointer-events:none;
+}
+.card.debt .card-top{flex-wrap:wrap;row-gap:8px}
+.card.debt h3{margin:12px 0 2px;font-size:21px}
+.card.debt .objection,.card.debt .evidence{font-size:14.5px;line-height:1.65}
+.card.debt .evidence a,.verdict-card a{font-weight:800;white-space:nowrap}
+.card.debt .evidence{margin-bottom:0}
+.grid.two{margin-top:16px}
+.verdict-card{
+  border-color:rgba(110,231,183,.28);
+  background:radial-gradient(520px circle at 0% 0%,rgba(110,231,183,.11),rgba(0,0,0,0) 60%),var(--card-bg);
+}
+.verdict-card.fair{
+  border-color:rgba(103,232,249,.28);
+  background:radial-gradient(520px circle at 100% 0%,rgba(103,232,249,.1),rgba(0,0,0,0) 60%),var(--card-bg);
+}
+.verdict-card h3{font-size:21px}
+
+/* ---------- Clips (static creator card, no third-party script) ---------- */
+.tt-card{
+  display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:18px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:left;max-width:440px;width:100%;
+}
+.tt-avatar{
+  flex:0 0 58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#fff;
+  background:linear-gradient(135deg,#a78bfa,#60a5fa 55%,#67e8f9);
+  box-shadow:0 0 0 3px rgba(6,7,15,1),0 0 0 5px rgba(167,139,250,.5),0 0 30px -6px rgba(103,232,249,.8);
+}
+.tt-meta{display:flex;flex-direction:column;line-height:1.35}
+.tt-meta strong{font-size:18px;color:var(--text)}
+.tt-meta span{color:var(--muted);font-size:14px}
+.card p.tt-note{margin:0;font-size:12.5px}
+
+/* ---------- footer ---------- */
+.foot-fine{font-size:12px;margin-top:25px}
+
+/* ---------- small polish ---------- */
+::selection{background:rgba(167,139,250,.35);color:#fff}
+html{scrollbar-color:rgba(167,139,250,.45) transparent}
+img{max-width:100%;height:auto}
+@media(max-width:700px){
+  .grid.two{grid-template-columns:1fr}
+  .card.debt::before{font-size:100px;bottom:-18px}
+  .card.debt h3,.verdict-card h3{font-size:19px}
+  .tt-card{padding:14px 16px}
+}
+@media print{
+  .aurora,#stars,.cursor-glow,.botnav,.rail,.to-top,header,.toasts{display:none !important}
+  body{background:#fff;color:#000}
+  .js .pre-bloom{opacity:1 !important}
+}
+
+/* ---------- Mobile scroll fixes (menu + panels) ----------
+   Bug: on phones, scrolling to the end of the MENU dropdown kept going into the page behind it,
+   and swiping back up at the top of the page triggered the browser's pull-to-refresh.
+   Fix: scrollable panels keep their scrolling to themselves, the page is frozen while the menu is open,
+   and heights use the real visible viewport (dvh) so the last items aren't hidden behind the browser bar. */
+.nav-links,.finder-panel,.sheet-panel,.kit-panel,.kit-list,.bible-text,.os-out{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.menu-open,html.locked{overflow:hidden;overscroll-behavior:none}
+html.menu-open body,html.locked body{overscroll-behavior:none}
+.nav-links{max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px)}
+.finder-panel{max-height:calc(100dvh - 96px)}
+.sheet-panel{max-height:min(82dvh,760px)}
+@media(max-width:700px){
+  /* leave room for the bottom bar so "What Now?" and the last links are reachable */
+  .nav-links{max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);padding-bottom:16px}
+  .nav-links a{padding:11px 12px}
+}
+/* Menu panel: fully opaque so page text never shows through it, and the back-to-top button hides while it's open */
+.nav-links{background:#0f1120}
+html.menu-open .to-top{opacity:0;visibility:hidden;pointer-events:none}

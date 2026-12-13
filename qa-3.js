@@ -20,7 +20,7 @@
     "animals before man genesis 2 19 order contradiction", 15);
   q("con", "“Where did Cain's wife come from?”", "Argument from Silence",
     "Adam and Eve had many other children (Genesis 5:4). Cain married a sister or niece, which was necessary at the start and wasn't dangerous genetically until later.",
-    "Genesis 5:4 says Adam “had other sons and daughters.” Early humans carried few genetic mutations, so close marriage was safe. The Law forbade it only much later (Leviticus 18). The Bible isn't hiding it, it's a short account.",
+    "Genesis 5:4 says Adam “had other sons and daughters.” Many Christians suggest early humans carried far fewer harmful mutations, so close marriage wasn't yet dangerous. That's a reasonable suggestion, not something the text states. The Law forbade it only much later (Leviticus 18). The Bible isn't hiding it, it's a short account.",
     "cain wife who did cain marry incest genesis 4", 15);
   q("con", "“God said Adam would die ‘in the day’ he ate, but Adam lived 930 years.”", F,
     "Death entered that day: spiritual separation from God, shame, expulsion, and the beginning of the process of physical death. Hebrew idiom for “day” can mean “when.”",
@@ -63,7 +63,7 @@
     "The two books may be counting chariot units vs. men. The other options are a copyist's slip. In either case, no one's faith or doctrine rests on that number.",
     "7000 700 chariots david 1 chronicles 19 2 samuel 10", 15);
   q("con", "“Solomon's stalls: 40,000 (1 Kings 4:26) or 4,000 (2 Chronicles 9:25)?”", F,
-    "One possible solution: 4,000 stalls, with 10 horses each, equals 40,000 horses. The Greek text of 1 Kings 4:26 also reads 4,000.",
+    "One possible solution: 4,000 stalls, with 10 horses each, equals 40,000 horses. Or 40,000 is a copyist's slip for 4,000.",
     "It could be a stalls-vs-horses count or a copyist's error in the Hebrew of Kings. Either way, it's a number on a stable, not a doctrine.",
     "solomon stalls 40000 4000 horses kings chronicles", 15);
   q("con", "“Ahaziah was 22 (2 Kings 8:26) or 42 (2 Chronicles 22:2)?”", F,

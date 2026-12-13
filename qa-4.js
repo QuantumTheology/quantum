@@ -11,7 +11,7 @@
     "genealogy matthew luke joseph heli jacob jesus lineage", 16);
   q("con", "“Luke's census under Quirinius is a historical error.”", "Argument from Silence",
     "Luke 2:2 can be read “this census took place before Quirinius was governor of Syria,” and Quirinius appears to have held an earlier role in the region. Luke is accurate on dozens of other details.",
-    "The Greek “first” (<i>prōtē</i>) with a genitive can mean “before.” Inscriptional evidence (the Lapis Tiburtinus) may point to Quirinius serving twice, and Tertullian reports an earlier census under Saturninus. We can't be certain, but the objection is built on an absence of evidence, and Luke's record in Acts is repeatedly confirmed (Gallio, Sergius Paulus, politarchs).",
+    "The Greek “first” (<i>prōtē</i>) with a genitive can mean “before.” Inscriptional evidence (the Lapis Tiburtinus, which doesn't name the official it describes) may point to Quirinius serving twice, and Tertullian reports an earlier census under Saturninus. We can't be certain, but the objection is built on an absence of evidence, and Luke's record in Acts is repeatedly confirmed (Gallio, Sergius Paulus, politarchs).",
     "quirinius census luke 2 2 error historical bethlehem", 15);
   q("con", "“Matthew has the flight to Egypt, but Luke has them go straight home to Nazareth.”", "Argument from Silence",
     "Luke's “they returned to Galilee” (2:39) is a compressed summary that skips the Egypt episode Matthew details. Neither says nothing happened in between.",
@@ -123,7 +123,7 @@
     "jesus broke sabbath healing grain pharisees", 16);
   q("con", "“John 3:13 says no one has gone up to heaven, but Elijah did (2 Kings 2:11).”", "Hasty Generalization",
     "Jesus is saying no one has gone up to heaven to learn heavenly things and come back to tell us. He alone came down and can speak with authority.",
-    "The context is about revealing heavenly truths (3:12). Elijah was taken up but didn't return to teach them. Jesus claims a unique origin.",
+    "The context is about revealing heavenly truths (John 3:12). Elijah was taken up but didn't return to teach them. Jesus claims a unique origin.",
     "john 3 13 no one ascended elijah 2 kings 2", 16);
   q("con", "“Paul's conversion accounts differ: his companions heard the voice (Acts 9:7), or didn't (22:9).”", F,
     "In Greek, “heard” with a different case means “heard a sound” vs. “understood the speech.” They heard the sound but didn't understand the voice.",

@@ -6,14 +6,18 @@ Static site, no build step. Open `index.html` through any local server:
 python -m http.server 5173
 ```
 
+Live at https://quantumtheology.github.io/quantum/
+
 ## What's inside
 
-- **20 hardened axioms** with strength labels, best objection, answer, and cost of escape (`data/axioms.js`)
-- **Six gates + 24 worldviews** (`data/worldviews.js`), plus the ranked Islam section and the hardening log
-- **81-event sourced timeline** with certainty labels and a gap calculator (`data/timeline.js`)
-- **260 debate answers** in six files (`data/qa-1.js` to `data/qa-6.js`), each with fallacy, quick answer, full breakdown
+- **50 hardened axioms** with strength labels, best objection, answer and cost of escape (`data/axioms.js`, `data/axioms-2.js`)
+- **Why Atheism Fails (Part 5):** six debts, each with its strength, the best atheist reply, and why that reply falls short (`index.html`, `#atheism`)
+- **29 admissions from the other side**, with quotes and paraphrases marked (`data/concessions.js`)
+- **Six gates + 24 worldviews**, the ranked Islam section and the hardening log (`data/worldviews.js`)
+- **Sourced timeline** with certainty labels and a gap calculator (`data/timeline.js`)
+- **260 debate answers** in six files (`data/qa-1.js` to `data/qa-6.js`), each with fallacy, quick answer and full breakdown
 - **Training Arena** with 10 activities, XP, streaks and badges (`js/arena.js`, `data/arena.js`)
-- **Bible reader**: KJV and WEB built in (public domain). ESV and NIV load through their official free APIs with your own key, or open on Bible Gateway (`js/bible.js`)
+- **Bible reader:** KJV and WEB built in (public domain). ESV and NIV load through their official free APIs with your own key, or open on Bible Gateway (`js/bible.js`)
 
 ## Editing content
 
@@ -25,9 +29,25 @@ q("sci", "The objection", "Fallacy name", "Quick answer (1-2 sentences)", "Full 
 
 Categories: `sci god mor bib con jes isl rel chu`.
 
+When you correct or soften a claim, add a line to `Q.fixes` in `data/worldviews.js`. It shows up in the public hardening log.
+
+After editing, bump `?v=13` to the next number in `index.html` so browsers fetch the new files.
+
+## Security
+
+- A **Content Security Policy** in `index.html` only allows scripts from this site and network calls to the three Bible APIs. If you add a new outside service, add its domain to `connect-src`, or it will be blocked.
+- **No third-party scripts.** The TikTok embed was removed because any outside script can read everything the page stores, including saved Bible API keys. The Clips section links to TikTok instead.
+- **Fonts are self-hosted** in `fonts/` (SIL Open Font License), so visitors aren't sent to Google.
+- Don't add inline `<script>` blocks. The policy blocks them. Put code in a `.js` file.
+- Keep two-factor login on the GitHub account. Whoever controls the account controls the site.
+
 ## Bible reader keys
 
 - ESV: free key at https://api.esv.org/ (personal use)
 - NIV: free key at https://scripture.api.bible/ (NIV needs approval from Biblica through that service)
 
 Keys are stored only in your browser's local storage and sent only to those two services.
+
+## Site files
+
+`img/` has the share image (`og-image.jpg`, 1200×630) and icons. `404.html` is the not-found page, and `sitemap.xml` can be submitted in Google Search Console.

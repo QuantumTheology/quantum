@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://bible-api.com https://api.esv.org https://api.scripture.api.bible; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06070f">
 <title>QuantumTheology | S-GUOT Apologetics Archive</title>
@@ -9,19 +11,37 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="QuantumTheology | S-GUOT Apologetics Archive">
 <meta property="og:description" content="Every worldview fails except Jesus. 50 hardened axioms, 260 debate answers, a sourced timeline, a Bible reader and a training arena.">
-<script>
-document.documentElement.classList.add("js");
-setTimeout(function () { if (!window.__qtReady) document.documentElement.classList.remove("js"); }, 3000);
+<meta property="og:url" content="https://quantumtheology.github.io/quantum/">
+<meta property="og:site_name" content="QuantumTheology">
+<meta property="og:image" content="https://quantumtheology.github.io/quantum/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Every worldview fails except Jesus. 50 axioms, 260 debate answers, 24 worldviews tested.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QuantumTheology | S-GUOT Apologetics Archive">
+<meta name="twitter:description" content="A sourced, stress-tested case for the Christian worldview: 50 axioms, 260 debate answers, a sourced timeline and a Bible reader.">
+<meta name="twitter:image" content="https://quantumtheology.github.io/quantum/img/og-image.jpg">
+<link rel="canonical" href="https://quantumtheology.github.io/quantum/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"QuantumTheology","alternateName":"S-GUOT Apologetics Archive","url":"https://quantumtheology.github.io/quantum/","description":"A sourced, stress-tested case for the Christian worldview: 50 axioms, 260 debate answers, a sourced timeline, a Bible reader and a training arena.","inLanguage":"en"}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
-<link rel="stylesheet" href="style2.css?v=11">
-<link rel="stylesheet" href="style3.css?v=11">
+<script src="js/boot.js?v=13"></script>
+<link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=13">
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style2.css?v=13">
+<link rel="stylesheet" href="style3.css?v=13">
+<link rel="stylesheet" href="style4.css?v=13">
 </head>
 
 <body>
+<a class="skip" href="#home">Skip to content</a>
+<noscript><p class="nojs">This archive needs JavaScript for the axioms, Q&amp;A, search and Bible reader. Turn it on to see everything.</p></noscript>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="cursor-glow" aria-hidden="true"></div>
@@ -98,7 +118,7 @@ setTimeout(function () { if (!window.__qtReady) document.documentElement.classLi
   <div class="stats">
     <a class="stat" href="#axioms"><strong data-count="50" data-qt="axioms" data-delay="1100">50</strong><span>Hardened axioms</span></a>
     <a class="stat" href="#syllogism"><strong data-count="24" data-qt="worlds" data-delay="1220">24</strong><span>Worldviews tested</span></a>
-    <a class="stat" href="#admitted"><strong data-count="25" data-qt="admits" data-delay="1280">25</strong><span>Skeptic admissions</span></a>
+    <a class="stat" href="#admitted"><strong data-count="29" data-qt="admits" data-delay="1280">29</strong><span>Skeptic admissions</span></a>
     <a class="stat" href="#debate"><strong data-count="260" data-qt="qa" data-delay="1340">260</strong><span>Debate answers</span></a>
     <a class="stat" href="#what-now"><strong data-count="1" data-delay="1460">1</strong><span>Safe after 50 axioms</span></a>
   </div>
@@ -109,7 +129,7 @@ setTimeout(function () { if (!window.__qtReady) document.documentElement.classLi
   <div class="section-heading">
     <span class="eyebrow">Formulated by</span>
     <h2>Jacob Benjamin Seibert</h2>
-    <p>14-year-old Biblical Christian Apologist</p>
+    <p>Biblical Christian apologist · founder of QuantumTheology</p>
   </div>
 
   <article class="card">
@@ -217,7 +237,7 @@ setTimeout(function () { if (!window.__qtReady) document.documentElement.classLi
   <div class="section-heading">
     <span class="eyebrow">Hardened</span>
     <h2>Admitted by the Other Side</h2>
-    <p>The hardest argument to fight is one built from your opponent's own experts. <span data-qt-text="admits">25</span> statements from atheist, agnostic, non-religious and hostile sources that support a premise of S-GUOT. Paraphrases are marked. Check the original before you quote it in a formal debate.</p>
+    <p>The hardest argument to fight is one built from your opponent's own experts. <span data-qt-text="admits">29</span> statements from atheist, agnostic, non-religious and hostile sources that support a premise of S-GUOT. Paraphrases are marked. Check the original before you quote it in a formal debate.</p>
   </div>
   <div class="chips" id="admitChips" role="group" aria-label="Filter by bucket"></div>
   <div class="admit-grid" id="admitMount"></div>
@@ -228,7 +248,7 @@ setTimeout(function () { if (!window.__qtReady) document.documentElement.classLi
   <div class="section-heading">
     <span class="eyebrow">Part 3 · The S-GUOT Disjunctive Syllogism</span>
     <h2>Six Gates. Every Worldview Tested.</h2>
-    <p>Each gate is a true either/or, so the list of options is exhaustive by construction. Nobody can say “you missed a category.”</p>
+    <p>Each gate is built as an either/or, so together they cover the options as completely as possible. If someone thinks a category is missing, ask them to name it, then run it through the gates.</p>
   </div>
 
   <article class="card stress" id="stress">
@@ -267,33 +287,75 @@ setTimeout(function () { if (!window.__qtReady) document.documentElement.classLi
   <div class="section-heading">
     <span class="eyebrow">Part 5 · Formal Thesis</span>
     <h2>Why Atheism Fails</h2>
+    <p>Six things every worldview has to explain. Each card shows the claim at its real strength, the best atheist reply, and why that reply comes up short.</p>
   </div>
 
   <article class="card thesis">
     <span class="label">Thesis statement</span>
-    <p class="big">Atheism, the view that only physical matter and energy exist with no transcendent Creator, has to pay six debts it can't pay: why anything exists, why it began, why it is tuned for life, where the code of life came from, how minds and reason arise, and what grounds objective morality. Each has a price, and S-GUOT lists them.</p>
+    <p class="big">Most atheists defend <strong>naturalism</strong>: nature is all there is, and no mind stands behind it. Naturalism owes six explanations it can't give on its own terms: why anything exists, why it began, why it is tuned for life, where the code of life came from, how minds can reason, and what makes morality binding. Theism covers all six with one cause: a necessary, personal, rational and good God.</p>
+    <p class="body def-note" data-link><strong>Define it first.</strong> “Atheism” has two senses: a psychological state (“I lack belief”) and a claim (“there is no God”). Ask which one they hold. The first is a report about themselves and argues nothing, so it can't rule out God. The second carries a burden of proof just like theism. And if someone is an atheist but not a naturalist (they accept immaterial numbers, real moral facts, or a necessary ground of reality), they've already granted much of what theism claims. <a href="#q-40">Full answer to “lack of belief” →</a></p>
   </article>
 
-  <div class="grid">
-    <article class="card">
-      <span class="label">Debt 1 and 2</span>
-      <h3>Existence &amp; Beginning</h3>
-      <p class="body" data-link>The universe is contingent (Axiom 1), and three independent routes (BGV, thermodynamics, Hilbert's Hotel) point to a beginning (Axiom 2). The cause is not made of space, time or matter.</p>
+  <div class="grid debts">
+    <article class="card debt">
+      <div class="card-top"><span class="label">Debt 1 · Existence</span><span class="str str-strong">Deductive · premises debated</span></div>
+      <h3>Why is there anything at all?</h3>
+      <p class="body" data-link>Everything we observe could have failed to exist, and the universe is just the sum of those things. Something has to exist by necessity, or there's no explanation at all (Axiom 1).</p>
+      <p class="objection"><strong>Best atheist reply:</strong> “The universe is just a brute fact. It exists, and there's no reason.”</p>
+      <p class="evidence"><strong>Why it falls short:</strong> A brute fact is a decision to stop asking. Science never accepts “it just happened” for anything <em>inside</em> the universe, so why accept it for the whole? Stacking contingent things together never produces a necessary one.</p>
     </article>
-    <article class="card">
-      <span class="label">Debt 3 and 4</span>
-      <h3>Tuning &amp; Code</h3>
-      <p class="body" data-link>The constants are dialed to allow life (Axiom 3), and the first cell needed a code plus a decoder, the one thing natural selection can't explain since it starts after replication (Axiom 5).</p>
+
+    <article class="card debt">
+      <div class="card-top"><span class="label">Debt 2 · Beginning</span><span class="str str-strong">Strong · 2 scientific + 1 philosophical</span></div>
+      <h3>Why did it begin?</h3>
+      <p class="body" data-link>The BGV theorem shows that any universe that has, on average, been expanding has a past boundary, at least where classical spacetime applies. Thermodynamics points the same way, and an actually infinite chain of past events can't be completed (Axiom 2).</p>
+      <p class="objection"><strong>Best atheist reply:</strong> “Quantum gravity, a cyclic universe or eternal inflation might avoid a beginning.”</p>
+      <p class="evidence"><strong>Why it falls short:</strong> Every one of those escapes is unconfirmed, and Mithani and Vilenkin (2012) found the leading ones unstable or still needing a beginning. Saying “physics might fix it” is a promissory note, not evidence. Even a past-eternal universe would still owe Debt 1.</p>
     </article>
-    <article class="card">
-      <span class="label">Debt 5</span>
-      <h3>Mind &amp; Reason</h3>
-      <p class="body" data-link>Experience, aboutness and reason are hard to derive from mindless matter (Axioms 6–8), and Plantinga's EAAN says naturalism plus unguided evolution undercuts our trust in the very reasoning that led to it.</p>
+
+    <article class="card debt">
+      <div class="card-top"><span class="label">Debt 3 · Fine-tuning</span><span class="str str-strong">Strong inference</span></div>
+      <h3>Why is it tuned for life?</h3>
+      <p class="body" data-link>Physical constants and initial conditions fall within narrow life-permitting ranges. Non-religious physicists like Martin Rees and Leonard Susskind agree the tuning is real and needs explaining (Axioms 3, 24).</p>
+      <p class="objection"><strong>Best atheist reply:</strong> “There's a multiverse. We just happen to be in a universe where observers can exist.”</p>
+      <p class="evidence"><strong>Why it falls short:</strong> Nobody has observed another universe. The mechanisms proposed to produce them (inflation, the string landscape) are physical laws that need their own fine-tuning. And in some multiverse models, lone observers that pop out of random fluctuations vastly outnumber observers in large, orderly universes like ours, which would make what we actually see wildly unlikely (the Boltzmann brain problem). <a href="#q-12">More →</a></p>
     </article>
-    <article class="card">
-      <span class="label">Debt 6</span>
-      <h3>Morality</h3>
-      <p class="body" data-link>Atheists can be good, but they can't ground why anything is binding or why a person is worth more than a pear (Axioms 9–10). Don't say atheists can't be moral. Say atheism can't ground morality.</p>
+
+    <article class="card debt">
+      <div class="card-top"><span class="label">Debt 4 · The code</span><span class="str str-medium">Strong inference · open research</span></div>
+      <h3>Where did the code of life come from?</h3>
+      <p class="body" data-link>The first cell needed a coded message, a decoder, and a way to copy both. Natural selection can't build the first replicator, because natural selection only begins once something replicates (Axioms 5, 27).</p>
+      <p class="objection"><strong>Best atheist reply:</strong> “The RNA world explains it. Chemistry just needs time.”</p>
+      <p class="evidence"><strong>Why it falls short:</strong> RNA research has made real progress on pieces of the problem, but no one has produced a self-copying system from plausible early-Earth chemistry without heavy guidance from chemists. Every code whose origin we actually know came from a mind. That's reasoning from what we know, not just from what we don't. <a href="#q-19">More →</a></p>
+    </article>
+
+    <article class="card debt">
+      <div class="card-top"><span class="label">Debt 5 · Mind &amp; reason</span><span class="str str-contested">Strong · contested</span></div>
+      <h3>How can matter think, and why trust it?</h3>
+      <p class="body" data-link>Brain science can correlate experience with brain activity, but it hasn't explained why any of it is experienced at all (the hard problem of consciousness). And if unguided evolution built our minds to survive, nothing guarantees they track truth (Axioms 6–8).</p>
+      <p class="objection"><strong>Best atheist reply:</strong> “Consciousness is just what brains do, and true beliefs help you survive, so evolution selects for them.”</p>
+      <p class="evidence"><strong>Why it falls short:</strong> Correlation isn't identity. Mapping which neurons fire doesn't explain why anything is felt. Evolution rewards behavior that works, and false beliefs can work too. The atheist philosopher Thomas Nagel argues that materialism can't account for mind and reason.</p>
+    </article>
+
+    <article class="card debt">
+      <div class="card-top"><span class="label">Debt 6 · Morality</span><span class="str str-strong">Strong inference</span></div>
+      <h3>What makes right and wrong binding?</h3>
+      <p class="body" data-link>Torturing a child for fun is really wrong, not just unpopular. People have worth that isn't up for a vote. Most professional philosophers accept that objective moral facts exist (Axioms 9, 10, 29).</p>
+      <p class="objection"><strong>Best atheist reply:</strong> “Morality comes from evolution, empathy and human flourishing. And Euthyphro shows God doesn't help.”</p>
+      <p class="evidence"><strong>Why it falls short:</strong> Evolution can explain why we <em>feel</em> obligations, not why they <em>bind</em>. And “flourishing” already assumes people matter. Euthyphro is a false dilemma: goodness flows from God's unchanging nature, so it's neither arbitrary nor above Him. Atheists can be deeply moral. The question is grounding, not behavior. <a href="#q-37">More →</a></p>
+    </article>
+  </div>
+
+  <div class="grid two debts-close">
+    <article class="card verdict-card">
+      <span class="label">The cumulative case</span>
+      <h3>One explanation versus six brute facts</h3>
+      <p class="body">No single debt has to be a knockout. The case is cumulative, the way a detective's case is. Theism explains existence, the beginning, the tuning, the code, the mind and morality with <strong>one</strong> cause that has exactly the features needed: necessary, timeless, powerful, intelligent, personal and good. Naturalism has to accept each one as a separate “it just is.” The simpler, better-fitting explanation wins.</p>
+    </article>
+    <article class="card verdict-card fair">
+      <span class="label">Fair play</span>
+      <h3>What would change our mind</h3>
+      <p class="body" data-link>Give a non-circular, evidence-based naturalistic explanation of any debt and we'll lower that axiom's strength label in public. That's what the hardening log is for. Christianity also offers its own falsification test: produce the body of Jesus (Axiom 50).</p>
     </article>
   </div>
 </section>
@@ -302,7 +364,7 @@ setTimeout(function () { if (!window.__qtReady) document.documentElement.classLi
 <section id="timeline">
   <div class="section-heading">
     <span class="eyebrow">The Receipts Timeline</span>
-    <h2>4,000 years, exactly dated</h2>
+    <h2>4,000 years, carefully dated</h2>
     <p>Every entry has a date, a certainty label, and a source. Where scholars disagree, it says so. Filter by type, search, or measure the gap between any two events.</p>
   </div>
 
@@ -314,7 +376,7 @@ setTimeout(function () { if (!window.__qtReady) document.documentElement.classLi
   <article class="card gap">
     <span class="label">Gap calculator</span>
     <h3>How far apart?</h3>
-    <p class="body">Pick any two events. Useful for “the Qur'an is 600 years after Jesus” or “the creed is 3 years after the cross.”</p>
+    <p class="body">Pick any two events. Useful for “the Qur'an is 600 years after Jesus” or “the creed is within a few years of the cross.”</p>
     <div class="gap-row"><select id="gapA" aria-label="First event"></select><span class="gap-to">to</span><select id="gapB" aria-label="Second event"></select></div>
     <div class="gap-out" id="gapOut" aria-live="polite"></div>
   </article>
@@ -416,12 +478,15 @@ setTimeout(function () { if (!window.__qtReady) document.documentElement.classLi
     <p>The latest debates and breakdowns, straight from TikTok.</p>
   </div>
   <article class="card clips-card">
-    <div class="tiktok-wrap">
-      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@quantumtheology" data-unique-id="quantumtheology" data-embed-type="creator" style="max-width:780px;min-width:288px;">
-        <section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@quantumtheology?refer=creator_embed">@quantumtheology</a></section>
-      </blockquote>
+    <div class="tt-card">
+      <div class="tt-avatar" aria-hidden="true">QT</div>
+      <div class="tt-meta">
+        <strong>@quantumtheology</strong>
+        <span>Debates, rebuttals and breakdowns on TikTok</span>
+      </div>
     </div>
-    <a class="btn btn-primary" href="https://www.tiktok.com/@quantumtheology" target="_blank" rel="noopener">Watch on TikTok ↗</a>
+    <p class="sheet-note tt-note">Videos open on TikTok, so TikTok's tracking stays off this site.</p>
+    <a class="btn btn-primary" href="https://www.tiktok.com/@quantumtheology" target="_blank" rel="noopener noreferrer">Watch on TikTok ↗</a>
   </article>
 </section>
 
@@ -476,8 +541,8 @@ setTimeout(function () { if (!window.__qtReady) document.documentElement.classLi
 <footer>
   <strong>QUANTUMTHEOLOGY</strong>
   <p>Physics + Logic = Jesus. Debate me.</p>
-  <a class="tiktok" href="https://www.tiktok.com/@quantumtheology" target="_blank" rel="noopener">Follow @QuantumTheology on TikTok ↗</a>
-  <p style="font-size:12px;margin-top:25px">S-GUOT 2.0 · The Seibert Grand Unified Ontological Theory · Formulated by Jacob Benjamin Seibert</p>
+  <a class="tiktok" href="https://www.tiktok.com/@quantumtheology" target="_blank" rel="noopener noreferrer">Follow @QuantumTheology on TikTok ↗</a>
+  <p class="foot-fine">S-GUOT 2.0 · The Seibert Grand Unified Ontological Theory · Formulated by Jacob Benjamin Seibert</p>
 </footer>
 
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
@@ -543,27 +608,27 @@ setTimeout(function () { if (!window.__qtReady) document.documentElement.classLi
   </div>
 </div>
 
-<script src="js/core.js?v=11"></script>
-<script src="data/axioms.js?v=11"></script>
-<script src="data/worldviews.js?v=11"></script>
-<script src="data/timeline.js?v=11"></script>
-<script src="data/qa-1.js?v=11"></script>
-<script src="data/qa-2.js?v=11"></script>
-<script src="data/qa-3.js?v=11"></script>
-<script src="data/qa-4.js?v=11"></script>
-<script src="data/qa-5.js?v=11"></script>
-<script src="data/qa-6.js?v=11"></script>
-<script src="data/arena.js?v=11"></script>
-<script src="data/bible.js?v=11"></script>
-<script src="data/glossary-extra.js?v=11"></script>
-<script src="data/concessions.js?v=11"></script>
-<script src="data/axioms-2.js?v=11"></script>
-<script src="data/reasons.js?v=11"></script>
-<script src="data/comebacks.js?v=11"></script>
-<script src="data/worldview-tests.js?v=11"></script>
-<script src="js/render.js?v=11"></script>
-<script src="app.js?v=11"></script>
-<script src="js/arena.js?v=11"></script>
-<script src="js/bible.js?v=11"></script>
+<script src="js/core.js?v=13"></script>
+<script src="data/axioms.js?v=13"></script>
+<script src="data/worldviews.js?v=13"></script>
+<script src="data/timeline.js?v=13"></script>
+<script src="data/qa-1.js?v=13"></script>
+<script src="data/qa-2.js?v=13"></script>
+<script src="data/qa-3.js?v=13"></script>
+<script src="data/qa-4.js?v=13"></script>
+<script src="data/qa-5.js?v=13"></script>
+<script src="data/qa-6.js?v=13"></script>
+<script src="data/arena.js?v=13"></script>
+<script src="data/bible.js?v=13"></script>
+<script src="data/glossary-extra.js?v=13"></script>
+<script src="data/concessions.js?v=13"></script>
+<script src="data/axioms-2.js?v=13"></script>
+<script src="data/reasons.js?v=13"></script>
+<script src="data/comebacks.js?v=13"></script>
+<script src="data/worldview-tests.js?v=13"></script>
+<script src="js/render.js?v=13"></script>
+<script src="app.js?v=13"></script>
+<script src="js/arena.js?v=13"></script>
+<script src="js/bible.js?v=13"></script>
 </body>
 </html>
