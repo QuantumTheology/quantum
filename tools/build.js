@@ -25,6 +25,7 @@ const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const BUNDLE = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/bundle.json"), "utf8"));
 const dataFiles = BUNDLE.js.filter(f => (f.startsWith("data/") && f !== "data/pages.js") || f === "js/core.js");
 if (fs.existsSync(path.join(ROOT, "data/sources.js"))) dataFiles.push("data/sources.js"); // bibliography: pages only
+if (fs.existsSync(path.join(ROOT, "data/es.js"))) dataFiles.push("data/es.js");           // Spanish edition: pages only
 for (const f of dataFiles) {
   try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f }); }
   catch (e) { /* core.js touches the DOM; data files don't */ if (f.startsWith("data/")) throw e; }
@@ -302,6 +303,44 @@ if (Q.calendar) {
         return `<li value="${x.n}"><strong>“${esc(x.d.hook)}”</strong> On screen: ${esc(x.d.screen)}<span>Script from: <a href="${r.h}">${esc(r.t)}</a></span></li>`;
       }).join("") + "</ol>").join("")
   }));
+}
+
+/* ---------- Spanish edition (es/index.html) ---------- */
+if (Q.es) {
+  const ES_STAGES = ["Etapa I · Cosmos, ley y vida", "Etapa II · Mente, razón y moral", "Etapa III · El Creador es personal, bueno y trino",
+    "Etapa IV · Jesús, la historia y el evangelio", "Etapa V · Naturaleza, vida y leyes (a fondo)", "Etapa VI · Mente, sentido y moral (a fondo)",
+    "Etapa VII · Escritura e historia (a fondo)", "Etapa VIII · Por qué toda alternativa se queda corta"];
+  const ax = Q.axioms.map((a, i) => ({ n: a.n, stage: a.stage, t: Q.es.axioms[i][0], c: Q.es.axioms[i][1], s: Q.es.axioms[i][2] }));
+  const stages = ES_STAGES.map((name, si) => {
+    const list = ax.filter(a => a.stage === si);
+    return list.length ? `<h3 class="es-stage">${esc(name)}</h3>` + list.map(a =>
+      `<section class="pg-card" id="axioma-${a.n}"><p class="pg-label">Axioma ${a.n}</p><h2>${esc(a.t)}</h2><p><strong>Tesis:</strong> ${esc(a.c)}</p><p><strong>En palabras sencillas:</strong> ${esc(a.s)}</p><p class="pg-small"><a href="../topics/axioms.html#axiom-${a.n}">Argumento completo en inglés →</a></p></section>`).join("") : "";
+  }).join("");
+  const objs = Q.es.qa.map(([n, q, a]) => `<section class="pg-card" id="p-${n}"><h3>${esc(q)}</h3><p>${esc(a)}</p><p class="pg-small"><a href="../q/${qa[n - 1].slug}.html">Respuesta completa en inglés →</a></p></section>`).join("");
+  const isl = Q.es.islam.map(([t, x], i) => `<section class="pg-card" id="islam-${i + 1}"><p class="pg-label">Punto ${i + 1}</p><h3>${esc(t)}</h3><p>${esc(x)}</p></section>`).join("");
+  const content = `<p class="pg-lede">La Gran Teoría Ontológica Unificada de Seibert (S-GUOT), en español: 50 axiomas, las 40 objeciones más comunes con su respuesta, y el caso sobre el islam. Formulada por Jacob Benjamin Seibert.</p>
+<p class="pg-small">Esta es la edición principal en español. El archivo completo (más de 330 respuestas, juegos de práctica, lector de la Biblia) está <a href="../">en inglés</a>. Las citas bíblicas aparecen como referencias para que uses tu propia traducción.</p>
+<nav class="es-toc" aria-label="Contenido"><a href="#axiomas">Los 50 axiomas</a><a href="#objeciones">40 objeciones</a><a href="#islam">El islam</a><a href="#y-ahora">¿Y ahora qué?</a></nav>
+<h2 id="axiomas">Los 50 axiomas</h2><p>Cada axioma tiene su tesis y una versión en palabras sencillas. El argumento completo, con fuentes, objeciones y respuestas, está enlazado en inglés.</p>${stages}
+<h2 id="objeciones">Las 40 objeciones más comunes</h2><p>Lo que vas a escuchar, con una respuesta rápida que puedes usar.</p>${objs}
+<h2 id="islam">El caso sobre el islam</h2><p>Ocho puntos, del más fuerte al más discutido. Discute ideas, nunca ataques a las personas.</p>${isl}
+<h2 id="y-ahora">¿Y ahora qué?</h2>
+<section class="pg-card"><p>Si Jesús realmente resucitó, no es solo un argumento para ganar. Es una Persona a quien conocer.</p>
+<ol><li><strong>Todos hemos pecado contra un Dios santo</strong> (Romanos 3:23). Esa deuda no la podemos pagar.</li>
+<li><strong>El pecado trae muerte, pero Dios ofrece un regalo:</strong> la vida eterna en Cristo Jesús (Romanos 6:23).</li>
+<li><strong>Jesús pagó tu deuda por completo.</strong> Murió en tu lugar y resucitó (Romanos 5:8; 1 Corintios 15:3–4).</li>
+<li><strong>Es por gracia, mediante la fe, no por obras</strong> (Efesios 2:8–9). Hay un solo Mediador: Cristo Jesús (1 Timoteo 2:5).</li>
+<li><strong>Arrepiéntete y confía.</strong> Si confiesas con tu boca que Jesús es el Señor y crees en tu corazón que Dios lo levantó de los muertos, serás salvo (Romanos 10:9).</li></ol>
+<p>Puedes orar algo así: “Jesús, sé que he pecado contra ti y no puedo salvarme solo. Creo que moriste por mis pecados y resucitaste. Me aparto de mi pecado y confío solo en ti. Sé mi Señor y mi Dios. Amén.” Las palabras no salvan; Jesús salva.</p>
+<p><strong>Siguientes pasos:</strong> lee el Evangelio de Juan, ora cada día, bautízate y busca una iglesia que enseñe la Biblia (Hebreos 10:24–25).</p></section>`;
+  let html = page({ rel: "es/index.html", title: "S-GUOT en español: 50 axiomas y 40 respuestas", desc: "Toda cosmovisión falla excepto Jesús. 50 axiomas, las 40 objeciones más comunes con respuesta, y el caso sobre el islam, en español.",
+    kicker: "QuantumTheology en español", h1: "Toda cosmovisión falla, excepto Jesús.", content: linkRefs(content) });
+  html = html.replace('<html lang="en">', '<html lang="es">')
+    .replace('<link rel="canonical"', '<link rel="alternate" hreflang="en" href="' + BASE + '">\n<link rel="alternate" hreflang="es" href="' + BASE + 'es/">\n<link rel="canonical"')
+    .replace(/<nav class="pg-nav">[\s\S]*?<\/nav>/, '<nav class="pg-nav"><a href="#axiomas">Axiomas</a><a href="#objeciones">Objeciones</a><a href="#islam">Islam</a><a class="pg-cta" href="../" hreflang="en" lang="en">English</a></nav>')
+    .replace("🖨 Print or save as PDF", "🖨 Imprimir o guardar como PDF").replace("← Back to the interactive archive", "← Archivo interactivo (inglés)")
+    .replace('content="article"', 'content="website"');
+  out("es/index.html", html);
 }
 
 /* ---------- sources ---------- */

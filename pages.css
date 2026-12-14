@@ -106,3 +106,9 @@ strong{color:var(--text)}
   .pg-tl{border-color:#999}
   .pg-tl li::before{background:#555;box-shadow:none}
 }
+
+/* Spanish edition */
+.es-toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.es-toc a{padding:8px 14px;border-radius:999px;border:1px solid rgba(167,139,250,.35);text-decoration:none;font-weight:700;font-size:14px}
+.es-stage{margin:30px 0 10px;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#a78bfa}
+@media print{.es-toc{display:none}}
