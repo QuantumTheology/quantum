@@ -1,0 +1,75 @@
+/* QuantumTheology · style5.css
+   Steelman, famous debates, debate prep sheet, 30-day TikTok plan, "Explain it simply",
+   plus the cleaner-layout and accessibility pass. Loads last. */
+
+/* ---------- Steelman ---------- */
+#steelMount{display:grid;gap:18px}
+.steel .steel-who{margin:-4px 0 12px;color:var(--muted);font-size:14px}
+.steel .steel-case{border-left:3px solid var(--red);padding-left:14px}
+.steel .reply{border-left:3px solid var(--green);padding-left:14px}
+.steel .steel-hard{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:rgba(251,191,119,.07);border:1px solid rgba(251,191,119,.25);color:var(--body);font-size:15px;line-height:1.6}
+.steel-ax{white-space:nowrap;font-weight:700;margin-left:4px}
+
+/* ---------- Famous debates ---------- */
+.deb .deb-who{margin:2px 0 2px;font-weight:700;color:var(--text);font-size:15px}
+.deb .deb-vs{color:var(--muted);font-weight:500;margin:0 4px}
+.deb .deb-when{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.deb-dl{margin:0;display:grid;gap:4px}
+.deb-dl dt{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--purple);margin-top:10px}
+.deb-dl dt.deb-learn{color:var(--green)}
+.deb-dl dd{margin:0;color:var(--body);line-height:1.62;font-size:15px}
+
+/* ---------- Debate prep sheet ---------- */
+.prep-card .chips{margin:8px 0 16px}
+.prep-sheet{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(255,255,255,.02)}
+.prep-head h3{margin:4px 0 8px}
+.prep-tip{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:rgba(103,232,249,.07);border:1px solid rgba(103,232,249,.22);color:var(--body);font-size:15px;line-height:1.55}
+.prep-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.prep-block{min-width:0}
+.prep-block h4{margin:0 0 8px;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--purple)}
+.prep-block p,.prep-block li{color:var(--body);font-size:15px;line-height:1.55}
+.prep-block ol,.prep-block ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.prep-wide{grid-column:1/-1}
+.prep-kind{font-size:12px;color:var(--muted);margin-left:4px}
+.prep-common{margin-top:8px}
+.prep-foot{margin:16px 0 0;font-size:12px;color:var(--muted);text-align:right}
+.prep-card .os-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (max-width:720px){.prep-grid{grid-template-columns:1fr}.prep-sheet{padding:16px}}
+
+/* Print only the prep sheet */
+@media print{
+  html.print-prep body>:not(main),html.print-prep main .container>:not(#prep),
+  html.print-prep #prep .section-heading,html.print-prep #prep .mini-label,html.print-prep #prepWho,html.print-prep #prep .os-actions{display:none!important}
+  html.print-prep,html.print-prep body,html.print-prep main,html.print-prep #prep,html.print-prep .prep-card{background:#fff!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;min-height:0!important}
+  html.print-prep #prepSheet{border:0;padding:0;background:#fff!important}
+  html.print-prep #prep *{color:#000!important;background:none!important;border-color:#bbb!important;box-shadow:none!important;text-shadow:none!important;opacity:1!important;transform:none!important;filter:none!important}
+  html.print-prep #prepSheet a{text-decoration:none}
+  html.print-prep .prep-grid{grid-template-columns:1fr 1fr;gap:10px}
+  html.print-prep .prep-block p,html.print-prep .prep-block li{font-size:10.5pt;line-height:1.35}
+  html.print-prep .prep-block li{break-inside:avoid}
+}
+
+/* ---------- 30-day TikTok plan ---------- */
+.cal-week{margin:26px 0 12px;font-size:17px;color:var(--text)}
+.cal-week:first-of-type{margin-top:6px}
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cal-day{padding:16px;display:flex;flex-direction:column;gap:8px}
+.cal-day.done{opacity:.62}
+.cal-top{display:flex;align-items:center;justify-content:space-between}
+.cal-n{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--purple)}
+.cal-day .plan-check{flex:0 0 auto;width:34px;height:34px;border:1px solid var(--line);border-radius:10px}
+.cal-hook{margin:0;font-weight:700;color:var(--text);line-height:1.4}
+.cal-screen{margin:0;font-size:14px;color:var(--body)}
+.cal-screen .mini-label{display:block;margin-bottom:2px}
+.cal-src{margin:0;font-size:13.5px;margin-top:auto}
+.cal-day .foot-btn{align-self:flex-start}
+
+/* ---------- Explain it simply ---------- */
+.simple-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
+.simple-box{display:none;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(110,231,183,.08);border:1px solid rgba(110,231,183,.28);color:var(--text);font-size:16px;line-height:1.6}
+.simple-box .label{display:block;margin-bottom:4px;color:var(--green)}
+html.simple-on .simple-box{display:block}
+
+/* ---------- Listen button ---------- */
+.foot-btn[data-say][aria-pressed="true"]{color:#06070f;background:var(--green);border-color:var(--green)}
+.simple-toggle[aria-pressed="true"]{color:#06070f;background:var(--green);border-color:var(--green)}

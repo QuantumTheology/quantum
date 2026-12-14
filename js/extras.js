@@ -135,24 +135,29 @@
       return out.join(" ");
     }
     function endStop(s) { return /[.!?”"]$/.test(s) ? s : s + "."; }
-    function scriptFor(card) {
+    function scriptFor(card, hookOverride) {
       var h = txt($("h3", card)), lines = [];
-      if (card.classList.contains("qa")) {
+      if (card.classList.contains("steel")) {
+        lines.push("[HOOK] " + (hookOverride || "Here's one of the strongest arguments against Christianity, and I'm going to state it fairly."));
+        lines.push("[THEIR CASE] " + sentences(strip(/^Their case at full strength:\s*/, txt($(".steel-case", card))), 3));
+        lines.push("[HONEST ANSWER] " + sentences(strip(/^Honest answer:\s*/, txt($(".reply", card)).replace(/See Axiom \d+ →$/, "")), 3));
+        lines.push("[WHAT STAYS HARD] " + sentences(strip(/^What stays hard:\s*/, txt($(".steel-hard", card))), 1));
+      } else if (card.classList.contains("qa")) {
         var fal = strip(/^(Fallacy|Topic):\s*/, txt($(".fallacy", card)));
         var quick = strip(/^Quick answer:\s*/, txt($(".evidence.quick", card)));
         var full = strip(/^(Rebuttal|Going deeper):\s*/, txt($(".evidence.full", card)));
         if (card.getAttribute("data-cat") === "hard") {
-          lines.push("[HOOK] " + h.replace(/^“|”$/g, "") + " Let's talk about it honestly.");
+          lines.push("[HOOK] " + (hookOverride || h.replace(/^“|”$/g, "") + " Let's talk about it honestly."));
           lines.push("[ANSWER] " + quick);
           lines.push("[DEEPER] " + sentences(full, 2));
         } else {
-          lines.push("[HOOK] They say: " + h + " Here's why that falls apart.");
+          lines.push("[HOOK] " + (hookOverride ? hookOverride : "They say: " + h + " Here's why that falls apart."));
           lines.push("[NAME IT] That's a fallacy called " + endStop(fal));
           lines.push("[ANSWER] " + quick);
           lines.push("[PROOF] " + sentences(full, 2));
         }
       } else if (card.classList.contains("axiom")) {
-        lines.push("[HOOK] " + txt($(".label", card)) + ": " + endStop(h));
+        lines.push("[HOOK] " + (hookOverride || txt($(".label", card)) + ": " + endStop(h)));
         lines.push("[CLAIM] " + txt($(".claim", card)));
         var prem = $$(".prem li", card).slice(0, 2).map(txt);
         if (prem.length) lines.push("[WHY] " + prem.join(" "));
@@ -163,7 +168,7 @@
         var roast = txt($(".roast", card));
         if (roast) lines.push("[PUNCHLINE] " + roast);
       } else {
-        lines.push("[HOOK] " + endStop(h));
+        lines.push("[HOOK] " + (hookOverride || endStop(h)));
         lines.push("[POINT] " + sentences(txt($(".body", card)), 3));
         var rep = strip(/^Their reply and yours:\s*/, txt($(".reply", card)));
         if (rep) lines.push("[THEY'LL SAY] " + sentences(rep, 2));
@@ -175,8 +180,8 @@
       var tags = "#christian #apologetics #jesus #bible #debate" + (cat === "isl" || cat === "islam" ? " #islam" : cat === "chu" ? " #catholic" : cat === "sci" ? " #science" : "");
       return { text: body + "\n\n" + tags, secs: Math.round(words / 2.6) };
     }
-    function openScript(card) {
-      var s = scriptFor(card), wrap = document.createElement("div");
+    function openScript(card, hookOverride) {
+      var s = scriptFor(card, hookOverride), wrap = document.createElement("div");
       wrap.className = "tt-script";
       wrap.innerHTML = '<p class="sheet-note">About ' + s.secs + ' seconds spoken. Film the hook in the first 2 seconds, then one idea per cut.</p><textarea rows="14" aria-label="TikTok script"></textarea><div class="tt-actions"><button type="button" class="btn btn-primary" data-copy>Copy script</button></div>';
       $("textarea", wrap).value = s.text;
@@ -194,6 +199,7 @@
       if ((m = /^q-(\d+)$/.exec(id)) && Q.qaSlugs && Q.qaSlugs[+m[1] - 1]) return "q/" + Q.qaSlugs[+m[1] - 1] + ".html";
       if ((m = /^axiom-(\d+)$/.exec(id))) return "topics/axioms.html#axiom-" + m[1];
       if ((m = /^islam-(\d+)$/.exec(id))) return "religions/islam.html#point-" + m[1];
+      if ((m = /^steel-(\d+)$/.exec(id))) return "topics/steelman.html#steel-" + m[1];
       if ((m = /^rel-([a-z]+)-\d+$/.exec(id))) {
         var k = /Point (\d+)/.exec(txt($(".label", card)));
         return "religions/" + m[1] + ".html" + (k ? "#point-" + k[1] : "");
@@ -207,15 +213,56 @@
         "What it should say, with a source (book, page, verse or link):\n\n";
       return "https://github.com/QuantumTheology/quantum/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
     }
+    Q.ttScript = openScript;
+
+    /* Listen: read the card aloud with the device's built-in voice (no outside service). */
+    var canSpeak = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+    var speaking = null;
+    function stopSpeaking() {
+      if (!canSpeak) return;
+      window.speechSynthesis.cancel();
+      if (speaking) { speaking.textContent = "🔊 Listen"; speaking.setAttribute("aria-pressed", "false"); speaking = null; }
+    }
+    function speechFor(card) {
+      var parts = [txt($("h3", card))];
+      var simple = document.documentElement.classList.contains("simple-on") && $(".simple-box", card);
+      if (simple) parts.push(txt(simple).replace(/^In simple words/, ""));
+      else if (card.classList.contains("qa")) parts.push(txt($(".evidence.quick", card)), txt($(".evidence.full", card)));
+      else if (card.classList.contains("axiom")) parts.push(txt($(".claim", card)), $$(".prem li", card).map(txt).join(" "), txt($(".objection", card)), txt($(".stress-box .evidence", card)));
+      else parts.push(txt($(".body", card)), txt($(".reply", card)).replace(/See Axiom \d+ →$/, ""), txt($(".steel-hard", card)));
+      return parts.filter(Boolean).join(". ").replace(/\.\s*\./g, ".").replace(/[“”]/g, "");
+    }
+    function speak(card, btn) {
+      if (speaking === btn) { stopSpeaking(); return; }
+      stopSpeaking();
+      var text = speechFor(card);
+      /* Long utterances get cut off on some phones, so queue it in sentence-sized chunks. */
+      var chunks = (text.match(/[^.!?]+[.!?]*/g) || [text]).reduce(function (acc, sen) {
+        var last = acc[acc.length - 1];
+        if (last && (last + sen).length < 220) acc[acc.length - 1] = last + sen; else acc.push(sen);
+        return acc;
+      }, []);
+      speaking = btn; btn.textContent = "⏹ Stop"; btn.setAttribute("aria-pressed", "true");
+      chunks.forEach(function (c, i) {
+        var u = new SpeechSynthesisUtterance(c.trim());
+        u.rate = 1; u.lang = "en-US";
+        if (i === chunks.length - 1) u.onend = function () { if (speaking === btn) stopSpeaking(); };
+        window.speechSynthesis.speak(u);
+      });
+    }
+    window.addEventListener("pagehide", stopSpeaking);
+
     $$(".qa[id], .axiom[id], .point[id]").forEach(function (card) {
       var f = document.createElement("div");
       f.className = "card-foot";
-      f.innerHTML = '<button type="button" class="foot-btn" data-tt>🎬 TikTok script</button>' +
+      f.innerHTML = (canSpeak ? '<button type="button" class="foot-btn" data-say aria-pressed="false">🔊 Listen</button>' : "") +
+        '<button type="button" class="foot-btn" data-tt>🎬 TikTok script</button>' +
         '<a class="foot-btn" data-report target="_blank" rel="noopener noreferrer">⚑ Report a mistake</a>';
       $("[data-report]", f).href = reportUrl(card);
       var pg = pageUrl(card);
       if (pg) { var a = document.createElement("a"); a.className = "foot-btn"; a.href = pg; a.textContent = "📄 Page & handout"; f.insertBefore(a, $("[data-report]", f)); }
       $("[data-tt]", f).addEventListener("click", function () { openScript(card); });
+      if (canSpeak) $("[data-say]", f).addEventListener("click", function () { speak(card, this); });
       card.appendChild(f);
     });
   });

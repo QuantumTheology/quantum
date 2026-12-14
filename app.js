@@ -348,7 +348,7 @@
     c.querySelectorAll("li").forEach(function (li) { li.prepend("\uE000"); });
     return c.textContent.replace(/\s+/g, " ").replace(/\s*\uE000\s*/g, "\n• ").trim();
   }
-  function stripLead(s) { return s.replace(/^(Evidence|Rebuttals?|Receipts|Fallac(?:y|ies)|Quick answer|Your answer|Cost of escape|Best objection|Their best reply|Their reply and yours):\s*/, ""); }
+  function stripLead(s) { return s.replace(/^(Evidence|Rebuttals?|Receipts|Fallac(?:y|ies)|Quick answer|Your answer|Cost of escape|Best objection|Their best reply|Their reply and yours|Honest answer):\s*/, ""); }
   var SIGN = "— QuantumTheology (S-GUOT)";
   function copyTextFor(card, mode) {
     if (card.classList.contains("axiom")) {
@@ -1036,6 +1036,8 @@
     qa: { name: "Rebuttal", color: "#6ee7b7" }, axiom: { name: "Axiom", color: "#a78bfa" }, wv: { name: "Worldview", color: "#fb7185" },
     islam: { name: "Islam", color: "#fbbf77" }, glossary: { name: "Glossary", color: "#67e8f9" },
     rel: { name: "Religions", color: "#f0abfc" },
+    steel: { name: "Steelman", color: "#fcd34d" },
+    deb: { name: "Famous debates", color: "#93c5fd" },
     cb: { name: "Comeback", color: "#fbbf77" }
   };
   function addEntry(type, target, title, body, keys, snippet) {
@@ -1056,6 +1058,12 @@
     });
     $$(".rpoint").forEach(function (c) {
       addEntry("rel", c, plainText($("h3", c)) + " (" + c.getAttribute("data-relname") + ")", plainText($(".body", c)) + " " + plainText($(".reply", c)), c.getAttribute("data-relkeys"), plainText($(".body", c)));
+    });
+    $$(".steel").forEach(function (c) {
+      addEntry("steel", c, plainText($("h3", c)), plainText($(".body", c)) + " " + plainText($(".reply", c)), "steelman objection strongest argument against christianity " + (c.getAttribute("data-keys") || ""), stripLead(plainText($(".reply", c))));
+    });
+    $$(".deb").forEach(function (c) {
+      addEntry("deb", c, plainText($("h3", c)) + " (" + plainText($(".deb-who", c)) + ")", plainText(c), "debate " + plainText($(".deb-who", c)), plainText($(".deb-when", c)));
     });
     gloss.forEach(function (g) { addEntry("glossary", $("#g-" + g.slug), g.term, g.def, g.aliases.join(" "), g.def); });
     $$(".wv .back-list li, .point .back-list li").forEach(function (li) {

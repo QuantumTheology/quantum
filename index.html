@@ -29,14 +29,15 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"QuantumTheology","alternateName":"S-GUOT Apologetics Archive","url":"https://quantumtheology.github.io/quantum/","description":"A sourced, stress-tested case for the Christian worldview: 50 axioms, 296 debate answers, a sourced timeline, a Bible reader and a training arena.","inLanguage":"en"}
 </script>
-<script src="js/boot.js?v=15"></script>
+<script src="js/boot.js?v=16"></script>
 <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=15">
-<link rel="stylesheet" href="style.css?v=15">
-<link rel="stylesheet" href="style2.css?v=15">
-<link rel="stylesheet" href="style3.css?v=15">
-<link rel="stylesheet" href="style4.css?v=15">
+<link rel="stylesheet" href="fonts/fonts.css?v=16">
+<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style2.css?v=16">
+<link rel="stylesheet" href="style3.css?v=16">
+<link rel="stylesheet" href="style4.css?v=16">
+<link rel="stylesheet" href="style5.css?v=16">
 </head>
 
 <body>
@@ -68,10 +69,14 @@
       <a href="#debate">Debate Q&amp;A (296)</a>
       <a href="#debate-arena">Debate Arena (play)</a>
       <a href="#opening">Opening Statement Builder</a>
+      <a href="#prep">Debate Prep Sheet</a>
       <a href="#arena">Training Arena</a>
       <a href="#bible">Read the Bible</a>
       <a href="#islam">Islam</a>
       <a href="#religions">Other religions</a>
+      <a href="#steelman">Steelman: best case against us</a>
+      <a href="#debates">Famous debates</a>
+      <a href="#calendar">30-day TikTok plan</a>
       <a href="topics/">All topics as pages</a>
       <a href="sources.html">Sources</a>
       <a href="#clips">Clips</a>
@@ -222,6 +227,8 @@
   <input class="search" id="axiomSearch" type="search" placeholder='Search the 50 axioms… (try "Plantinga" or "carbon")' aria-label="Search the 50 axioms">
   <p class="result-count" id="axiomCount" aria-live="polite">Showing 50 of 50 axioms</p>
   <p class="empty" id="axiomEmpty" hidden>No axioms match that search.</p>
+
+  <div class="simple-row"><button class="fc-btn simple-toggle" type="button" id="simpleToggle" aria-pressed="false">🧒 Explain it simply</button><span class="sheet-note">Adds a plain-language version to the top of every axiom.</span></div>
 
   <div class="ax-index-wrap"><span class="mini-label">Jump to any axiom</span><nav class="ax-index" id="axIndex" aria-label="All 50 axioms"></nav></div>
 
@@ -454,6 +461,24 @@
   </article>
 </section>
 
+<!-- ================= DEBATE PREP SHEET ================= -->
+<section id="prep">
+  <div class="section-heading">
+    <span class="eyebrow">Prepare</span>
+    <h2>Debate Prep Sheet</h2>
+    <p>Pick who you're talking with. You get one page: what they'll claim, your strongest points, the objections you'll most likely hear with quick answers, and the verses to have ready. Print it or save it as a PDF.</p>
+  </div>
+  <article class="card prep-card">
+    <span class="mini-label">I'm talking with…</span>
+    <div class="chips" id="prepWho" role="group" aria-label="Choose who you're talking with"></div>
+    <div class="prep-sheet" id="prepSheet" aria-live="polite"></div>
+    <div class="os-actions">
+      <button class="btn btn-primary" type="button" id="prepPrint">🖨 Print or save as PDF</button>
+      <button class="fc-btn" type="button" id="prepCopy">Copy as text</button>
+    </div>
+  </article>
+</section>
+
 <!-- ================= TRAINING ARENA ================= -->
 <section id="arena">
   <div class="section-heading">
@@ -518,6 +543,37 @@
       <li><strong>Point to Jesus.</strong> The goal isn't winning an argument but showing someone the risen Christ (1 Peter 3:15: “with gentleness and respect”).</li>
     </ul>
   </article>
+</section>
+
+<!-- ================= STEELMAN ================= -->
+<section id="steelman">
+  <div class="section-heading">
+    <span class="eyebrow">Part 9 · Steelman</span>
+    <h2>The Best Case Against Us</h2>
+    <p>The ten strongest arguments against Christianity, stated the way their best defenders would put them, each with an honest answer and what stays hard. If you can't state the other side's case well, you aren't ready to answer it.</p>
+  </div>
+  <div id="steelMount"></div>
+</section>
+
+<!-- ================= FAMOUS DEBATES ================= -->
+<section id="debates">
+  <div class="section-heading">
+    <span class="eyebrow">Part 10 · Learn from the Pros</span>
+    <h2>Famous Debates, Broken Down</h2>
+    <p>What each side argued, what landed, and what to take into your own conversations. Watch the full debates; these are study notes, not a replacement.</p>
+  </div>
+  <div class="grid two" id="debMount"></div>
+</section>
+
+<!-- ================= 30-DAY TIKTOK PLAN ================= -->
+<section id="calendar">
+  <div class="section-heading">
+    <span class="eyebrow">Create</span>
+    <h2>30-Day TikTok Plan</h2>
+    <p>One video a day for a month, ordered so each one builds on the last. Each day has a hook, on-screen text, and a full script built from the card it links to. Tick off days as you post them.</p>
+  </div>
+  <p class="result-count" id="calCount" aria-live="polite"></p>
+  <div id="calMount"></div>
 </section>
 
 <section id="clips">
@@ -658,32 +714,38 @@
   </div>
 </div>
 
-<script src="js/core.js?v=15"></script>
-<script src="data/axioms.js?v=15"></script>
-<script src="data/worldviews.js?v=15"></script>
-<script src="data/religions.js?v=15"></script>
-<script src="data/timeline.js?v=15"></script>
-<script src="data/qa-1.js?v=15"></script>
-<script src="data/qa-2.js?v=15"></script>
-<script src="data/qa-3.js?v=15"></script>
-<script src="data/qa-4.js?v=15"></script>
-<script src="data/qa-5.js?v=15"></script>
-<script src="data/qa-6.js?v=15"></script>
-<script src="data/qa-7.js?v=15"></script>
-<script src="data/pages.js?v=15"></script>
-<script src="data/arena.js?v=15"></script>
-<script src="data/bible.js?v=15"></script>
-<script src="data/glossary-extra.js?v=15"></script>
-<script src="data/concessions.js?v=15"></script>
-<script src="data/axioms-2.js?v=15"></script>
-<script src="data/reasons.js?v=15"></script>
-<script src="data/comebacks.js?v=15"></script>
-<script src="data/worldview-tests.js?v=15"></script>
-<script src="js/render.js?v=15"></script>
-<script src="js/religions.js?v=15"></script>
-<script src="app.js?v=15"></script>
-<script src="js/extras.js?v=15"></script>
-<script src="js/arena.js?v=15"></script>
-<script src="js/bible.js?v=15"></script>
+<script src="js/core.js?v=16"></script>
+<script src="data/axioms.js?v=16"></script>
+<script src="data/worldviews.js?v=16"></script>
+<script src="data/religions.js?v=16"></script>
+<script src="data/timeline.js?v=16"></script>
+<script src="data/qa-1.js?v=16"></script>
+<script src="data/qa-2.js?v=16"></script>
+<script src="data/qa-3.js?v=16"></script>
+<script src="data/qa-4.js?v=16"></script>
+<script src="data/qa-5.js?v=16"></script>
+<script src="data/qa-6.js?v=16"></script>
+<script src="data/qa-7.js?v=16"></script>
+<script src="data/pages.js?v=16"></script>
+<script src="data/arena.js?v=16"></script>
+<script src="data/bible.js?v=16"></script>
+<script src="data/glossary-extra.js?v=16"></script>
+<script src="data/concessions.js?v=16"></script>
+<script src="data/axioms-2.js?v=16"></script>
+<script src="data/reasons.js?v=16"></script>
+<script src="data/comebacks.js?v=16"></script>
+<script src="data/worldview-tests.js?v=16"></script>
+<script src="data/steelman.js?v=16"></script>
+<script src="data/debates.js?v=16"></script>
+<script src="data/simple.js?v=16"></script>
+<script src="data/prep.js?v=16"></script>
+<script src="data/calendar.js?v=16"></script>
+<script src="js/more.js?v=16"></script>
+<script src="js/render.js?v=16"></script>
+<script src="js/religions.js?v=16"></script>
+<script src="app.js?v=16"></script>
+<script src="js/extras.js?v=16"></script>
+<script src="js/arena.js?v=16"></script>
+<script src="js/bible.js?v=16"></script>
 </body>
 </html>

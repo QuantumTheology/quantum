@@ -260,6 +260,44 @@ out("topics/glossary.html", page({
   }
 }
 
+/* ---------- steelman, famous debates, 30-day plan ---------- */
+if (Q.steelman) out("topics/steelman.html", page({
+  rel: "topics/steelman.html", title: "The best case against Christianity, and honest answers", desc: "The ten strongest arguments against Christianity, stated at full strength, each with an honest answer and what stays hard.",
+  kicker: "Part 9 · Steelman", h1: "The Best Case Against Us", crumbs: [{ name: "Steelman" }],
+  content: '<p class="pg-lede">If you can\'t state the other side\'s case well, you aren\'t ready to answer it. Each objection is written the way its best defenders would put it.</p>' +
+    Q.steelman.map((x, i) => `<section class="pg-card" id="steel-${i + 1}"><p class="pg-label">Objection ${i + 1} · ${esc(x.weight)} · ${esc(x.who)}</p><h2>${esc(x.title)}</h2>
+      <p><strong>Their case at full strength:</strong> ${body(x.cas)}</p><p><strong>Honest answer:</strong> ${body(x.answer)}${x.ax ? ` <a href="axioms.html#axiom-${x.ax}">See Axiom ${x.ax}</a>` : ""}</p>
+      <p><strong>What stays hard:</strong> ${body(x.hard)}</p></section>`).join("")
+}));
+if (Q.debates) out("topics/debates.html", page({
+  rel: "topics/debates.html", title: "Famous debates, broken down", desc: "Study notes on famous God debates: Craig vs. Hitchens, Craig vs. Ehrman, Lennox vs. Dawkins, Craig vs. Carroll and more.",
+  kicker: "Part 10 · Learn from the pros", h1: "Famous Debates, Broken Down", crumbs: [{ name: "Debates" }],
+  content: '<p class="pg-lede">What each side argued, what landed, and what to take into your own conversations. Watch the full debates; these are study notes.</p>' +
+    Q.debates.map((d, i) => `<section class="pg-card" id="deb-${i + 1}"><p class="pg-label">${esc(d.a)} vs. ${esc(d.b)} · ${esc(d.when)}</p><h2>${esc(d.title)}</h2>
+      <p><strong>${esc(d.a)} argued:</strong> ${body(d.sideA)}</p><p><strong>${esc(d.b)} argued:</strong> ${body(d.sideB)}</p>
+      <p><strong>What landed:</strong> ${body(d.landed)}</p><p><strong>Take this into your own debates:</strong> ${body(d.learn)}</p></section>`).join("")
+}));
+if (Q.calendar) {
+  const refTitle = ref => {
+    let m;
+    if ((m = /^axiom-(\d+)$/.exec(ref))) return { t: "Axiom " + m[1] + ": " + plain(Q.axioms[m[1] - 1].title), h: "axioms.html#axiom-" + m[1] };
+    if ((m = /^q-(\d+)$/.exec(ref)) && qa[m[1] - 1]) return { t: plain(qa[m[1] - 1].q), h: "../q/" + qa[m[1] - 1].slug + ".html" };
+    if ((m = /^islam-(\d+)$/.exec(ref))) return { t: "The case against Islam, point " + m[1], h: "../religions/islam.html#point-" + m[1] };
+    if ((m = /^rel:([a-z]+)$/.exec(ref))) { const r = (Q.religions || []).find(x => x.id === m[1]); return { t: r ? r.name : m[1], h: "../religions/" + m[1] + ".html" }; }
+    if ((m = /^steel-(\d+)$/.exec(ref))) return { t: "Steelman: " + Q.steelman[m[1] - 1].title, h: "steelman.html#steel-" + m[1] };
+    return { t: ref, h: "../" };
+  };
+  out("topics/tiktok-plan.html", page({
+    rel: "topics/tiktok-plan.html", title: "30-day TikTok plan for Christian apologetics", desc: "Thirty video ideas in order, each with a hook, on-screen text and the source card to script from.",
+    kicker: "Create", h1: "30-Day TikTok Plan", crumbs: [{ name: "TikTok plan" }],
+    content: '<p class="pg-lede">One video a day, ordered so each builds on the last. For full scripts, open the day\'s card in the <a href="../#calendar">interactive archive</a>.</p>' +
+      Q.calendarWeeks.map((w, wi) => `<h2>${esc(w)}</h2><ol class="pg-src">` + Q.calendar.map((d, i) => ({ d, n: i + 1 })).filter(x => x.d.w === wi).map(x => {
+        const r = refTitle(x.d.ref);
+        return `<li value="${x.n}"><strong>“${esc(x.d.hook)}”</strong> On screen: ${esc(x.d.screen)}<span>Script from: <a href="${r.h}">${esc(r.t)}</a></span></li>`;
+      }).join("") + "</ol>").join("")
+  }));
+}
+
 /* ---------- sources ---------- */
 if (Q.sources) out("sources.html", page({
   rel: "sources.html", title: "Sources and bibliography", desc: "Every major book, paper, council and primary source the QuantumTheology archive relies on, grouped by topic.",
@@ -280,7 +318,10 @@ if (Q.sources) out("sources.html", page({
         `<li><a href="axioms.html"><strong>The 50 Axioms</strong><span>The full argument, step by step</span></a></li>`,
         `<li><a href="atheism.html"><strong>Why Atheism Fails</strong><span>Six debts naturalism can't pay</span></a></li>`,
         `<li><a href="admitted.html"><strong>Admitted by the Other Side</strong><span>${(Q.concessions || []).length} concessions from skeptics</span></a></li>`,
-        `<li><a href="timeline.html"><strong>Timeline</strong><span>4,000 years, carefully dated</span></a></li>`]) +
+        `<li><a href="timeline.html"><strong>Timeline</strong><span>4,000 years, carefully dated</span></a></li>`,
+        `<li><a href="steelman.html"><strong>The Best Case Against Us</strong><span>10 strongest objections, honestly answered</span></a></li>`,
+        `<li><a href="debates.html"><strong>Famous Debates</strong><span>Study notes on ${(Q.debates || []).length} debates</span></a></li>`,
+        `<li><a href="tiktok-plan.html"><strong>30-Day TikTok Plan</strong><span>A month of video ideas</span></a></li>`]) +
       `<h2 id="religions">Every major religion, tested</h2>` + list(relPages.map(r => `<li><a href="../${r.rel}"><strong>${esc(r.name)}</strong><span>${r.n} ranked points</span></a></li>`)) +
       `<h2>Debate Q&amp;A</h2>` + list(qaLinks) +
       `<h2>Reference</h2>` + list([`<li><a href="glossary.html"><strong>Glossary</strong><span>${GLOSS.length} terms</span></a></li>`, `<li><a href="../sources.html"><strong>Sources</strong><span>The bibliography</span></a></li>`])
