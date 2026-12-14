@@ -136,3 +136,8 @@ html.simple-on .simple-box{display:block}
   .rel-tabs::-webkit-scrollbar,#prepWho::-webkit-scrollbar{display:none}
   .rel-tabs .chip,#prepWho .chip{flex:0 0 auto;scroll-snap-align:start}
 }
+
+/* ---------- Speed: skip rendering sections that are off screen ---------- */
+/* The browser lays out and paints only what's near the viewport; "auto" remembers each section's real size once seen. */
+main section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 1400px}
+@media print{main section:not(.hero){content-visibility:visible}}

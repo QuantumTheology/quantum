@@ -31,7 +31,15 @@ for (const f of files.filter(f => f.endsWith(".js"))) {
 const sandbox = { window: {}, console };
 sandbox.window.window = sandbox.window;
 vm.createContext(sandbox);
-const indexOrder = [...fs.readFileSync(path.join(ROOT, "index.html"), "utf8").matchAll(/src="(data\/[^"?]+\.js)/g)].map(m => m[1]);
+const indexOrder = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/bundle.json"), "utf8")).js.filter(f => f.startsWith("data/"));
+/* The bundle must be up to date with its sources. */
+{
+  const B = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/bundle.json"), "utf8"));
+  const site = fs.readFileSync(path.join(ROOT, "js/site.js"), "utf8");
+  for (const f of B.js) if (!site.includes(fs.readFileSync(path.join(ROOT, f), "utf8"))) fail("js/site.js is out of date with " + f + " (run node tools/build.js)");
+  const css = fs.readFileSync(path.join(ROOT, "site.css"), "utf8");
+  for (const f of B.css.concat(B.cssAfter || [])) if (!css.includes(fs.readFileSync(path.join(ROOT, f), "utf8"))) fail("site.css is out of date with " + f + " (run node tools/build.js)");
+}
 const dataFiles = [...indexOrder, ...files.filter(f => f.startsWith("data/") && f.endsWith(".js") && !indexOrder.includes(f)).sort()];
 for (const f of dataFiles) {
   try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), sandbox, { filename: f }); }

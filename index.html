@@ -6,6 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06070f">
+<meta name="color-scheme" content="dark light">
 <title>QuantumTheology | S-GUOT Apologetics Archive</title>
 <meta name="description" content="S-GUOT 2.0: 50 hardened axioms, 24 worldviews tested, 332 debate answers, an exact sourced timeline, a KJV/ESV/NIV Bible reader, and a training arena. Every worldview fails except Jesus.">
 <meta property="og:type" content="website">
@@ -29,15 +30,11 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"QuantumTheology","alternateName":"S-GUOT Apologetics Archive","url":"https://quantumtheology.github.io/quantum/","description":"A sourced, stress-tested case for the Christian worldview: 50 axioms, 332 debate answers, a sourced timeline, a Bible reader and a training arena.","inLanguage":"en"}
 </script>
-<script src="js/boot.js?v=18"></script>
+<script src="js/boot.js?v=20"></script>
 <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=18">
-<link rel="stylesheet" href="style.css?v=18">
-<link rel="stylesheet" href="style2.css?v=18">
-<link rel="stylesheet" href="style3.css?v=18">
-<link rel="stylesheet" href="style4.css?v=18">
-<link rel="stylesheet" href="style5.css?v=18">
+<link rel="stylesheet" href="fonts/fonts.css?v=20">
+<link rel="stylesheet" href="site.css?v=20">
 </head>
 
 <body>
@@ -46,6 +43,12 @@
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="cursor-glow" aria-hidden="true"></div>
+<div class="set-panel" id="setPanel" role="dialog" aria-label="Display settings" hidden>
+  <h3>Display</h3>
+  <div class="set-row"><span class="mini-label">Theme</span><div class="seg" data-set="theme"><button type="button" data-v="dark">Dark</button><button type="button" data-v="light">Light</button><button type="button" data-v="auto">Auto</button></div></div>
+  <div class="set-row"><span class="mini-label">Text size</span><div class="seg" data-set="textsize"><button type="button" data-v="m">A</button><button type="button" data-v="l" style="font-size:1.12em">A</button><button type="button" data-v="xl" style="font-size:1.25em">A</button></div></div>
+  <div class="set-row" id="installRow"><span class="mini-label">App</span><button class="btn btn-primary set-install" type="button" id="installBtn">📲 Install as an app</button><p class="set-note" id="installNote"></p></div>
+</div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <header>
@@ -55,6 +58,7 @@
       <button class="xp-chip" id="xpChip" type="button" data-goto="arena" title="Your level and XP. Open the Training Arena."><span class="xp-lv">Lv 1</span><span class="xp-n">0 XP</span><span class="xp-streak"></span></button>
       <button class="kit-btn" type="button" data-open-kit title="Open my debate kit">★<span>My Kit</span><b class="kit-n" hidden>0</b></button>
       <button class="finder-btn" type="button" data-open-finder title="Open the Rebuttal Finder">⚡<span>Find a Rebuttal</span></button>
+      <button class="set-btn" id="setBtn" type="button" aria-expanded="false" aria-controls="setPanel" title="Display settings and install"><span aria-hidden="true">Aa</span><span class="sr-only">Display settings</span></button>
       <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="navLinks">MENU ☰</button>
     </div>
     <div class="nav-links" id="navLinks">
@@ -742,41 +746,6 @@
   </div>
 </div>
 
-<script src="js/core.js?v=18"></script>
-<script src="data/axioms.js?v=18"></script>
-<script src="data/worldviews.js?v=18"></script>
-<script src="data/religions.js?v=18"></script>
-<script src="data/timeline.js?v=18"></script>
-<script src="data/qa-1.js?v=18"></script>
-<script src="data/qa-2.js?v=18"></script>
-<script src="data/qa-3.js?v=18"></script>
-<script src="data/qa-4.js?v=18"></script>
-<script src="data/qa-5.js?v=18"></script>
-<script src="data/qa-6.js?v=18"></script>
-<script src="data/qa-7.js?v=18"></script>
-<script src="data/qa-8.js?v=18"></script>
-<script src="data/qa-9.js?v=18"></script>
-<script src="data/pages.js?v=18"></script>
-<script src="data/arena.js?v=18"></script>
-<script src="data/bible.js?v=18"></script>
-<script src="data/glossary-extra.js?v=18"></script>
-<script src="data/concessions.js?v=18"></script>
-<script src="data/axioms-2.js?v=18"></script>
-<script src="data/reasons.js?v=18"></script>
-<script src="data/comebacks.js?v=18"></script>
-<script src="data/worldview-tests.js?v=18"></script>
-<script src="data/steelman.js?v=18"></script>
-<script src="data/debates.js?v=18"></script>
-<script src="data/guides.js?v=18"></script>
-<script src="data/simple.js?v=18"></script>
-<script src="data/prep.js?v=18"></script>
-<script src="data/calendar.js?v=18"></script>
-<script src="js/more.js?v=18"></script>
-<script src="js/render.js?v=18"></script>
-<script src="js/religions.js?v=18"></script>
-<script src="app.js?v=18"></script>
-<script src="js/extras.js?v=18"></script>
-<script src="js/arena.js?v=18"></script>
-<script src="js/bible.js?v=18"></script>
+<script src="js/site.js?v=20"></script>
 </body>
 </html>

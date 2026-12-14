@@ -95,3 +95,10 @@ node tools/check.js
 - **30-day TikTok plan** (`data/calendar.js`): day-by-day hooks that open full scripts.
 - **Explain it simply** (`data/simple.js`): a plain-language version of every axiom.
 - **Listen** on every card, using the device's built-in voice.
+
+## Speed, themes and the app
+
+- **One script, one stylesheet.** `index.html` loads `js/site.js` and `site.css`, which `tools/build.js` builds from the source files listed in `tools/bundle.json` (in order). Edit the sources, then run the build. This cut phone load time by about two-thirds in testing.
+- **Off-screen sections aren't drawn** until you scroll near them (`content-visibility`), and jumps settle exactly onto their target.
+- **Light theme and text size** live in the **Aa** button. The light theme is generated from the dark styles by `tools/theme.js`, with hand-tuned overrides in `style-light.css`. Settings apply in `js/boot.js` before the page draws, so there's no flash.
+- **Install as an app** is in the same panel (Chrome/Edge/Android show a button; iPhone shows the Share → Add to Home Screen steps).

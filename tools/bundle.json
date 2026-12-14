@@ -1,0 +1,51 @@
+{
+  "_note": "Order matters. tools/build.js joins these into js/site.js and site.css, which index.html loads. Edit the source files, then run node tools/build.js. cssAfter files load after the generated light theme.",
+  "js": [
+    "js/core.js",
+    "data/axioms.js",
+    "data/worldviews.js",
+    "data/religions.js",
+    "data/timeline.js",
+    "data/qa-1.js",
+    "data/qa-2.js",
+    "data/qa-3.js",
+    "data/qa-4.js",
+    "data/qa-5.js",
+    "data/qa-6.js",
+    "data/qa-7.js",
+    "data/qa-8.js",
+    "data/qa-9.js",
+    "data/pages.js",
+    "data/arena.js",
+    "data/bible.js",
+    "data/glossary-extra.js",
+    "data/concessions.js",
+    "data/axioms-2.js",
+    "data/reasons.js",
+    "data/comebacks.js",
+    "data/worldview-tests.js",
+    "data/steelman.js",
+    "data/debates.js",
+    "data/guides.js",
+    "data/simple.js",
+    "data/prep.js",
+    "data/calendar.js",
+    "js/more.js",
+    "js/render.js",
+    "js/religions.js",
+    "app.js",
+    "js/extras.js",
+    "js/arena.js",
+    "js/bible.js"
+  ],
+  "css": [
+    "style.css",
+    "style2.css",
+    "style3.css",
+    "style4.css",
+    "style5.css"
+  ],
+  "cssAfter": [
+    "style-light.css"
+  ]
+}

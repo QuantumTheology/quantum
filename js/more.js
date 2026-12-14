@@ -249,6 +249,56 @@
       });
     });
 
+
+    /* ---------- Display settings + install as an app ---------- */
+    safe("settings", function () {
+      var btn = $("#setBtn"), panel = $("#setPanel");
+      if (!btn || !panel) return;
+      function paint() {
+        var cur = { theme: store.get("theme", "dark"), textsize: store.get("textsize", "m") };
+        $$("[data-set]", panel).forEach(function (g) {
+          $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === cur[g.getAttribute("data-set")])); });
+        });
+      }
+      function open(on) {
+        panel.hidden = !on; btn.setAttribute("aria-expanded", String(on));
+        if (on) { paint(); var f = $("button[aria-pressed='true']", panel); if (f) f.focus(); }
+      }
+      btn.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+      document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) open(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { open(false); btn.focus(); } });
+      panel.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-v]"), g = b && b.closest("[data-set]");
+        if (!g) return;
+        var k = g.getAttribute("data-set"), v = b.getAttribute("data-v");
+        store.set(k, v);
+        if (k === "theme" && window.__qtApplyTheme) window.__qtApplyTheme(v);
+        if (k === "textsize") { if (v === "m") document.documentElement.removeAttribute("data-ts"); else document.documentElement.setAttribute("data-ts", v); }
+        paint();
+      });
+
+      var row = $("#installRow"), ib = $("#installBtn"), note = $("#installNote");
+      var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone;
+      var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      function installState() {
+        if (standalone) { ib.hidden = true; note.textContent = "You're using the app version. It works offline."; return; }
+        if (window.__qtInstall) { ib.hidden = false; note.textContent = "Adds QuantumTheology to your home screen. It opens full-screen and works offline."; return; }
+        ib.hidden = true;
+        note.textContent = ios ? "On iPhone or iPad: tap the Share button in Safari, then “Add to Home Screen.”"
+          : "Use your browser's menu and choose “Install app” or “Add to Home screen.” It works offline once added.";
+      }
+      installState();
+      window.addEventListener("beforeinstallprompt", function () { setTimeout(installState, 0); });
+      window.addEventListener("appinstalled", function () { standalone = true; installState(); if (Q.toast) Q.toast("Installed. Find QuantumTheology on your home screen."); });
+      ib.addEventListener("click", function () {
+        var ev = window.__qtInstall;
+        if (!ev) return;
+        ev.prompt();
+        (ev.userChoice || Promise.resolve()).then(function () { window.__qtInstall = null; installState(); });
+      });
+      if (!row) return;
+    });
+
     /* ---------- Explain it simply ---------- */
     safe("simple", function () {
       var btn = $("#simpleToggle");

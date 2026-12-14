@@ -39,6 +39,22 @@
         });
       }, { rootMargin: "100000px 0px -5% 0px", threshold: 0 }); /* huge top margin: anything you scroll (or jump) past counts as seen, so fast scrolling never leaves cards invisible */
       bloomEls.forEach(function (e) { bloomIO.observe(e); });
+      /* Off-screen sections skip rendering for speed (content-visibility), and the observer can miss cards inside them.
+         So when a section is drawn, or the page is scrolled, reveal anything that's above the bottom of the screen. */
+      var revealPassed = function (root) {
+        var lim = (window.innerHeight || 800) * 1.05, k = 0;
+        $$(".pre-bloom:not(.bloomed)", root).forEach(function (e) {
+          if (e.getBoundingClientRect().top < lim) { e.style.setProperty("--d", Math.min(k++, 6) * 90 + "ms"); e.classList.add("bloomed"); bloomIO.unobserve(e); }
+        });
+      };
+      document.addEventListener("contentvisibilityautostatechange", function (ev) {
+        if (!ev.skipped) requestAnimationFrame(function () { revealPassed(ev.target); });
+      }, true);
+      var rpT = 0;
+      window.addEventListener("scroll", function () {
+        if (rpT) return;
+        rpT = setTimeout(function () { rpT = 0; revealPassed(document); }, 200);
+      }, { passive: true });
     }
     window.__qtReady = true;
   } catch (err) {
@@ -982,6 +998,17 @@
        Anything more than ~2.5 screens away is jumped to instantly. */
     if (Math.abs(y - now) > Math.max(2200, (window.innerHeight || 800) * 2.5)) instant = true;
     try { window.scrollTo({ top: y, behavior: instant ? "instant" : scrollMode }); } catch (e) { window.scrollTo(0, y); }
+    /* Sections off screen are only measured roughly until they're drawn (content-visibility, for speed).
+       After an instant jump, nudge for a few frames until the target settles exactly under the header. */
+    if (instant) settle(t, 0);
+  }
+  function settle(t, n) {
+    if (n > 24) return;
+    (window.requestAnimationFrame || setTimeout)(function () {
+      var off = t.getBoundingClientRect().top - 90;
+      if (Math.abs(off) > 3) { try { window.scrollTo({ top: (window.pageYOffset || 0) + off, behavior: "instant" }); } catch (e) { window.scrollBy(0, off); } }
+      settle(t, n + 1);
+    });
   }
   function jumpTo(target, instant) {
     if (!target) return;
