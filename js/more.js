@@ -56,6 +56,45 @@
     }).join("");
   });
 
+
+  /* ---------- Deep guides ---------- */
+  safe("guides", function () {
+    var tabs = $("#guideTabs"), mount = $("#guideMount");
+    if (!tabs || !mount || !Q.guides) return;
+    tabs.innerHTML = Q.guides.map(function (g, i) {
+      return '<button class="chip" type="button" role="tab" id="gtab-' + g.id + '" aria-controls="guide-' + g.id + '" aria-selected="' + (i === 0) + '" data-guide="' + g.id + '">' + esc(g.short) + "</button>";
+    }).join("");
+    mount.innerHTML = Q.guides.map(function (g, i) {
+      return '<div class="guide-panel" id="guide-' + g.id + '" role="tabpanel" aria-labelledby="gtab-' + g.id + '"' + (i ? " hidden" : "") + ">" +
+        '<article class="card guide-head"><span class="label">Complete guide</span><h3>' + esc(g.title) + '</h3><p class="body">' + esc(g.lede) + "</p>" +
+        '<ol class="guide-toc">' + g.chapters.map(function (c, k) { return '<li><a href="#guide-' + g.id + "-" + (k + 1) + '">' + esc(c[0]) + "</a></li>"; }).join("") + "</ol>" +
+        '<p class="sheet-note"><a href="topics/guide-' + g.id + '.html">Open as a page to read, share or print →</a></p></article>' +
+        g.chapters.map(function (c, k) {
+          return '<details class="card guide-ch" id="guide-' + g.id + "-" + (k + 1) + '"' + (k === 0 ? " open" : "") + '><summary><span class="label">Chapter ' + (k + 1) + "</span><h4>" + esc(c[0]) + "</h4></summary>" +
+            '<div class="guide-body" data-link>' + c[1] + "</div></details>";
+        }).join("") + "</div>";
+    }).join("");
+    function show(id) {
+      $$(".guide-panel", mount).forEach(function (p) { p.hidden = p.id !== "guide-" + id; });
+      $$("[data-guide]", tabs).forEach(function (t) { t.setAttribute("aria-selected", String(t.getAttribute("data-guide") === id)); });
+    }
+    tabs.addEventListener("click", function (e) { var t = e.target.closest("[data-guide]"); if (t) show(t.getAttribute("data-guide")); });
+    /* Jumping to a chapter opens its guide and the chapter itself. */
+    function openFor(target) {
+      var ch = target && target.closest && target.closest(".guide-ch");
+      var panel = target && target.closest && target.closest(".guide-panel");
+      if (panel) show(panel.id.replace(/^guide-/, ""));
+      if (ch) ch.open = true;
+    }
+    var prev = Q.beforeJump;
+    Q.beforeJump = function (t) { openFor(t); if (prev) prev(t); };
+    mount.addEventListener("click", function (e) {
+      var a = e.target.closest(".guide-toc a");
+      if (a) openFor(document.getElementById(a.getAttribute("href").slice(1)));
+    });
+    if (/^#guide-/.test(location.hash)) openFor(document.getElementById(location.hash.slice(1)));
+  });
+
   function cardInfo(id) {
     var m, a, r;
     if ((m = /^axiom-(\d+)$/.exec(id)) && Q.axioms && (a = Q.axioms[+m[1] - 1])) return { kind: "Axiom " + m[1], title: a.title, line: a.claim };

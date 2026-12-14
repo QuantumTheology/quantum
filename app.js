@@ -1038,6 +1038,7 @@
     rel: { name: "Religions", color: "#f0abfc" },
     steel: { name: "Steelman", color: "#fcd34d" },
     deb: { name: "Famous debates", color: "#93c5fd" },
+    guide: { name: "Deep guide", color: "#86efac" },
     cb: { name: "Comeback", color: "#fbbf77" }
   };
   function addEntry(type, target, title, body, keys, snippet) {
@@ -1061,6 +1062,9 @@
     });
     $$(".steel").forEach(function (c) {
       addEntry("steel", c, plainText($("h3", c)), plainText($(".body", c)) + " " + plainText($(".reply", c)), "steelman objection strongest argument against christianity " + (c.getAttribute("data-keys") || ""), stripLead(plainText($(".reply", c))));
+    });
+    $$(".guide-ch").forEach(function (c) {
+      addEntry("guide", c, plainText($("h4", c)), plainText($(".guide-body", c)), "guide " + (c.id.indexOf("evil") > -1 ? "problem of evil suffering" : "resurrection empty tomb"), plainText($(".guide-body", c)).slice(0, 220));
     });
     $$(".deb").forEach(function (c) {
       addEntry("deb", c, plainText($("h3", c)) + " (" + plainText($(".deb-who", c)) + ")", plainText(c), "debate " + plainText($(".deb-who", c)), plainText($(".deb-when", c)));
@@ -2462,7 +2466,7 @@
   /* ---------- 26. Section rail (desktop), bottom bar (phones), and keyboard shortcuts ---------- */
   safe("navigation", function () {
     var SECTIONS = [["home", "Top"], ["axioms", "Axioms"], ["admitted", "Admitted"], ["syllogism", "Gates"], ["timeline", "Timeline"], ["debate", "Q&A"],
-      ["debate-arena", "Play"], ["opening", "Speech"], ["prep", "Prep"], ["arena", "Arena"], ["bible", "Bible"], ["islam", "Islam"], ["religions", "Religions"], ["steelman", "Steelman"], ["debates", "Debates"], ["calendar", "TikTok"], ["what-now", "What now"]];
+      ["debate-arena", "Play"], ["opening", "Speech"], ["prep", "Prep"], ["arena", "Arena"], ["bible", "Bible"], ["islam", "Islam"], ["religions", "Religions"], ["steelman", "Steelman"], ["debates", "Debates"], ["guides", "Guides"], ["calendar", "TikTok"], ["what-now", "What now"]];
     var GROUP = { axioms: ["map", "axioms", "admitted"], debate: ["debate"], "debate-arena": ["debate-arena", "opening", "arena"] };
     var rail = $("#rail"), bot = $("#botnav");
     var els = SECTIONS.map(function (s) { return s[0] === "home" ? $(".hero") : document.getElementById(s[0]); });

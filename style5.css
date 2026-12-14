@@ -113,3 +113,26 @@ html.simple-on .simple-box{display:block}
 
 /* Respect reduced motion everywhere the new pieces animate */
 @media (prefers-reduced-motion:reduce){.start-tile,.start-tile:hover{transition:none;transform:none}}
+
+/* ---------- Deep guides ---------- */
+#guideTabs{margin-bottom:16px}
+.guide-panel{display:grid;gap:14px}
+.guide-toc{margin:10px 0 6px;padding-left:22px;display:grid;gap:4px;columns:2}
+.guide-toc li{break-inside:avoid}
+@media (max-width:720px){.guide-toc{columns:1}}
+.guide-ch{padding:0}
+.guide-ch summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;flex-direction:column;gap:2px}
+.guide-ch summary::-webkit-details-marker{display:none}
+.guide-ch summary h4{margin:0;font-size:18px;color:var(--text)}
+.guide-ch summary::after{content:"＋";position:absolute;right:20px;top:20px;color:var(--muted);font-weight:700}
+.guide-ch[open] summary::after{content:"−"}
+.guide-ch{position:relative}
+.guide-body{padding:0 22px 20px;color:var(--body);font-size:16px;line-height:1.7}
+.guide-body p{margin:0 0 12px}
+.guide-body ul{margin:0 0 12px;padding-left:20px;display:grid;gap:6px}
+/* Many tabs: scroll sideways on phones instead of stacking rows */
+@media (max-width:600px){
+  .rel-tabs,#prepWho{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .rel-tabs::-webkit-scrollbar,#prepWho::-webkit-scrollbar{display:none}
+  .rel-tabs .chip,#prepWho .chip{flex:0 0 auto;scroll-snap-align:start}
+}

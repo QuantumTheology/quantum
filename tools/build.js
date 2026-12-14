@@ -36,10 +36,10 @@ const gStart = appSrc.indexOf("var GLOSSARY = ["), gEnd = appSrc.indexOf("];", g
 const gctx = {}; vm.runInNewContext(appSrc.slice(gStart, gEnd).replace("var GLOSSARY", "GLOSSARY"), gctx);
 const GLOSS = gctx.GLOSSARY.concat(Q.glossExtra || []).map(g => ({ term: g[0], aliases: g[1], group: g[2], def: g[3] }));
 const QA_CATS = [["sci", "Science"], ["god", "God & Logic"], ["mor", "Morality & Evil"], ["bib", "Bible & History"],
-  ["con", "Bible Contradictions"], ["jes", "Jesus & Resurrection"], ["isl", "Islam"], ["rel", "Other Religions"], ["chu", "Catholic & Church"], ["hard", "Hard Questions"]];
+  ["con", "Bible Contradictions"], ["jes", "Jesus & Resurrection"], ["isl", "Islam"], ["rel", "Other Religions"], ["chu", "Catholic & Church"], ["trend", "Trending Online"], ["hard", "Hard Questions"]];
 const CAT = Object.fromEntries(QA_CATS);
 const CAT_SLUG = { sci: "science", god: "god-and-logic", mor: "morality-and-evil", bib: "bible-and-history", con: "bible-contradictions",
-  jes: "jesus-and-resurrection", isl: "islam-questions", rel: "other-religions", chu: "catholic-and-church", hard: "hard-questions" };
+  jes: "jesus-and-resurrection", isl: "islam-questions", rel: "other-religions", chu: "catholic-and-church", trend: "trending-online", hard: "hard-questions" };
 const STR = { strong: "Lead with this", medium: "Good support", contested: "Handle with care" };
 
 /* ---------- helpers ---------- */
@@ -260,6 +260,12 @@ out("topics/glossary.html", page({
   }
 }
 
+if (Q.guides) Q.guides.forEach(g => out("topics/guide-" + g.id + ".html", page({
+  rel: "topics/guide-" + g.id + ".html", title: g.title, desc: g.lede,
+  kicker: "Deep guide", h1: esc(g.title), crumbs: [{ name: "Guides" }, { name: g.short }],
+  content: '<p class="pg-lede">' + esc(g.lede) + '</p><ol class="pg-src">' + g.chapters.map((c, i) => `<li><a href="#ch-${i + 1}">${esc(c[0])}</a></li>`).join("") + "</ol>" +
+    g.chapters.map((c, i) => `<section class="pg-card" id="ch-${i + 1}"><p class="pg-label">Chapter ${i + 1}</p><h2>${esc(c[0])}</h2>${linkRefs(c[1])}</section>`).join("")
+})));
 /* ---------- steelman, famous debates, 30-day plan ---------- */
 if (Q.steelman) out("topics/steelman.html", page({
   rel: "topics/steelman.html", title: "The best case against Christianity, and honest answers", desc: "The ten strongest arguments against Christianity, stated at full strength, each with an honest answer and what stays hard.",
@@ -319,6 +325,8 @@ if (Q.sources) out("sources.html", page({
         `<li><a href="atheism.html"><strong>Why Atheism Fails</strong><span>Six debts naturalism can't pay</span></a></li>`,
         `<li><a href="admitted.html"><strong>Admitted by the Other Side</strong><span>${(Q.concessions || []).length} concessions from skeptics</span></a></li>`,
         `<li><a href="timeline.html"><strong>Timeline</strong><span>4,000 years, carefully dated</span></a></li>`,
+        `<li><a href="guide-evil.html"><strong>Guide: The Problem of Evil</strong><span>The hardest objection, start to finish</span></a></li>`,
+        `<li><a href="guide-resurrection.html"><strong>Guide: The Resurrection</strong><span>Sources, facts and every alternative</span></a></li>`,
         `<li><a href="steelman.html"><strong>The Best Case Against Us</strong><span>10 strongest objections, honestly answered</span></a></li>`,
         `<li><a href="debates.html"><strong>Famous Debates</strong><span>Study notes on ${(Q.debates || []).length} debates</span></a></li>`,
         `<li><a href="tiktok-plan.html"><strong>30-Day TikTok Plan</strong><span>A month of video ideas</span></a></li>`]) +

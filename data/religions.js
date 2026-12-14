@@ -269,6 +269,174 @@
           "A Creator who made personal beings with moral awareness and a longing for meaning, then never communicated, would be stranger than one who spoke. Personal creators communicate.",
           "“Nature is His communication.” Nature tells us God exists (Romans 1:20). It can't tell us whether He forgives."]
       ]
+    },
+    {
+      id: "hebrew", name: "Hebrew Israelites", short: "Hebrew Israelites",
+      believe: "A varied movement, not one church, holding that Black Americans (and in many camps, Hispanic and Native American peoples) are the biblical twelve tribes of Israel, scattered by the slave trade as punishment (Deuteronomy 28). Many “One West” camps, such as Israel United in Christ, teach that salvation is for Israel, that the law must be kept, and that Jesus was a Black Israelite. Many deny the Trinity. Beliefs differ a lot from camp to camp, so ask before you assume.",
+      common: "The Bible's authority, the Old Testament's importance, a high view of God's law, and the truth that Africans are part of the biblical story: Cush, the Ethiopian official (Acts 8), and “Simeon who was called Niger” in the church at Antioch (Acts 13:1). Many are drawn by real anger at real injustice; take that seriously.",
+      points: [
+        ["strong", "Salvation is for every nation",
+          "God promised Abraham that “in you all the families of the earth shall be blessed” (Genesis 12:3). The Servant is “a light for the nations, that my salvation may reach to the end of the earth” (Isaiah 49:6). Jesus sent His disciples to “all nations” (Matthew 28:19), Peter learned that “God shows no partiality, but in every nation anyone who fears him… is acceptable” (Acts 10:34–35), and heaven holds people “from every nation, from all tribes and peoples and languages” (Revelation 7:9).",
+          "“‘All nations’ means the twelve tribes scattered among the nations.” Acts 10 is about Cornelius, an Italian centurion, a Gentile: the whole chapter's point is that God accepts non-Israelites. Galatians 3:28–29 says anyone in Christ is Abraham's offspring, whatever their ancestry."],
+        ["strong", "Deuteronomy 28:68 says Egypt, not America",
+          "The verse says the LORD will bring Israel “back in ships to Egypt,” where they'll offer themselves as slaves “but there will be no buyer.” The Atlantic slave trade went to the Americas, and enslaved Africans were bought, by the millions. After Jerusalem fell in AD 70, Josephus records captives sent to labor in Egypt (Jewish War 6.418).",
+          "“Egypt is a symbol for bondage, and the curses fit Black history.” The curses of Deuteronomy 28 describe what happens to a covenant people who break the covenant; sadly, much of it fits many peoples' suffering. Fitting a pattern isn't proof of ancestry, and the text names a place."],
+        ["strong", "Ancestry doesn't save anyone",
+          "John the Baptist warned Israelites who leaned on their lineage: “do not presume to say to yourselves, ‘We have Abraham as our father,’ for I tell you, God is able from these stones to raise up children for Abraham” (Matthew 3:9). Paul says “not all who are descended from Israel belong to Israel” (Romans 9:6). Whoever is right about ancestry, salvation is by faith in Christ (John 3:16; Ephesians 2:8–9).",
+          "“We're not saved by race but by keeping the law as Israel.” Then the law condemns everyone, because no one keeps it (Galatians 3:10–11; Romans 3:20). Christ is the only way for any tribe (John 14:6)."],
+        ["medium", "Revelation 1:14–15 is about glory, not race",
+          "John sees the risen Christ with hair “white like wool, as white as snow” and feet “like burnished bronze, refined in a furnace” (Revelation 1:14–15). Wool and snow describe color (white), and the bronze is glowing from a furnace, like Daniel's vision of a heavenly figure (Daniel 10:6). The vision shows majesty, not ethnicity.",
+          "“Wool means kinky hair, and bronze means dark skin.” Then the same verse makes His hair white. As a first-century Judean, Jesus likely had the olive-to-brown complexion common in the region, but the New Testament never describes His appearance, because it never mattered to the gospel."],
+        ["medium", "Edom isn't Europe",
+          "Many camps teach that white people are Esau or Edom. But Edom was south of the Dead Sea, and the Edomites (Idumeans) were absorbed into the Jewish people after John Hyrcanus conquered them around 125 BC (Josephus, Antiquities 13.257–258). King Herod was an Idumean. There's no historical link between Edom and Europe.",
+          "“The Bible's prophecies against Edom are about Rome and Europe.” Later Jewish writers did use Edom as a code word for Rome, centuries after the Bible. A symbol in later commentary isn't the Bible's own identification."],
+        ["contested", "Who is Jesus?",
+          "Some camps deny that Jesus is God or teach that He's only Israel's Messiah. Scripture calls Him God (John 1:1; 20:28; Titus 2:13) and the Savior of the world (1 John 4:14). Camps differ widely here, so ask what they believe first."
+          , "“Jesus is the Son of God, not God.” Jesus claimed what only God can claim (Mark 2:5–7; John 8:58), and the Jews of His day understood it that way (John 5:18; 10:33). Ask them what they make of those verses."]
+      ]
+    },
+    {
+      id: "oneness", name: "Oneness Pentecostalism", short: "Oneness Pentecostal",
+      believe: "God is one Person, not three: the Father, Son and Holy Spirit are titles or manifestations of the one God, who is Jesus. The largest group, the United Pentecostal Church International (UPCI), teaches that the new birth is repentance, water baptism “in the name of Jesus” (Acts 2:38), and receiving the Holy Spirit with the initial sign of speaking in tongues.",
+      common: "Jesus is fully God (many Christians are less clear on this than Oneness believers are). Scripture is God's inspired word, Jesus rose bodily, holiness matters, and prayer is serious. Their zeal is often admirable.",
+      points: [
+        ["strong", "The Son speaks to the Father",
+          "At Jesus' baptism, the Son comes up from the water, the Spirit descends like a dove, and the Father speaks from heaven: “This is my beloved Son” (Matthew 3:16–17). Jesus prays to the Father for “the glory that I had with you before the world existed” (John 17:5). “With you” before creation means two Persons in a relationship, before the incarnation.",
+          "“That's the human nature praying to the divine nature.” But John 17:5 is about glory the Son had before the world existed, before there was a human nature. And natures don't talk; persons do."],
+        ["strong", "“The Word was with God”",
+          "John 1:1 says the Word was God and was “with God,” and 1:18 calls Jesus “the only God, who is at the Father's side.” 1 John 2:1 says “we have an advocate with the Father, Jesus Christ.” An advocate with someone is not that same someone.",
+          "“The Word was the plan in God's mind, which became the Son at Bethlehem.” John 1:3 says “all things were made through him,” and 1:14 says the Word “became flesh.” A plan doesn't create anything or become a man."],
+        ["strong", "Tongues aren't required to be saved",
+          "Paul asks, “Do all speak with tongues?” (1 Corinthians 12:30), and the Greek grammar expects the answer no. Salvation is by grace through faith (Ephesians 2:8–9; Romans 10:9). The thief on the cross was promised paradise with no baptism and no tongues (Luke 23:43).",
+          "“Acts shows the pattern: everyone who received the Spirit spoke in tongues.” Acts describes several cases; it doesn't say tongues happened every time (see Acts 8:17; 9:17–18). And description isn't command. The letters, which teach doctrine, never make tongues a requirement."],
+        ["medium", "The name in baptism",
+          "Jesus commanded baptism “in the name of the Father and of the Son and of the Holy Spirit” (Matthew 28:19). “In the name of Jesus” in Acts means by His authority, as in Acts 4:7. The Didache, from around AD 100, baptizes with the threefold name (7.1).",
+          "“Matthew 28:19 says ‘name,’ singular, and the name is Jesus.” One name shared by three is exactly the Trinitarian point. And if the formula's exact words saved you, then the words Jesus Himself gave would be the right ones."],
+        ["medium", "Cornelius received the Spirit before baptism",
+          "In Acts 10:44–48, the Holy Spirit fell on Cornelius' household while Peter was still preaching, and they were baptized afterward. If water baptism in Jesus' name were part of the new birth, the Spirit wouldn't have come first.",
+          "“That was a special case to show Gentiles were included.” Granted, it was special. But God gave the Spirit to people who weren't yet baptized, which shows baptism isn't the moment of salvation."],
+        ["contested", "Modalism was weighed and rejected early",
+          "Early writers like Tertullian (Against Praxeas, about AD 213) argued against teachers who said the Father Himself was born and suffered. Church history isn't Scripture, so use it as support, not proof.",
+          "“The Trinity came from later councils, not the Bible.” The word came later; the pattern is in the New Testament (2 Corinthians 13:14; Matthew 28:19). Tertullian's debate shows Christians were already reading Scripture this way before Nicaea."]
+      ]
+    },
+    {
+      id: "christsci", name: "Christian Science", short: "Christian Science",
+      believe: "Founded by Mary Baker Eddy, whose book Science and Health with Key to the Scriptures (1875) is read alongside the Bible. It teaches that God is infinite Mind and good, that true reality is spiritual, and that sin, sickness and death belong to a false material sense to be corrected through prayer. Jesus is honored as the one who showed the Christ, the divine idea, most fully.",
+      common: "God is good and all-powerful, prayer matters, Jesus is the great example, and Scripture is read seriously. Christian Scientists are often kind, thoughtful people who've seen something real in prayer.",
+      points: [
+        ["strong", "The risen Jesus had flesh and bones",
+          "Science and Health teaches: “There is no life, truth, intelligence, nor substance in matter” (p. 468). But the risen Jesus said, “See my hands and my feet… a spirit does not have flesh and bones as you see that I have,” and then ate fish in front of them (Luke 24:39–43). Christianity is about God taking on real flesh (John 1:14), not escaping it.",
+          "“Jesus appeared in a form the disciples could understand.” He insisted on being touched precisely to show He wasn't a spirit or an appearance. If matter is unreal, the incarnation and resurrection are unreal too, and 1 John 4:2–3 says denying Christ came in the flesh is a serious error."],
+        ["strong", "The cross was not a symbol",
+          "Mrs. Eddy wrote that Jesus' “material blood” was no more able to cleanse from sin when shed on the cross than when it flowed in His veins (Science and Health 25). Scripture says the opposite: “without the shedding of blood there is no forgiveness of sins” (Hebrews 9:22), and we're “justified by his blood” (Romans 5:9).",
+          "“The atonement is our at-one-ment with God through living as Jesus did.” Following Jesus' example is good, but it can't pay a debt we've already run up (Axiom 47). The New Testament says His death did what our efforts can't (1 Peter 2:24)."],
+        ["medium", "Sickness is real, and so is medicine",
+          "Jesus healed, but He also said “those who are well have no need of a physician, but those who are sick” (Matthew 9:12), and Luke was “the beloved physician” (Colossians 4:14). Paul told Timothy to take wine for his stomach (1 Timothy 5:23). Children have died after parents relied on prayer alone for treatable illnesses, which is why many places changed their laws.",
+          "“Members are free to choose medical care.” Many do, and say so. But if sickness is a false belief, medicine treats an illusion. A teaching that discourages proven help can't be harmless."],
+        ["medium", "A new revelation in 1875?",
+          "Mrs. Eddy presented Christian Science as the final revelation of Truth. Before founding it, she was a patient of the mental healer Phineas Quimby (1862–1865), and scholars still debate how much she drew from him. Jude 3 speaks of the faith “once for all delivered to the saints.”",
+          "“It's not new; it's the original Christianity Jesus practiced.” Then it should match the earliest Christian sources, which proclaim a bodily death for sins and a bodily resurrection (1 Corinthians 15:3–8)."],
+        ["contested", "If evil is unreal, why fight it?",
+          "If sin and death are only false beliefs, then cruelty and grief aren't truly real. That's hard to say to someone who's suffering. The Bible treats evil as real and wrong, and death as an enemy that Christ defeats (1 Corinthians 15:26).",
+          "“Evil is real to the material senses, but not to God.” Then God doesn't see what His people suffer. Scripture says the opposite: He sees and hears (Exodus 3:7). Use this one gently."]
+      ]
+    },
+    {
+      id: "rasta", name: "Rastafari", short: "Rastafari",
+      believe: "A movement that arose in Jamaica in the 1930s after Ras Tafari Makonnen was crowned Haile Selassie I, Emperor of Ethiopia, in 1930. Many Rastas regard him as Jah (God) incarnate and the returned Christ; others see him as a prophet. Beliefs vary widely, with no central authority. Themes include Africa (Zion) versus Babylon (oppressive Western society), and the divine presence in all people (“I and I”).",
+      common: "The Bible, especially the Old Testament, a deep longing for justice and freedom from oppression, and honor for Ethiopia's ancient Christian faith. Rastas often know Scripture well.",
+      points: [
+        ["strong", "Haile Selassie died in 1975",
+          "Haile Selassie was deposed in 1974 and died on August 27, 1975, in custody. Many Rastas responded that God can't die, so the reports must be false; others say his spirit lives on. Jesus died publicly and rose bodily, seen by many (1 Corinthians 15:3–8); Selassie's remains were found in 1992 and given a funeral in Addis Ababa in 2000.",
+          "“Jah lives: the man was only a manifestation.” Then the man Haile Selassie wasn't God. Jesus' claim was different: the same Jesus who died is the one who rose (Luke 24:39)."],
+        ["strong", "Haile Selassie worshiped Jesus",
+          "The Emperor was a devout Ethiopian Orthodox Christian who prayed to Christ as God, and he never claimed to be God himself. The Ethiopian Orthodox Church he belonged to confesses the Trinity and Christ's deity.",
+          "“His humility proves his divinity.” Humility doesn't make someone God, and Selassie himself pointed beyond himself to Christ. The best way to honor him is to worship the One he worshiped."],
+        ["medium", "Everyone is divine?",
+          "The idea that Jah is in all people (“I and I”) blurs the line between Creator and creature. Scripture says God made us in His image (Genesis 1:27), not as pieces of God, and that pride in being like God was the first temptation (Genesis 3:5).",
+          "“It means unity with God and each other.” Unity is real, but it comes through Christ joining us to God (John 17:21), not by us being God."],
+        ["medium", "Zion, Babylon and real hope",
+          "Rastafari rightly names oppression as evil. The Bible goes further: Babylon falls (Revelation 18), and the true Zion is a city God builds where He wipes every tear away (Revelation 21:2–4), open to people from every nation (Revelation 7:9).",
+          "“Africa is Zion.” Africa is part of God's story and has one of the oldest churches on earth. The biblical hope is bigger than any one land: a renewed creation under the risen King."]
+      ]
+    },
+    {
+      id: "taoism", name: "Taoism (Daoism)", short: "Taoism",
+      believe: "Rooted in the Tao Te Ching (attributed to Laozi) and the Zhuangzi. The Tao (the Way) is the nameless source and pattern of all things, beyond words. Wisdom is living in harmony with it through simplicity, humility and wu wei (effortless action). Opposites like yin and yang balance each other. Religious Taoism adds rituals, deities and practices aimed at long life and immortality.",
+      common: "Humility, simplicity, gentleness, the limits of human words before ultimate reality, and wonder at the order of nature. Christians can learn from Taoism's patience and restraint (Philippians 4:5).",
+      points: [
+        ["strong", "An impersonal Way can't love you",
+          "The Tao isn't a person: it doesn't know, choose or love. But persons exist, and love is the deepest thing we know. Something impersonal can't explain persons (Axiom 48), and it can't ground real moral obligation (Axiom 9). The Bible's God is the Way in person: Jesus said “I am the way, and the truth, and the life” (John 14:6).",
+          "“The Tao is beyond personal and impersonal.” Then nothing can be said about it, including that it's beyond those categories. Christianity agrees God is beyond full understanding but says He has made Himself known (John 1:18)."],
+        ["strong", "Good isn't half of a balance",
+          "If yin and yang are complementary opposites, then good needs evil to balance it. But the deepest moral conviction we have is that some evils, like cruelty to a child, shouldn't exist at all. In the Bible, good existed before evil, and evil will end (Revelation 21:4).",
+          "“Yin and yang aren't good and evil, just complementary forces like light and dark.” Agreed for many teachers, and that's fair. Then the Tao gives no account of moral evil, which is the problem every person faces."],
+        ["medium", "The Way that can be spoken",
+          "The Tao Te Ching opens: the Tao that can be spoken of is not the eternal Tao. Yet the book spends 81 chapters speaking about it. Christianity says the eternal Word became flesh and spoke plainly (John 1:14; Hebrews 1:1–2).",
+          "“Words point toward it without capturing it.” Fair. But then we need the Way to show itself. Christianity claims exactly that happened in history."],
+        ["medium", "History and the founder",
+          "Scholars debate whether Laozi was a historical person, and the Tao Te Ching is usually dated to around the 4th century BC, likely compiled from several sources. Jesus is anchored in datable history (Axiom 41).",
+          "“Truth doesn't depend on who said it.” True. But claims about the ultimate nature of reality need some way to be checked. The resurrection is a public, testable claim (1 Corinthians 15:14)."]
+      ]
+    },
+    {
+      id: "shinto", name: "Shinto", short: "Shinto",
+      believe: "Japan's native tradition, centered on the kami: spirits or sacred powers present in nature, ancestors, places and great people. It focuses on purity, gratitude and ritual at shrines more than on doctrine. The earliest written myths are in the Kojiki (712) and Nihon Shoki (720). Many Japanese practice Shinto alongside Buddhism.",
+      common: "Gratitude, reverence, respect for family and nature, the beauty of creation, and the sense that the world is full of meaning. Start by sharing wonder at creation (Psalm 19:1).",
+      points: [
+        ["strong", "Who made the first kami?",
+          "In the Kojiki, the first kami appear out of a primordial chaos; there's no creator of everything. That leaves the biggest question unanswered: why is there anything at all (Axiom 1), and why did the universe begin (Axiom 2)?",
+          "“Shinto isn't about origins; it's about living rightly now.” That's how many practitioners see it. But living rightly needs to know what's real, and who we answer to."],
+        ["strong", "The Emperor renounced divinity",
+          "Before 1945, State Shinto taught that the Emperor was divine. On January 1, 1946, Emperor Hirohito's “Humanity Declaration” rejected the idea that he was a living god. A divine status that can be renounced by statement wasn't divinity.",
+          "“That was State Shinto, not shrine Shinto.” True, and that distinction matters. It still shows the danger of calling a human divine, which the Bible forbids (Acts 12:21–23)."],
+        ["medium", "Purity versus guilt",
+          "Shinto purification (harae, misogi) washes away defilement. But our deepest problem isn't dirt; it's guilt before a holy God, which washing can't remove. Jesus said what defiles comes from the heart (Mark 7:20–23), and only His blood cleanses it (1 John 1:7).",
+          "“Shinto doesn't teach sin like Christianity does.” Exactly, and that's the question to ask: if conscience accuses us (Axiom 10), who can forgive?"],
+        ["medium", "Many kami, one Creator",
+          "Nature is beautiful and powerful, but it is made, not divine. Paul says people “worshiped and served the creature rather than the Creator” (Romans 1:25). The Creator behind the mountains and seas is personal and can be known (Acts 17:24–27).",
+          "“Kami aren't gods like the Western idea; they're sacred presences.” Then honor the One who made them. Gratitude for creation naturally looks for Someone to thank."]
+      ]
+    },
+    {
+      id: "jainism", name: "Jainism", short: "Jainism",
+      believe: "An ancient Indian tradition shaped by Mahavira (6th–5th century BC), the 24th tirthankara (“ford-maker”). There's no creator God; the universe is eternal. Souls are bound by karma, understood as subtle matter, and are freed by strict non-violence (ahimsa), truthfulness, non-attachment and self-discipline, until the soul reaches liberation (moksha).",
+      common: "Deep respect for life, honesty, self-control, and the seriousness of moral action. Jains often live out non-violence more faithfully than many Christians live out love.",
+      points: [
+        ["strong", "An eternal universe meets the evidence",
+          "Jainism teaches the universe has no beginning. But evidence from physics and philosophy points to a beginning (Axiom 2), and even an eternal universe would still need an explanation for why it exists (Axiom 1).",
+          "“Cycles of time explain it: the universe rises and declines forever.” An infinite chain of cycles still doesn't explain itself, and it runs into the problem of an actual infinite past."],
+        ["strong", "Who can be good enough?",
+          "Liberation depends on burning off karma through extreme discipline; Jain monks may spend lifetimes trying, and most people never reach it. The gospel offers what discipline can't: “by grace you have been saved through faith. And this is not your own doing; it is the gift of God” (Ephesians 2:8).",
+          "“Self-effort is more honest than grace.” Honesty about ourselves is exactly why we need grace: no one keeps their own standards, let alone a perfect one (Romans 3:23; Axiom 47)."],
+        ["medium", "Many-sidedness, applied to itself",
+          "Jainism's anekantavada teaches that reality has many sides and no single view captures it all. That's wise as humility. But Jainism also holds firm claims: karma is real, souls are eternal, there's no Creator. Those can't just be one side among many.",
+          "“Many-sidedness is about humility, not denying truth.” Agreed. Then we can weigh claims by evidence, including the resurrection (Axiom 17)."],
+        ["medium", "Legendary tirthankaras",
+          "Of the 24 tirthankaras, scholars generally treat only the last two, Parshvanatha and Mahavira, as historical. The earlier ones are described with lifespans and heights far beyond history. Christianity rests on a datable person (Axiom 41).",
+          "“The earlier ones are spiritual history.” Then the claims can't be checked. The question is which teacher actually overcame death."]
+      ]
+    },
+    {
+      id: "zoro", name: "Zoroastrianism", short: "Zoroastrianism",
+      believe: "Founded by the prophet Zarathustra (Zoroaster), whose dates are uncertain (estimates range widely, often around 1500–1000 BC or later). It worships Ahura Mazda, the Wise Lord, opposed by the destructive spirit Angra Mainyu. Humans choose between truth (asha) and the lie through good thoughts, good words and good deeds, and history ends with judgment, renewal and the defeat of evil.",
+      common: "One supreme, wise and good God; the reality of evil and moral choice; final judgment and the renewal of the world. Cyrus the Great, praised in Isaiah 44–45, ruled the Persian empire where it was practiced, and the Magi of Matthew 2 likely came from that world.",
+      points: [
+        ["strong", "“Judaism and Christianity copied Zoroastrianism”",
+          "This claim goes around online, but the evidence for the direction of borrowing is weak. Zarathustra's dates are uncertain, the Avesta was passed on orally and written down only in the Sasanian era (centuries after Christ), and the oldest manuscripts are from the 13th century. Detailed Zoroastrian teaching on resurrection comes from even later texts like the Bundahishn.",
+          "“Ideas like resurrection appear in Judaism only after the exile in Persia.” Some scholars argue for Persian influence; others dispute it. Either way, resurrection hope is already in Isaiah 26:19 and Daniel 12:2, and shared ideas don't show copying. Christianity rests on an event, not an idea."],
+        ["strong", "Good thoughts, words and deeds can't erase a debt",
+          "Zoroastrian ethics weighs a person's good and bad deeds at judgment. But good deeds later don't cancel wrongs done before (Axiom 47). The gospel says the debt was paid by God Himself (Colossians 2:13–14).",
+          "“Weighing deeds is just.” It is, and that's the problem: on a just scale, everyone falls short (Romans 3:23). Justice and mercy meet only at the cross (Romans 3:26)."],
+        ["medium", "Two powers, or one sovereign God?",
+          "If the destructive spirit is independent of Ahura Mazda, then God isn't sovereign over all, and evil has its own power. The Bible's God is sovereign over everything, and evil is a rebellion within His creation, not a rival god (Isaiah 45:7; Colossians 1:16).",
+          "“Ahura Mazda will defeat evil in the end.” Then he's greater, and evil isn't his equal. The question is how he defeats it; Christianity's answer is the cross and the empty tomb."],
+        ["contested", "Zarathustra's history",
+          "Because the dates and sources are so uncertain, little can be known about Zarathustra's life. That's not a criticism of the tradition, but it does make its founder's claims hard to test, unlike the early sources for Jesus (Axioms 41, 43).",
+          "“Oral tradition preserved the Gathas faithfully.” The Gathas' archaic language is real evidence of age. But a prophet's words, however old, aren't the same as public evidence that God raised someone from the dead."]
+      ]
     }
+
   ];
 })();

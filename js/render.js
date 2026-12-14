@@ -314,7 +314,7 @@
 
   /* ---------- Q&A ---------- */
   Q.qaCats = [["all", "All"], ["sci", "Science"], ["god", "God & Logic"], ["mor", "Morality & Evil"], ["bib", "Bible & History"],
-    ["con", "Bible Contradictions"], ["jes", "Jesus & Resurrection"], ["isl", "Islam"], ["rel", "Other Religions"], ["chu", "Catholic & Church"], ["hard", "Hard Questions"]];
+    ["con", "Bible Contradictions"], ["jes", "Jesus & Resurrection"], ["isl", "Islam"], ["rel", "Other Religions"], ["chu", "Catholic & Church"], ["trend", "Trending Online"], ["hard", "Hard Questions"]];
   var catName = {};
   Q.qaCats.forEach(function (c) { catName[c[0]] = c[1]; });
   Q.catName = catName;
