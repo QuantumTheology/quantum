@@ -156,6 +156,11 @@
     ["Psalm 22 “pierced hands and feet” stated as settled", "The standard Hebrew text reads “like a lion.” “Pierced” follows the Septuagint and a Dead Sea fragment, so it's now flagged."],
     ["Hoyle predicted the carbon resonance “from the fact that life exists”", "He predicted it from how much carbon exists; the link to life was stressed later."],
     ["Loaded glossary definitions", "Definitions like Contingency, Scientism and Moral anti-realism had the argument's conclusion built in. They now define the term neutrally and put the argument separately."],
-    ["Strawmen like “nothing created everything”", "Removed. Few atheists claim that, and an opponent will say so."]
+    ["Strawmen like “nothing created everything”", "Removed. Few atheists claim that, and an opponent will say so."],
+    ["Beth Sarim “built for” the 1925 return", "It was built in 1929–30, after 1925 passed. Now says it was built later for their expected return."],
+    ["Book of Abraham papyri dated “1st century BC”", "The church's own essay dates them between the 3rd century BC and the 1st century AD. Now says “the last centuries BC.”"],
+    ["“All three witnesses left the church”", "True, but two (Oliver Cowdery and Martin Harris) later came back. Saying so is fairer and still makes the point."],
+    ["Pali Canon written “four centuries” after the Buddha", "Depends on the Buddha's dates, which are debated. Now says three to four centuries."],
+    ["Arguing without the other side's best case", "Added Part 9, the Steelman: the ten strongest objections stated at full strength, with what stays hard. Credibility comes from facing the best version."]
   ];
 })();

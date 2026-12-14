@@ -33,7 +33,7 @@
     stats.innerHTML =
       '<div class="as-top"><div><span class="label">Your progress</span><h3>Level ' + lv + '</h3></div>' +
       '<div class="as-nums"><strong>' + s.xp + '</strong> XP · <strong>' + s.streak + '</strong>-day streak · best <strong>' + (s.best || 0) + '</strong></div></div>' +
-      '<div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pct + '%"></span></div>' +
+      '<div class="bar" role="progressbar" aria-label="Progress to the next level" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pct + '%"></span></div>' +
       '<p class="sheet-note">' + (hi - s.xp) + ' XP to level ' + (lv + 1) + '. Saved in this browser only.</p>' +
       '<div class="badges">' + Q.badges.map(function (b) {
         var on = !!s.badges[b[0]];
@@ -551,11 +551,11 @@
     { id: "builder", name: "Reply Builder", fn: builder },
     { id: "daily", name: "Daily Challenge", fn: daily }
   ];
-  tabs.innerHTML = GAMES.map(function (g) { return '<button class="chip" type="button" role="tab" data-game="' + g.id + '" aria-pressed="false">' + g.name + "</button>"; }).join("");
+  tabs.innerHTML = GAMES.map(function (g) { return '<button class="chip" type="button" role="tab" data-game="' + g.id + '" aria-selected="false">' + g.name + "</button>"; }).join("");
   function open(id) {
     var g = GAMES.filter(function (x) { return x.id === id; })[0] || GAMES[0];
     clearTimers();
-    Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-game") === g.id)); });
+    Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-game") === g.id)); });
     stage.innerHTML = "";
     try { g.fn(stage); } catch (e) { stage.appendChild(panel('<p class="body">Something went wrong loading this activity.</p>')); if (window.console) console.error(e); }
     Q.store.set("arenaTab", g.id);

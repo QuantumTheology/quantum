@@ -57,7 +57,7 @@
         '<blockquote class="admit-q' + (c.q ? "" : " para") + '">' + quoteHtml(c) + "</blockquote>" +
         "<h3>" + c.who + "</h3>" +
         '<p class="admit-role">' + c.role + " · <i>" + c.src + "</i>" + (c.q ? "" : ' · <span class="para-tag">paraphrase</span>') + "</p>" +
-        '<p class="body admit-use" data-link><strong>Use it:</strong> ' + c.use + ' <a class="axlink" href="#axiom-' + c.ax + '">Axiom ' + c.ax + "</a></p>";
+        '<p class="body admit-use" data-link><strong>Use it:</strong> ' + c.use + " (Axiom " + c.ax + ").</p>";
       m.appendChild(card);
     });
     var chips = $("#admitChips");

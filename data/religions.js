@@ -71,7 +71,7 @@
           "It describes millions of people, great cities, wars, coins, horses, chariots, steel and wheat in the ancient Americas. No Nephite city, coin, inscription or battlefield has ever been found, while the Bible's places (Jerusalem, Pool of Siloam, Pilate, Caiaphas) keep turning up. The church's own 2014 essay “Book of Mormon and DNA Studies” grants that Native Americans' ancestry is mainly East Asian.",
           "“Absence of evidence isn't evidence of absence, and the events may have covered a small area.” When a book describes whole civilizations, absence of every trace is evidence. The “small area” theory is a retreat from what Joseph Smith and church leaders taught for 150 years."],
         ["strong", "The Book of Abraham papyri were found",
-          "Joseph Smith said he translated the Book of Abraham from Egyptian papyri. Fragments were rediscovered in 1967, and Egyptologists, including Latter-day Saint scholars, identify them as an ordinary funerary text (the Breathing Permit of Hor) from about the 1st century BC. The church's 2014 essay admits the characters don't mention Abraham.",
+          "Joseph Smith said he translated the Book of Abraham from Egyptian papyri. Fragments were rediscovered in 1967, and Egyptologists, including Latter-day Saint scholars, identify them as an ordinary funerary text (the Breathing Permit of Hor) from the last centuries BC. The church's 2014 essay admits the characters don't mention Abraham.",
           "“The papyri may have been a catalyst for revelation, not a literal source.” Then Joseph Smith was wrong about what he was doing, since he said it was a translation. This is a direct, checkable test of his gift, and it failed."],
         ["strong", "A God who was once a man",
           "Joseph Smith taught that “God himself was once as we are now” (King Follett discourse, 1844), and Lorenzo Snow summed up: “As man now is, God once was.” The Bible says God is “from everlasting to everlasting” (Psalm 90:2), “not a man” (Numbers 23:19), and “before me no god was formed, nor shall there be any after me” (Isaiah 43:10).",
@@ -96,7 +96,7 @@
       common: "Respect for the Bible, moral seriousness, courage in sharing beliefs, and refusing to give ultimate loyalty to the state. Witnesses are often the best-prepared people at your door. Be ready, patient and kind.",
       points: [
         ["strong", "Predictions that failed",
-          "The Watch Tower pointed to 1914 for the end of the present world system, taught that “millions now living will never die” and that Abraham, Isaac and Jacob would return in 1925 (a house, Beth Sarim, was built for them), and published strong hints about 1975. None came true. Deuteronomy 18:22: if the prophet's word does not come to pass, “the LORD has not spoken.”",
+          "The Watch Tower pointed to 1914 for the end of the present world system, taught that “millions now living will never die” and that Abraham, Isaac and Jacob would return in 1925 (a house, Beth Sarim, was later built in San Diego for their return), and published strong hints about 1975. None came true. Deuteronomy 18:22: if the prophet's word does not come to pass, “the LORD has not spoken.”",
           "“They're imperfect men, and the light gets brighter (Proverbs 4:18).” Proverbs 4:18 describes a righteous life, not changing dates. An organization that claims to be God's only channel can't also be excused as merely mistaken when its predictions fail."],
         ["strong", "The Holy Spirit is a person",
           "Lying to the Holy Spirit is lying to God (Acts 5:3–4). The Spirit speaks and gives commands (Acts 13:2), can be grieved (Ephesians 4:30), teaches (John 14:26), and has a will (1 Corinthians 12:11). A force can't be lied to, grieved, or speak.",
@@ -177,8 +177,8 @@
           "Buddhist karma works with moral precision across lifetimes with no mind behind it. An impersonal process can't weigh intentions; only a person can (Axiom 9).",
           "“Karma is natural law, like gravity.” Gravity doesn't care about motives. Karma, as taught, does. Moral law without a moral mind is unexplained."],
         ["medium", "The sources are late",
-          "The Pali Canon was passed on orally and first written down in Sri Lanka around the 1st century BC, roughly four centuries after the Buddha. Paul's letters were written about 20–25 years after Jesus, with a creed from within a few years (Axiom 43).",
-          "“Oral tradition was carefully memorized.” Granted, but four centuries is a long time for teaching and legend to grow. The New Testament is much closer to the events."],
+          "The Pali Canon was passed on orally and first written down in Sri Lanka around the 1st century BC, roughly three to four centuries after the Buddha. Paul's letters were written about 20–25 years after Jesus, with a creed from within a few years (Axiom 43).",
+          "“Oral tradition was carefully memorized.” Granted, but three or four centuries is a long time for teaching and legend to grow. The New Testament is much closer to the events."],
         ["medium", "No one to forgive",
           "Buddhism offers a path of self-effort to escape suffering, but no forgiveness, because there's no one to forgive. Christianity offers grace from a personal God who carries the cost Himself (Axiom 20).",
           "“Pure Land Buddhism teaches reliance on Amida Buddha's grace.” True, and it shows the human longing for grace from outside ourselves. Jesus is a historical person who actually died and rose; Amida is a figure of devotion."]
@@ -190,7 +190,7 @@
       common: "One Creator God, the equality of all people, honest work, generosity and courage. Sikh hospitality (langar) is a model for any church. Talk about grace: Sikhs believe in it too.",
       points: [
         ["strong", "God can't become a man, yet He did",
-          "Sikh teaching holds that God is ajuni, never born. But the best historical evidence (Axioms 17, 42, 43) shows that Jesus claimed divine authority and was raised from the dead. A teaching from 1,500 years later can't overrule first-century evidence.",
+          "Sikh teaching holds that God is ajuni, never born. But the best historical evidence (Axioms 17, 42, 43) shows that Jesus claimed divine authority and was raised from the dead. A teaching from nearly 1,500 years later can't overrule first-century evidence.",
           "“God is beyond form; incarnation would limit Him.” Becoming man doesn't shrink God, any more than an author writing himself into the story stops being the author (John 1:14)."],
         ["medium", "Grace and karma together",
           "Sikhism teaches both karma and grace (nadar). If God forgives by grace, what happens to justice: are wrongs simply dismissed? The cross shows how God can be both just and the one who justifies (Romans 3:26).",

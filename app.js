@@ -293,7 +293,7 @@
     });
     aliases.sort(function (a, b) { return b.length - a.length; });
     var rx = new RegExp("\\b(?:" + aliases.map(function (a) { return a.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&"); }).join("|") + ")\\b", "gi");
-    var SKIP = { A: 1, BUTTON: 1, H1: 1, H2: 1, H3: 1, H4: 1, SUP: 1, SUB: 1, SCRIPT: 1, STYLE: 1 };
+    var SKIP = { A: 1, BUTTON: 1, SELECT: 1, OPTION: 1, TEXTAREA: 1, H1: 1, H2: 1, H3: 1, H4: 1, SUP: 1, SUB: 1, SCRIPT: 1, STYLE: 1 };
     var SKIP_CLASS = ["term", "label", "tag", "badge", "tl-date", "wv-num", "step-n"];
     function skipNode(n, root) {
       var p = n.parentNode;
@@ -817,7 +817,7 @@
         list.push(cm);
         var quick = makeBtn("Quick");
         quick.title = "Copy the short, paste-ready answer";
-        quick.setAttribute("aria-label", "Copy the quick answer to " + title);
+        quick.setAttribute("aria-label", "Quick answer: copy it for " + title);
         quick.addEventListener("click", function () {
           copyToClipboard(copyTextFor(card, "quick")).then(function (ok) { flashButton(quick, ok, "Copied!", "Quick"); if (ok && Q.award) Q.award(1, "copy"); });
         });
@@ -825,16 +825,16 @@
       }
       var rebut = makeBtn("Copy Rebuttal", "cr-btn");
       rebut.title = "Copy a punchy summary: claim, receipts and a link to this card";
-      rebut.setAttribute("aria-label", "Copy rebuttal for " + title);
+      rebut.setAttribute("aria-label", "Copy Rebuttal for " + title);
       rebut.addEventListener("click", function () { copyRebuttal(card, rebut); });
       var lnk = makeBtn("Link", "link-btn");
       lnk.title = "Copy a link that opens straight to this card";
-      lnk.setAttribute("aria-label", "Copy link to " + title);
+      lnk.setAttribute("aria-label", "Link to " + title + " (copies it)");
       lnk.addEventListener("click", function () { copyLink(card, lnk); });
       list.push(rebut, lnk);
     } else if (card.classList.contains("admit")) {
       var cq = makeBtn("Copy quote", "cr-btn");
-      cq.setAttribute("aria-label", "Copy the quote from " + title);
+      cq.setAttribute("aria-label", "Copy quote from " + title);
       cq.addEventListener("click", function () { copyRebuttal(card, cq); });
       list.push(cq);
     } else {
@@ -855,7 +855,7 @@
     }
     if (!card.classList.contains("admit")) {
       var share = makeBtn("Share", "share-btn");
-      share.setAttribute("aria-label", "Make a share card for " + title);
+      share.setAttribute("aria-label", "Share card for " + title);
       share.addEventListener("click", function () { openShare(card); });
       list.push(share);
     }
@@ -2462,7 +2462,7 @@
   /* ---------- 26. Section rail (desktop), bottom bar (phones), and keyboard shortcuts ---------- */
   safe("navigation", function () {
     var SECTIONS = [["home", "Top"], ["axioms", "Axioms"], ["admitted", "Admitted"], ["syllogism", "Gates"], ["timeline", "Timeline"], ["debate", "Q&A"],
-      ["debate-arena", "Play"], ["opening", "Speech"], ["arena", "Arena"], ["bible", "Bible"], ["islam", "Islam"], ["religions", "Religions"], ["what-now", "What now"]];
+      ["debate-arena", "Play"], ["opening", "Speech"], ["prep", "Prep"], ["arena", "Arena"], ["bible", "Bible"], ["islam", "Islam"], ["religions", "Religions"], ["steelman", "Steelman"], ["debates", "Debates"], ["calendar", "TikTok"], ["what-now", "What now"]];
     var GROUP = { axioms: ["map", "axioms", "admitted"], debate: ["debate"], "debate-arena": ["debate-arena", "opening", "arena"] };
     var rail = $("#rail"), bot = $("#botnav");
     var els = SECTIONS.map(function (s) { return s[0] === "home" ? $(".hero") : document.getElementById(s[0]); });

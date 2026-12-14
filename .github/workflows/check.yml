@@ -1,0 +1,19 @@
+name: Site checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Rebuild the standalone pages
+        run: node tools/build.js
+      - name: Generated pages must match what's committed (run node tools/build.js before pushing)
+        run: git diff --exit-code -I 'dateModified' -I '<lastmod>' --stat
+      - name: Syntax, data and link checks
+        run: node tools/check.js

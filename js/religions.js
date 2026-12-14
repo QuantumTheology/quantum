@@ -54,7 +54,7 @@
     Array.prototype.forEach.call(mount.children, function (p) { p.hidden = p.id !== "rel-" + id; });
     Array.prototype.forEach.call(tabs.querySelectorAll(".reltab"), function (t) {
       var on = t.getAttribute("data-rel") === id;
-      t.setAttribute("aria-pressed", String(on)); t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
       if (on && focusTab) t.focus();
     });
     try { localStorage.setItem("qt_rel_tab", id); } catch (e) { /* private mode */ }

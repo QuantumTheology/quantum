@@ -42,7 +42,7 @@
     '<div class="bible-bar bible-bar2">' +
     '<form class="bgo" id="bGoForm"><input id="bGo" type="text" placeholder="Go to… John 3:16-18" aria-label="Go to a reference" autocomplete="off"><button class="copy-btn" type="submit">Go</button></form>' +
     '<label class="bfield"><span>Compare with</span><select id="bCmp"></select></label>' +
-    '<div class="bsize"><button class="icon-btn" id="bSmall" type="button" aria-label="Smaller text">A−</button><button class="icon-btn" id="bBig" type="button" aria-label="Larger text">A+</button></div>' +
+    '<div class="bsize"><button class="icon-btn" id="bSmall" type="button" title="Smaller text"><span aria-hidden="true">A−</span><span class="sr-only">Smaller text</span></button><button class="icon-btn" id="bBig" type="button" title="Larger text"><span aria-hidden="true">A+</span><span class="sr-only">Larger text</span></button></div>' +
     '</div>' +
     '<div class="bible-keys" id="bKeys" hidden></div>' +
     '<div class="bible-chips" id="bChips"></div>' +

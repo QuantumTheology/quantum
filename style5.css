@@ -73,3 +73,43 @@ html.simple-on .simple-box{display:block}
 /* ---------- Listen button ---------- */
 .foot-btn[data-say][aria-pressed="true"]{color:#06070f;background:var(--green);border-color:var(--green)}
 .simple-toggle[aria-pressed="true"]{color:#06070f;background:var(--green);border-color:var(--green)}
+/* Tabs use aria-selected (a11y): same look as pressed chips */
+.chip[role="tab"][aria-selected="true"]{background:var(--accent);color:#0a0b16;border-color:transparent;box-shadow:0 0 28px -4px var(--accent)}
+.reltab[aria-selected="true"] .rel-n{background:rgba(6,7,15,.25)}
+.os-out:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+
+/* ---------- Cleaner layout pass ---------- */
+/* Grouped menu */
+.nav-group{grid-column:1/-1;display:block;margin:10px 12px 2px;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--purple)}
+.nav-group:first-child{margin-top:2px}
+
+/* Start here */
+.start-here{max-width:1100px;margin:48px auto 0;text-align:left}
+.start-here .mini-label{display:block;text-align:center;margin-bottom:14px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--purple)}
+.start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.start-tile{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(17,19,33,.72);color:var(--text);transition:border-color .25s,transform .25s var(--ease),background .25s}
+.start-tile b{font-size:16px}
+.start-tile span{font-size:14px;color:var(--muted);line-height:1.45}
+.start-tile:hover,.start-tile:focus-visible{border-color:var(--ring);background:rgba(28,24,62,.8);transform:translateY(-2px)}
+@media (max-width:900px){.start-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Phones: tighter hero, compact stats, calmer type */
+@media (max-width:600px){
+  .hero .eyebrow{letter-spacing:1.6px;font-size:10.5px;padding:8px 14px}
+  .stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:40px}
+  .stats .stat{grid-column:span 2}
+  .stats .stat:nth-child(4),.stats .stat:last-child{grid-column:span 3}
+  .stat{padding:12px 4px;border-radius:14px}
+  .stat strong{font-size:24px}
+  .stat span{font-size:11px;letter-spacing:.2px;line-height:1.3}
+  .start-here{margin-top:32px}
+  .start-grid{gap:8px}
+  .start-tile{padding:12px 12px;border-radius:14px}
+  .start-tile b{font-size:14.5px}
+  .start-tile span{font-size:12.5px}
+  .section-heading p{font-size:16px;line-height:1.6}
+}
+@media (max-width:380px){.start-grid{grid-template-columns:1fr}}
+
+/* Respect reduced motion everywhere the new pieces animate */
+@media (prefers-reduced-motion:reduce){.start-tile,.start-tile:hover{transition:none;transform:none}}

@@ -49,7 +49,7 @@
     "If God couldn't preserve the Bible, why trust Him to preserve the Book of Mormon? Its own text was changed thousands of times after publication, including doctrinal edits (1 Nephi 11:18). The Bible's text is the best-attested in the ancient world.",
     "bible translated correctly eighth article of faith corrupted mormon", 15);
   q("rel", "“The Three Witnesses saw the golden plates.”", "Appeal to Authority",
-    "Accounts say some of the witnesses described seeing the plates with “spiritual eyes,” and all three later broke with Joseph Smith's church. No one outside the circle examined the plates, which were said to be taken back by an angel.",
+    "Accounts say some of the witnesses described seeing the plates with “spiritual eyes,” and all three later broke with Joseph Smith (two returned to the church years afterward). No one outside the circle examined the plates, which were said to be taken back by an angel.",
     "Compare the resurrection: more than 500 witnesses, many still alive and available to question when Paul wrote (1 Corinthians 15:6), plus hostile converts like Paul and James. The Book of Mormon's evidence can't be examined; the resurrection's can.",
     "three witnesses golden plates eight witnesses spiritual eyes", 17);
   q("rel", "“Paul mentions baptism for the dead (1 Corinthians 15:29), so the practice is biblical.”", "Proof-Texting",

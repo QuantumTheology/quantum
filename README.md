@@ -24,7 +24,7 @@ Live at https://quantumtheology.github.io/quantum/
 `node tools/build.js` turns the data files into readable, printable pages:
 
 - `topics/` hub, the 50 axioms, Why Atheism Fails, Admitted, the timeline and the glossary
-- `q/<slug>.html`, one page per Q&A (296), so each question can show up in Google on its own
+- `q/<slug>.html`, one page per Q&A (320), so each question can show up in Google on its own
 - `religions/<id>.html`, one page per religion, including Islam
 - `sources.html`, the bibliography (`data/sources.js`)
 - `sitemap.xml`, `sw.js` (offline mode) and `data/pages.js` (links from cards to their pages)
@@ -77,3 +77,21 @@ Keys are stored only in your browser's local storage and sent only to those two 
 ## Site files
 
 `img/` has the share image (`og-image.jpg`, 1200×630) and icons. `404.html` is the not-found page, and `sitemap.xml` can be submitted in Google Search Console.
+
+## Automatic checks
+
+Every push to `main` runs `.github/workflows/check.yml` on GitHub. It rebuilds the standalone pages and fails if they're out of date, then runs `node tools/check.js`, which checks that every script parses, every data file loads, and every link and anchor points somewhere real. Run the same check locally before pushing:
+
+```
+node tools/build.js
+node tools/check.js
+```
+
+## New in this version
+
+- **Part 9 · Steelman** (`data/steelman.js`): the ten strongest objections at full strength, with honest answers and what stays hard.
+- **Part 10 · Famous debates** (`data/debates.js`): study notes on six well-known debates.
+- **Debate Prep Sheet** (`data/prep.js`): one printable page per opponent; prints only the sheet.
+- **30-day TikTok plan** (`data/calendar.js`): day-by-day hooks that open full scripts.
+- **Explain it simply** (`data/simple.js`): a plain-language version of every axiom.
+- **Listen** on every card, using the device's built-in voice.
