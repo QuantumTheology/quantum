@@ -33,7 +33,7 @@
     "Non Sequitur": "A conclusion that doesn't follow from the premises.",
     "Presentism": "Judging the past by modern standards without understanding its context.",
     "Stolen Concept": "Using an idea while denying what it depends on.",
-    "Scientism": "The self-refuting claim that only science can tell us what's true.",
+    "Scientism": "The view that only science can tell us what's true. Critics say that claim refutes itself, since science can't test it.",
     "False Equivalence": "Treating two different things as the same.",
     "Invincible Ignorance": "Refusing to accept any evidence no matter how strong.",
     "Proof-Texting": "Quoting a verse out of its context to make it say something it doesn't.",
@@ -154,7 +154,7 @@
       intro: "He's sincere and polite, and loves his faith. Stay gracious, and let the evidence do the work.",
       rounds: [
         { say: "“We both believe in one God. Why complicate it with a Trinity?”", opts: [
-          { t: "We agree there's one God. Christians don't teach three gods, but one God in three persons. And the Qur'an's version (God, Jesus and Mary) isn't what Christians believe.", s: 2, why: "Gracious, accurate, and points out a misunderstanding." },
+          { t: "We agree there's one God. Christians don't teach three gods, but one God in three persons. And the Qur'an's criticism seems aimed at worshiping Jesus and Mary as gods, which Christians don't believe either.", s: 2, why: "Gracious, accurate, and points out a misunderstanding." },
           { t: "God is love, so He needs three persons.", s: 1, why: "Part of the case, but starting there skips shared ground." },
           { t: "You worship a false god.", s: 0, why: "Ad hominem. It ends the conversation." }] },
         { say: "“The Bible has been corrupted.”", opts: [
@@ -202,7 +202,7 @@
       intro: "He loves Jesus and knows the Church Fathers. The fight is about the gospel and authority, so stay respectful.",
       rounds: [
         { say: "“Jesus founded one Church on Peter, the first pope.”", opts: [
-          { t: "Matthew 16 names Peter's confession as the rock, and nothing says it passes to successors. Paul corrected Peter (Galatians 2:11), James led Acts 15, and Peter isn't greeted in Romans 16.", s: 2, why: "Uses Scripture and history together." },
+          { t: "Even if Peter is the rock in Matthew 16, nothing says the role passes to successors. Paul corrected Peter (Galatians 2:11), James led Acts 15, and Peter isn't greeted in Romans 16.", s: 2, why: "Uses Scripture and history together." },
           { t: "That's just Catholic tradition.", s: 1, why: "Dismissive with no argument." },
           { t: "The pope is the antichrist.", s: 0, why: "Inflammatory and unhelpful." }] },
         { say: "“Scripture alone is unbiblical. 2 Thessalonians 2:15 commands tradition.”", opts: [

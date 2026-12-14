@@ -20,7 +20,7 @@
   r("Secular Humanism", [
     ["Borrows a dignity it can't ground", "Equal human worth came from the Image of God, and naturalism can't supply it.", "9, 30"],
     ["Trusts a reason it can't justify", "Unguided evolution and uniform laws are assumed, not explained.", "7, 21"],
-    ["Optimism about human nature clashes with history", "The bloodiest regimes in history were secular utopian projects.", "20"],
+    ["Optimism about human nature clashes with history", "Some of the bloodiest regimes of the 20th century were secular utopian projects.", "20"],
     ["No answer to guilt or death", "It has no forgiveness for real guilt and no hope past the grave.", "10, 33"]
   ]);
   r("Nihilism", [
@@ -107,7 +107,7 @@
   r("Islam", [
     ["Denies the best-attested fact about Jesus", "Every early source and nearly every historian affirms the crucifixion that Qur'an 4:157 denies.", "17, 44"],
     ["Affirms a Bible that contradicts it", "The Qur'an points Christians to the Gospel (5:47), whose text predates Muhammad.", "15"],
-    ["Misdescribes the Trinity", "It argues against God, Jesus and Mary as a trinity, which no Christian teaches (5:116).", "14"],
+    ["Misdescribes the Trinity", "It argues against worshiping Jesus and Mary as gods (5:116), which isn't what the Trinity teaches.", "14"],
     ["No assurance, and works can't pay", "Deeds are weighed (21:47), and good deeds can't erase a debt.", "20, 47"],
     ["Arrives six centuries late", "A later source can't overturn earlier, closer ones.", "44"]
   ]);
@@ -115,7 +115,7 @@
     ["Isaiah 53's suffering Servant", "An innocent Servant suffers for “my people,” which fits the Messiah.", "19"],
     ["The Messiah's deadline before AD 70", "Daniel 9:26 places the Anointed One before the Temple's fall.", "19"],
     ["No Temple, no blood atonement", "The Torah's system has been impossible for nearly 2,000 years.", "20"],
-    ["Has to explain the empty tomb", "Even the earliest Jewish reply concedes the tomb was empty.", "17, 42"]
+    ["Has to explain the empty tomb", "The earliest recorded Jewish reply (Matthew 28:11–15) assumes the tomb was empty.", "17, 42"]
   ]);
   r("Jehovah's Witnesses", [
     ["John 1:1 mistranslated", "“A god” makes a second god, against Isaiah 43:10.", "16"],

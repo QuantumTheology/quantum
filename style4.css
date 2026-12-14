@@ -99,3 +99,97 @@ html.menu-open body,html.locked body{overscroll-behavior:none}
 /* Menu panel: fully opaque so page text never shows through it, and the back-to-top button hides while it's open */
 .nav-links{background:#0f1120}
 html.menu-open .to-top{opacity:0;visibility:hidden;pointer-events:none}
+
+/* =========================================================
+   v2.1 section upgrades
+   ========================================================= */
+
+/* ---------- Show more (Q&A, timeline) ---------- */
+.show-more{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0 4px}
+.show-more .btn{padding:12px 20px;font-size:15px}
+.toolrow-btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- Timeline eras ---------- */
+.tl-eras{align-items:center;margin-top:8px}
+.tl-eras .mini-label{margin-right:4px}
+
+/* ---------- Bible reading plan ---------- */
+.plan-card{margin-bottom:18px;border-color:rgba(103,232,249,.25);
+  background:radial-gradient(600px circle at 100% 0%,rgba(103,232,249,.09),rgba(0,0,0,0) 60%),var(--card-bg)}
+.plan-head{display:flex;gap:20px;align-items:flex-start;justify-content:space-between}
+.plan-head h3{margin:8px 0 4px;font-size:22px}
+.plan-head .body{margin:0;max-width:640px}
+.plan-ring{position:relative;flex:0 0 86px;width:86px;height:86px}
+.plan-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.plan-ring circle{fill:none;stroke-width:4.5}
+.ring-bg{stroke:rgba(255,255,255,.08)}
+.ring-fg{stroke:#67e8f9;stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease)}
+.plan-ring span{position:absolute;inset:0;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.plan-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:18px 0 16px}
+.plan-day{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);overflow:hidden;transition:border-color .25s,background .25s}
+.plan-day:hover{border-color:rgba(103,232,249,.45)}
+.plan-day.done{border-color:rgba(110,231,183,.4);background:rgba(110,231,183,.07)}
+.plan-open{flex:1;min-width:0;text-align:left;padding:9px 10px;background:none;border:0;color:inherit;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:2px}
+.pd-n{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:800}
+.pd-t{font-size:13.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan-check{flex:0 0 36px;border:0;border-left:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;font-weight:800}
+.plan-check[aria-pressed="true"]{color:#06070f;background:#6ee7b7}
+.plan-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.plan-actions .btn{padding:12px 20px}
+
+/* ---------- Islam ---------- */
+.glance-card{margin-bottom:18px}
+.glance-card h3{margin:8px 0 12px}
+.glance{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:none}
+.glance a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:inherit;border:1px solid transparent;transition:background .2s,border-color .2s}
+.glance a:hover{background:rgba(255,255,255,.04);border-color:var(--line);opacity:1}
+.g-n{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:rgba(167,139,250,.15);color:#c4b5fd}
+.g-t{flex:1;font-weight:600}
+.glance .str{flex:0 0 auto}
+.talk-card{margin-top:18px;border-color:rgba(110,231,183,.28);
+  background:radial-gradient(600px circle at 0% 0%,rgba(110,231,183,.09),rgba(0,0,0,0) 60%),var(--card-bg)}
+.talk-card h3{margin:8px 0 10px}
+.talk-list{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.6}
+.talk-list strong{color:var(--text)}
+
+/* ---------- Debate Arena: how a round works ---------- */
+.how-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.how{position:relative;padding:18px 18px 16px 58px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.how-n{position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,#a78bfa,#60a5fa)}
+.how strong{display:block;margin-bottom:4px}
+.how p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+
+/* ---------- Opening Statement Builder: practice timer ---------- */
+.os-timer{margin-top:14px;padding:14px 16px;border-radius:16px;border:1px solid rgba(103,232,249,.3);background:rgba(103,232,249,.05)}
+.os-timer-top{display:flex;align-items:center;gap:14px}
+.os-timer-top strong{font-family:'Space Grotesk',sans-serif;font-size:30px;font-variant-numeric:tabular-nums}
+.os-timer-top span{color:var(--muted);flex:1}
+.os-bar{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 6px}
+.os-bar span{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#a78bfa,#60a5fa,#67e8f9)}
+.os-timer.over{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.06)}
+.os-timer.over .os-bar span{background:linear-gradient(90deg,#fb7185,#f59e0b)}
+.os-timer p{margin:0}
+
+@media(max-width:800px){
+  .how-row{grid-template-columns:1fr}
+  .plan-head{flex-direction:column-reverse}
+  .plan-ring{width:70px;height:70px;flex-basis:70px}
+  .plan-days{grid-template-columns:repeat(2,1fr)}
+  .glance a{flex-wrap:wrap}
+  .glance .str{margin-left:40px}
+}
+
+/* ---------- Part 8 · Other religions ---------- */
+.rel-tabs{margin-bottom:18px}
+.reltab .rel-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:10px;font-size:11px;font-weight:800;background:rgba(255,255,255,.08)}
+.reltab[aria-pressed="true"] .rel-n{background:rgba(6,7,15,.25)}
+.rel-panel{display:grid;gap:16px}
+.rel-panel[hidden]{display:none}
+.rel-intro{margin:0}
+.rel-believe{border-color:rgba(240,171,252,.28);background:radial-gradient(520px circle at 0% 0%,rgba(240,171,252,.09),rgba(0,0,0,0) 60%),var(--card-bg)}
+.rel-common{border-color:rgba(110,231,183,.28);background:radial-gradient(520px circle at 100% 0%,rgba(110,231,183,.09),rgba(0,0,0,0) 60%),var(--card-bg)}
+.rel-believe h3,.rel-common h3{margin:8px 0 6px;font-size:21px}
+.rel-meta{margin:10px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.rpoint h3{margin:10px 0 4px}
+.rel-rules{margin-top:18px}

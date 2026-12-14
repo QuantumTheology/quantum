@@ -29,14 +29,14 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"QuantumTheology","alternateName":"S-GUOT Apologetics Archive","url":"https://quantumtheology.github.io/quantum/","description":"A sourced, stress-tested case for the Christian worldview: 50 axioms, 260 debate answers, a sourced timeline, a Bible reader and a training arena.","inLanguage":"en"}
 </script>
-<script src="js/boot.js?v=13"></script>
+<script src="js/boot.js?v=14"></script>
 <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=13">
-<link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="style2.css?v=13">
-<link rel="stylesheet" href="style3.css?v=13">
-<link rel="stylesheet" href="style4.css?v=13">
+<link rel="stylesheet" href="fonts/fonts.css?v=14">
+<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style2.css?v=14">
+<link rel="stylesheet" href="style3.css?v=14">
+<link rel="stylesheet" href="style4.css?v=14">
 </head>
 
 <body>
@@ -71,6 +71,7 @@
       <a href="#arena">Training Arena</a>
       <a href="#bible">Read the Bible</a>
       <a href="#islam">Islam</a>
+      <a href="#religions">Other religions</a>
       <a href="#clips">Clips</a>
       <a href="#glossary">Glossary</a>
       <a href="#what-now">What Now?</a>
@@ -398,7 +399,10 @@
   <input class="search" id="qaSearch" type="search" placeholder='Search objections… (try "energy" or "Judas")' aria-label="Search the debate archive">
   <div class="toolrow">
     <p class="result-count" id="qaCount" aria-live="polite">Showing 260 of 260 questions</p>
-    <button class="tgl" id="qaExpand" type="button" aria-pressed="false">Expand all full breakdowns</button>
+    <div class="toolrow-btns">
+      <button class="tgl" id="qaRandom" type="button">🎲 Random objection</button>
+      <button class="tgl" id="qaExpand" type="button" aria-pressed="false">Expand all full breakdowns</button>
+    </div>
   </div>
   <p class="empty" id="qaEmpty" hidden>No questions match that search.</p>
 
@@ -413,6 +417,11 @@
     <p>Two ways to play. Defend the faith against a rapid-fire skeptic, or put any worldview through five consistency questions and watch its Integrity Meter. Every round ends with a score card you can share.</p>
   </div>
   <div class="da" id="daRoot"></div>
+  <div class="how-row" aria-label="How a round works">
+    <div class="how"><span class="how-n">1</span><strong>Pick a mode</strong><p>Defend the Faith for speed and accuracy, or Test Your Worldview to see where a belief holds and where it cracks.</p></div>
+    <div class="how"><span class="how-n">2</span><strong>Answer under pressure</strong><p>Choose the strongest rebuttal and name the fallacy. Streaks multiply your score; weak answers cost hearts.</p></div>
+    <div class="how"><span class="how-n">3</span><strong>Learn from the misses</strong><p>Every round ends with a review of what you missed and a link to the full rebuttal, so the next round goes better.</p></div>
+  </div>
   <p class="sr-only" id="daLive" aria-live="polite"></p>
 </section>
 
@@ -432,7 +441,13 @@
     <div class="os-actions">
       <button class="fc-btn fc-flip" type="button" id="osCopy">Copy the speech</button>
       <button class="fc-btn" type="button" id="osSave">Save to my kit</button>
+      <button class="fc-btn" type="button" id="osPractice">▶ Practice it</button>
       <span class="os-time" id="osTime"></span>
+    </div>
+    <div class="os-timer" id="osTimer" hidden>
+      <div class="os-timer-top"><strong id="osClock">0:00</strong><span id="osTarget"></span><button class="fc-btn" type="button" id="osStop">Stop</button></div>
+      <div class="os-bar"><span id="osBarFill"></span></div>
+      <p class="sheet-note" id="osTip">Read it out loud. Aim to finish as the bar fills, not before.</p>
     </div>
   </article>
 </section>
@@ -455,8 +470,9 @@
   <div class="section-heading">
     <span class="eyebrow">Read</span>
     <h2>Read the Bible</h2>
-    <p>The King James Version and the World English Bible are built in and free. The ESV and NIV are copyrighted, so they load from the official free APIs once you add a key, or open on Bible Gateway in one tap.</p>
+    <p>Read the King James Version or the World English Bible free, with no account or key. The ESV and NIV are copyrighted, so they load from their official free services once you add a key, or open on Bible Gateway in one tap.</p>
   </div>
+  <div id="planMount"></div>
   <div id="bibleApp"></div>
 </section>
 
@@ -467,10 +483,41 @@
     <h2>The Case Against Islam: 8 Points, Ranked</h2>
     <p>Each point shows how strong it is, the reply you'll hear, and your answer. Lead with the strong ones, and be gracious to people while you press the argument.</p>
   </div>
+  <div id="islamGlance"></div>
   <div id="islamMount"></div>
+  <article class="card talk-card">
+    <span class="label">Before you debate</span>
+    <h3>How to have this conversation well</h3>
+    <ul class="talk-list">
+      <li><strong>Ask before you argue.</strong> Find out what your Muslim friend actually believes. Muslims, like Christians, disagree among themselves.</li>
+      <li><strong>Quote accurately.</strong> Use the Qur'an's own verses and the hadith collections Muslims trust, with exact references. One misquote can cost the whole conversation.</li>
+      <li><strong>Lead with Jesus, not with attacks.</strong> The strongest points are about history: the crucifixion, the resurrection, and the Gospel the Qur'an itself tells Christians to follow.</li>
+      <li><strong>Respect the person.</strong> Muslims take God, prayer and holiness seriously. Disagree about Muhammad without mocking him, and never mock their prayers or practices.</li>
+    </ul>
+  </article>
 </section>
 
 <!-- ================= CLIPS ================= -->
+<section id="religions">
+  <div class="section-heading">
+    <span class="eyebrow">Part 8 · Every Major Religion, Tested</span>
+    <h2>The Case Against Other Religions</h2>
+    <p>Each tradition comes with what they actually believe, what we share, and ranked points with their best reply and your answer. Argue against ideas, never against people.</p>
+  </div>
+  <div class="chips rel-tabs" id="relTabs" role="tablist" aria-label="Choose a religion"></div>
+  <div id="relMount"></div>
+  <article class="card talk-card rel-rules">
+    <span class="label">Ground rules</span>
+    <h3>How to use this section</h3>
+    <ul class="talk-list">
+      <li><strong>Know their best version.</strong> Read “What they believe” first and check it with the person in front of you. Nobody likes being told what they believe.</li>
+      <li><strong>Lead with your strongest point,</strong> not all of them. One clear, accurate question beats ten rapid-fire attacks.</li>
+      <li><strong>Start from common ground.</strong> Every card lists what you share. Agreement earns you a hearing for the disagreement.</li>
+      <li><strong>Point to Jesus.</strong> The goal isn't winning an argument but showing someone the risen Christ (1 Peter 3:15: “with gentleness and respect”).</li>
+    </ul>
+  </article>
+</section>
+
 <section id="clips">
   <div class="section-heading">
     <span class="eyebrow">Watch</span>
@@ -608,27 +655,30 @@
   </div>
 </div>
 
-<script src="js/core.js?v=13"></script>
-<script src="data/axioms.js?v=13"></script>
-<script src="data/worldviews.js?v=13"></script>
-<script src="data/timeline.js?v=13"></script>
-<script src="data/qa-1.js?v=13"></script>
-<script src="data/qa-2.js?v=13"></script>
-<script src="data/qa-3.js?v=13"></script>
-<script src="data/qa-4.js?v=13"></script>
-<script src="data/qa-5.js?v=13"></script>
-<script src="data/qa-6.js?v=13"></script>
-<script src="data/arena.js?v=13"></script>
-<script src="data/bible.js?v=13"></script>
-<script src="data/glossary-extra.js?v=13"></script>
-<script src="data/concessions.js?v=13"></script>
-<script src="data/axioms-2.js?v=13"></script>
-<script src="data/reasons.js?v=13"></script>
-<script src="data/comebacks.js?v=13"></script>
-<script src="data/worldview-tests.js?v=13"></script>
-<script src="js/render.js?v=13"></script>
-<script src="app.js?v=13"></script>
-<script src="js/arena.js?v=13"></script>
-<script src="js/bible.js?v=13"></script>
+<script src="js/core.js?v=14"></script>
+<script src="data/axioms.js?v=14"></script>
+<script src="data/worldviews.js?v=14"></script>
+<script src="data/religions.js?v=14"></script>
+<script src="data/timeline.js?v=14"></script>
+<script src="data/qa-1.js?v=14"></script>
+<script src="data/qa-2.js?v=14"></script>
+<script src="data/qa-3.js?v=14"></script>
+<script src="data/qa-4.js?v=14"></script>
+<script src="data/qa-5.js?v=14"></script>
+<script src="data/qa-6.js?v=14"></script>
+<script src="data/arena.js?v=14"></script>
+<script src="data/bible.js?v=14"></script>
+<script src="data/glossary-extra.js?v=14"></script>
+<script src="data/concessions.js?v=14"></script>
+<script src="data/axioms-2.js?v=14"></script>
+<script src="data/reasons.js?v=14"></script>
+<script src="data/comebacks.js?v=14"></script>
+<script src="data/worldview-tests.js?v=14"></script>
+<script src="js/render.js?v=14"></script>
+<script src="js/religions.js?v=14"></script>
+<script src="app.js?v=14"></script>
+<script src="js/extras.js?v=14"></script>
+<script src="js/arena.js?v=14"></script>
+<script src="js/bible.js?v=14"></script>
 </body>
 </html>

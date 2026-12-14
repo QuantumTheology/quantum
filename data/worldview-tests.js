@@ -72,7 +72,7 @@
           [["Christians worship three gods.", "Christians confess the Shema (Deuteronomy 6:4) too. One God in three persons, never three gods."]]),
         step("The suffering Servant", [19], ["Isaiah 53 is about Israel"], "Who is the innocent one who suffers for “my people”?",
           "Isaiah 53 describes an innocent Servant who bears others' sins and is “cut off.” The ancient Targum Jonathan reads Isaiah 52:13 as the Messiah.",
-          [["Rashi read it as Israel.", "Rashi is medieval. Earlier Jewish readings, and the text's own distinction between the Servant and “my people” (53:8), point to an individual."]]),
+          [["Rashi read it as Israel.", "The Israel reading is old (Origen knew it), and Rashi made it dominant. But the Targum's Messianic reading is old too, and the text's own distinction between the Servant and “my people” (53:8), point to an individual."]]),
         step("The timing", [19], ["Jesus can't be the Messiah"], "If the Messiah had to come before AD 70, who fits?",
           "Daniel 9:26 says the Anointed One is cut off, then the city and sanctuary are destroyed. The Temple fell in AD 70. Daniel's dating and reading are debated, so treat this as support.",
           [["Daniel 9 isn't about the Messiah.", "Many readers, Jewish and Christian, have read it that way. At minimum, ask who was “cut off” before AD 70."]]),
@@ -87,7 +87,7 @@
       intro: "You honor the Bible and Jesus, and you reject the Trinity. Let's look at the text together.",
       steps: [
         step("John 1:1", [16], ["the Word was a god"], "If Jesus is “a god,” how many gods are there?",
-          "The New World Translation's “a god” is rejected by Greek scholars and makes Jesus a second god, against Isaiah 43:10 (“before me no god was formed”).",
+          "The New World Translation's “a god” is rejected by almost all Greek scholars and makes Jesus a second god, against Isaiah 43:10 (“before me no god was formed”).",
           [["There's no article before theos, so it's “a god.”", "The NWT doesn't apply that rule consistently (John 1:6, 18). A predicate noun without the article often describes nature, not “a” one of many."]]),
         step("Creator, not created", [16], ["firstborn of all creation"], "Can the one who made all things be one of the things made?",
           "Colossians 1:16–17 says all things were created through Him and He is before all things. The NWT adds the word “other” (“all other things”), which isn't in the Greek.",
@@ -109,7 +109,7 @@
           "Joseph Smith taught that God was once a man (King Follett Discourse, 1844). A God who became God needs an explanation, and Isaiah 43:10 says no god was formed before or after Him.",
           [["That teaching isn't emphasized today.", "It's still in LDS sources and Lorenzo Snow's couplet. Ask whether the church has ever rejected it."]]),
         step("Which Jesus?", [16], ["Book of Mormon is another testament"], "Is Jesus the eternal Creator, or a spirit child of heavenly parents?",
-          "In the Bible, all things were made through Jesus (John 1:3) and He is eternal. LDS teaching makes Him a spirit child and brother of Lucifer. Same name, different person.",
+          "In the Bible, all things were made through Jesus (John 1:3) and He is eternal. LDS teaching makes Him the firstborn spirit child of heavenly parents. Same name, different person.",
           [["We just mean we're all God's children.", "The question is whether Jesus was created. John 1:3 says nothing that was made was made without Him."]]),
         step("The Book of Mormon's history", [15], ["Book of Mormon is another testament"], "Where is the archaeology of the Nephites?",
           "The Book of Mormon describes large civilizations in the ancient Americas with horses, steel and wheat. Mainstream archaeology and DNA studies haven't confirmed them, while the Bible's places and people keep turning up.",
@@ -188,7 +188,7 @@
           "An impersonal cycle can't weigh motives or forgive, and more rebirths don't pay a debt.",
           [["God's grace breaks the cycle.", "Then the question is how that grace is just. The Cross shows a God who pays the debt Himself."]]),
         step("The historical Jesus", [17], ["hallucinated"], "What do I make of the resurrection evidence?",
-          "Sikh teaching honors many teachers but doesn't explain the resurrection facts most historians accept.",
+          "Sikh teaching honors many teachers but doesn't explain the facts behind the resurrection claim that most historians accept (the crucifixion, the appearance experiences, the conversions of Paul and James).",
           [["Jesus was a holy teacher.", "He claimed far more (Mark 14:62), and His tomb was empty."]]),
         step("Grace that keeps justice", [20], ["All religions teach"], "How is forgiveness both free and just?",
           "Sikhism teaches grace (nadar). The gospel says grace is free because God paid the debt in full.",
@@ -259,7 +259,7 @@
         o("No, Daniel 9 isn't about the Messiah.", 5, "Consistent with many rabbinic readings. The dating and reading of Daniel 9 are debated."),
         o("I don't know.", 5, "Worth studying, because it's a time-stamped claim.")] },
       { ax: 17, q: "What happened to Jesus' body?", o: [
-        o("His disciples stole it.", 15, "That earliest reply (Matthew 28:11–15) concedes the tomb was empty, and people don't die for what they know is a lie."),
+        o("His disciples stole it.", 15, "That earliest reply (Matthew 28:11–15) assumes the tomb was empty, and people don't die for what they know is a lie."),
         o("He was never buried in a known tomb.", 10, "The burial by Joseph of Arimathea is early and multiply attested."),
         o("I haven't looked into it.", 5, "Worth a look, because it's the center of the question.")] },
       { ax: 14, q: "Can God be one with some plurality within God?", o: [
@@ -347,7 +347,7 @@
         o("It harms wellbeing, so it's wrong.", 10, "Why is wellbeing the standard? That's assumed, not shown."),
         o("It's wrong by our shared values.", 5, "Consistent. The price: another society's values could approve it.")] },
       { ax: 20, q: "Is humanity getting morally better on its own?", o: [
-        o("Yes, progress is steady.", 15, "The 20th century produced the bloodiest regimes in history."),
+        o("Yes, progress is steady.", 15, "The 20th century produced some of the bloodiest regimes in history."),
         o("Sometimes, with setbacks.", 0, "Consistent, and it fits the Christian view of humans as glorious and broken."),
         o("No.", 10, "Then humanist hope needs another source.")] },
       { ax: 6, q: "Is consciousness just brain activity?", o: [

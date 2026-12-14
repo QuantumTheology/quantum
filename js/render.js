@@ -202,22 +202,50 @@
   }
 
   /* ---------- Timeline ---------- */
-  var tl = { kind: "all", q: "" };
+  var tl = { kind: "all", q: "", era: "all", limit: 15 };
+  var TL_PAGE = 15;
+  /* Eras for quick jumping (years; BC is negative). */
+  var ERAS = [
+    ["all", "All eras", -1e9, 1e9],
+    ["israel", "Ancient Israel", -1e9, -6],
+    ["jesus", "Jesus & the apostles", -6, 100],
+    ["church", "Early church", 100, 600],
+    ["islam", "Islam & Middle Ages", 600, 1500],
+    ["modern", "Reformation to today", 1500, 1e9]
+  ];
   Q.renderTimeline = function () {
     var track = $("#timelineTrack");
     if (!track) return;
     Array.prototype.slice.call(track.querySelectorAll(".tl-item")).forEach(function (n) { n.parentNode.removeChild(n); });
     var q = tl.q.trim().toLowerCase();
+    var era = ERAS.filter(function (e) { return e[0] === tl.era; })[0] || ERAS[0];
     var rows = Q.timeline.slice().sort(function (a, b) { return a[0] - b[0]; }).filter(function (r) {
       if (tl.kind !== "all" && r[2] !== tl.kind) return false;
+      if (r[0] < era[2] || r[0] >= era[3]) return false;
       if (q && (r[1] + " " + r[4] + " " + r[5] + " " + r[6]).toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
     var cnt = $("#tlCount");
-    if (cnt) cnt.textContent = "Showing " + rows.length + " of " + Q.timeline.length + " events";
+    var total = rows.length, shownRows = rows.slice(0, tl.limit);
+    if (cnt) cnt.textContent = "Showing " + shownRows.length + " of " + (total === Q.timeline.length ? total : total + " matching") + " events";
     var empty = $("#tlEmpty");
-    if (empty) empty.hidden = rows.length !== 0;
-    rows.forEach(function (r, i) {
+    if (empty) empty.hidden = total !== 0;
+    var more = $("#tlMore");
+    if (!more) {
+      more = el("div", "show-more"); more.id = "tlMore";
+      more.innerHTML = '<button type="button" class="btn btn-secondary" data-more></button><button type="button" class="btn btn-secondary" data-all>Show all</button>';
+      track.parentNode.insertBefore(more, track.nextSibling);
+      more.addEventListener("click", function (e) {
+        if (e.target.closest("[data-more]")) tl.limit += TL_PAGE;
+        else if (e.target.closest("[data-all]")) tl.limit = Infinity;
+        else return;
+        Q.renderTimeline();
+      });
+    }
+    var left = total - shownRows.length;
+    more.hidden = left <= 0;
+    $("[data-more]", more).textContent = "Show " + Math.min(TL_PAGE, left) + " more events (" + left + " left)";
+    shownRows.forEach(function (r, i) {
       var item = el("div", "tl-item");
       item.setAttribute("data-kind", r[2]);
       item.setAttribute("data-year", r[0]);
@@ -240,12 +268,27 @@
     chips.addEventListener("click", function (e) {
       var b = e.target.closest(".tlchip");
       if (!b) return;
-      tl.kind = b.getAttribute("data-tl");
+      tl.kind = b.getAttribute("data-tl"); tl.limit = TL_PAGE;
       Array.prototype.slice.call(chips.querySelectorAll(".tlchip")).forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
       Q.renderTimeline();
     });
     var s = $("#tlSearch");
-    if (s) s.addEventListener("input", function () { tl.q = s.value; Q.renderTimeline(); });
+    if (s) s.addEventListener("input", function () { tl.q = s.value; tl.limit = TL_PAGE; Q.renderTimeline(); });
+
+    /* era chips */
+    var eras = el("div", "chips tl-eras");
+    eras.setAttribute("role", "group"); eras.setAttribute("aria-label", "Jump to an era");
+    eras.innerHTML = '<span class="mini-label">Era</span>' + ERAS.map(function (e, i) {
+      return '<button class="chip erachip" type="button" data-era="' + e[0] + '" aria-pressed="' + (i === 0) + '">' + e[1] + '</button>';
+    }).join("");
+    chips.parentNode.insertBefore(eras, chips.nextSibling);
+    eras.addEventListener("click", function (e) {
+      var b = e.target.closest(".erachip");
+      if (!b) return;
+      tl.era = b.getAttribute("data-era"); tl.limit = TL_PAGE;
+      Array.prototype.slice.call(eras.querySelectorAll(".erachip")).forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      Q.renderTimeline();
+    });
 
     /* gap calculator */
     var a = $("#gapA"), b2 = $("#gapB"), out = $("#gapOut");

@@ -9,7 +9,7 @@
   q("sci", "How do thermodynamics and the BGV theorem point to God?",
     "Ignoratio Elenchi & Argument from Personal Incredulity",
     "An infinitely old universe would already be dead (2nd Law), and BGV shows expanding universes had a past boundary. So the cause is outside space and time.",
-    "Two independent routes to a beginning: an eternal past would have already run down to heat death, and the BGV theorem (2003) shows any universe that has on average been expanding cannot be past-eternal. The cause of space, time and matter is therefore not made of them. Say “any universe with average expansion,” not “every possible universe.”",
+    "Two independent routes to a beginning: an eternal past would have already run down to heat death, and the BGV theorem (2003) shows any universe that has on average been expanding has a past boundary, at least where classical spacetime applies. The cause of space, time and matter is therefore not made of them. Say “any universe with average expansion,” not “every possible universe.”",
     "thermodynamics bgv theorem beginning big bang heat death", 2);
   q("sci", "“Chemical elements made God.”",
     "Category Fallacy",
@@ -58,13 +58,13 @@
     "cyclic universe bounce penrose eternal oscillating", 2);
   q("sci", "“There are infinite universes with infinite chances, so anything can happen.”",
     "Reification Fallacy",
-    "Infinity isn't a real thing in nature, and an infinite number of other universes has never been observed. It's a promise, not evidence.",
+    "There's no evidence of an actual infinity in nature, and an infinite number of other universes has never been observed. It's a promise, not evidence.",
     "Actual infinities lead to absurdities (Hilbert's Hotel). BGV shows an inflating multiverse still has a past boundary. And in some models Boltzmann Brains would outnumber real observers, which destroys trust in everything you observe, so invoking an infinite multiverse costs you your own reliability.",
     "infinite universe infinite chances multiverse probability", 3);
   q("sci", "“The multiverse explains fine-tuning.”",
     "Special Pleading",
     "A universe generator needs its own finely tuned laws, and nobody has ever observed one. You've swapped one Designer for an invisible factory.",
-    "A multiverse mechanism (inflation, string landscape) must itself be set up in the right way and has never been observed. It's also untestable. Accepting an unobservable infinity of universes while refusing one Designer is special pleading.",
+    "A multiverse mechanism (inflation, string landscape) must itself be set up in the right way and has never been observed. It's also very hard, maybe impossible, to test. Accepting an unobservable infinity of universes while refusing one Designer is special pleading.",
     "multiverse fine tuning string landscape many worlds", 3);
   q("sci", "“Fine-tuning is an illusion. Life adapted to the universe, like a puddle to its hole.”",
     "False Analogy",
@@ -134,12 +134,12 @@
   q("sci", "“The 2nd Law doesn't apply on Earth. It's an open system.”",
     "Straw Man",
     "True, so don't use the 2nd Law against evolution. Use it for the universe as a whole: an eternal past would already be in heat death.",
-    "This is a case where the atheist is right about a bad argument. The Earth gets energy from the sun, so local order can rise. The valid use of thermodynamics is cosmic: the universe as a closed system would have reached equilibrium if it were infinitely old.",
+    "This is a case where the atheist is right about a bad argument. The Earth gets energy from the sun, so local order can rise. The valid use of thermodynamics is cosmic: the universe as an isolated system would have reached equilibrium if it were infinitely old.",
     "second law open system earth evolution thermodynamics", 2);
   q("sci", "“Aliens seeded life on Earth (panspermia).”",
     "Infinite Regress",
-    "That only moves the question back: who wrote the aliens' code? And Crick and Orgel's idea concedes life's information came from intelligence.",
-    "Directed panspermia (Crick and Orgel, 1973) just relocates the origin of life elsewhere, where the same problem recurs. It also admits the information in life looks designed.",
+    "That only moves the question back: who wrote the aliens' code? And Crick and Orgel's proposal admits an intelligent cause is a serious scientific option for life on Earth.",
+    "Directed panspermia (Crick and Orgel, 1973) just relocates the origin of life elsewhere, where the same problem recurs. It also treats intelligence as a legitimate explanation for life's information, which is the point at issue.",
     "aliens panspermia space seeded extraterrestrial", 5);
   q("sci", "“God is unfalsifiable, so it isn't science.”",
     "Category Error",
@@ -200,7 +200,7 @@
     "divine hiddenness why doesn't god appear show himself", 12);
   q("god", "“The burden of proof is on you, not me.”",
     "Shifting the Burden of Proof",
-    "Everyone with a worldview carries a burden. “The universe came from nothing” and “life arose by chance” are claims too.",
+    "Everyone with a worldview carries a burden. If you say the universe needs no cause, or that life arose without any mind behind it, those are claims too.",
     "Atheism makes claims about the origin of the universe, life, mind and morals. If you hold a position, you defend it. Using “prove it” as a shield isn't an argument.",
     "burden of proof prove it evidence", 1);
   q("god", "“Atheism is just a lack of belief.”",
@@ -216,7 +216,7 @@
   q("god", "“God is just an imaginary sky daddy.”",
     "Ad Hominem (mockery) & Begging the Question",
     "Mockery isn't an argument. The case for God rests on the beginning, the tuning, the code and the resurrection.",
-    "If the best you can do is ridicule, the arguments stand. “Nothing created everything” is the real fairy tale. Be kind: many people say it from hurt, and what they need is to be heard.",
+    "If the best you can do is ridicule, the arguments stand. Be kind: many people say it from hurt, and what they need is to be heard.",
     "sky daddy imaginary friend fairy tale", 1);
   q("god", "“Which God? There are thousands of gods.”",
     "False Equivalence",
@@ -226,7 +226,7 @@
   q("god", "“Faith means believing without evidence.”",
     "Equivocation",
     "Biblical faith (<i>pistis</i>) is trust based on evidence. Jesus gave “many convincing proofs” (Acts 1:3) and Luke investigated everything (Luke 1:1–4).",
-    "Faith in the Bible is trust in a person you have reason to trust, like faith in a pilot. Believing the universe arose from nothing takes far more blind faith.",
+    "Faith in the Bible is trust in a person you have reason to trust, like faith in a pilot. Everyone trusts something about ultimate reality. The question is whose trust fits the evidence.",
     "faith blind belief without evidence", 15);
   q("god", "“You're only a Christian because of where you were born.”",
     "Genetic Fallacy",
@@ -291,7 +291,7 @@
   q("god", "“Every culture invented gods. It's all man-made.”",
     "Genetic Fallacy",
     "Everyone inventing explanations doesn't show nothing's there. Every culture wondered about the sun, too, and the sun is real.",
-    "Universal religious intuition fits what Romans 1:19–20 says. Anthropologist Wilhelm Schmidt argued many cultures started with a high creator-god before the spirits were added. Origins don't settle truth.",
+    "Universal religious intuition fits what Romans 1:19–20 says. Anthropologist Wilhelm Schmidt argued many cultures started with a high creator-god before the spirits were added (a theory anthropologists still debate). Origins don't settle truth.",
     "every culture invented gods man made religion anthropology", 18);
   q("god", "“Smart people and scientists don't believe in God.”",
     "Appeal to Popularity",

@@ -99,12 +99,14 @@
     "|(<[^>]+>)" +
     "|(\\d{1,3}:\\d{1,3}(?:[–-]\\d{1,3}(?::\\d{1,3})?)?)(?![\\d:])" +
     "|\\b(" + BOOKS + ")\\b" +
-    "|\\b(Qur['’]?an|Quran|Koran|Surah)\\b",
+    "|\\b(Qur['’]?an|Quran|Koran|Surah)\\b" +
+    /* Books outside the Bible and Qur'an: a bare ref after these must not be linked to the last Bible book. */
+    "|\\b(Maccabees|Tobit|Judith|Sirach|Ecclesiasticus|Baruch|Nephi|Mosiah|Alma|Helaman|Moroni|Ether|Doctrine and Covenants|D&amp;C|Panarion)\\b",
     "g"
   );
   function shortRefs(html, start) {
     var last = start;
-    return html.replace(SHORT_RX, function (m, anchor, tag, ref, book, quran, at, str) {
+    return html.replace(SHORT_RX, function (m, anchor, tag, ref, book, quran, other, at, str) {
       if (anchor) {
         var dr = /data-ref="([^"]+)"/.exec(anchor), dv = /data-verse="(\w+)"/.exec(anchor);
         if (dv && dv[1] === "quran") last = "Q";
@@ -114,6 +116,7 @@
       if (tag) return m;
       if (book) { last = book; return m; }
       if (quran) { last = "Q"; return m; }
+      if (other) { last = null; return m; }
       if (ref) {
         if (!last || (at > 0 && /[\d:]/.test(str.charAt(at - 1)))) return m;
         if (last === "Q") return quranLink(ref, ref);
@@ -872,29 +875,59 @@
   function textMap(cards) { var m = new Map(); cards.forEach(function (c) { m.set(c, norm(c.textContent)); }); return m; }
   function makeFilter(o) {
     var cards = $$(o.cards), text = textMap(cards), value = "all";
-    function run() {
+    /* Paging: long lists show o.page cards at a time with a "Show more" button, so the page stays short
+       and jumping between sections is fast. Search and filters still look through everything. */
+    var page = o.page || 0, limit = page, matched = [], moreWrap = null;
+    if (page && o.after) {
+      moreWrap = el("div", "show-more");
+      moreWrap.innerHTML = '<button type="button" class="btn btn-secondary" data-more>Show more</button><button type="button" class="btn btn-secondary" data-all>Show all</button>';
+      o.after.parentNode.insertBefore(moreWrap, o.after.nextSibling);
+      moreWrap.addEventListener("click", function (e) {
+        if (e.target.closest("[data-more]")) { limit += page; run(true); }
+        else if (e.target.closest("[data-all]")) { limit = Infinity; run(true); }
+      });
+    }
+    function run(keepLimit) {
+      if (keepLimit !== true) limit = page || Infinity;
+      if (!page) limit = Infinity;
       var q = norm(o.search.value.trim()), shown = 0;
+      matched = [];
       cards.forEach(function (c) {
         var ok = (value === "all" || c.getAttribute(o.attr) === value) && (!q || text.get(c).indexOf(q) !== -1);
+        if (ok) { matched.push(c); ok = matched.length <= limit; }
         c.hidden = !ok;
         if (ok) shown++;
       });
       if (o.groups) $$(o.groups).forEach(function (g) { g.hidden = !g.querySelector(o.cards + ":not([hidden])"); });
-      o.count.textContent = "Showing " + shown + " of " + cards.length + " " + o.noun;
-      o.empty.hidden = shown !== 0;
+      var left = matched.length - shown;
+      o.count.textContent = "Showing " + shown + " of " + (matched.length === cards.length ? cards.length : matched.length + " matching") + " " + o.noun;
+      o.empty.hidden = matched.length !== 0;
+      if (moreWrap) {
+        moreWrap.hidden = left <= 0;
+        var mb = $("[data-more]", moreWrap);
+        if (mb) mb.textContent = "Show " + Math.min(page, left) + " more " + o.noun + " (" + left + " left)";
+      }
     }
     function set(v) {
       value = v;
       o.chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute(o.chipAttr) === v)); });
       run();
     }
+    /* Make sure one specific card is shown (used by links, search results and #hash landings). */
+    function reveal(card) {
+      if (!card.hidden) return;
+      var i = matched.indexOf(card);
+      if (i === -1) { o.search.value = ""; value = "all"; o.chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute(o.chipAttr) === "all")); }); run(); i = matched.indexOf(card); }
+      if (i >= limit) { limit = page ? Math.ceil((i + 1) / page) * page : Infinity; run(true); }
+    }
     o.chips.forEach(function (c) { c.addEventListener("click", function () { set(c.getAttribute(o.chipAttr)); }); });
     o.search.addEventListener("input", run);
-    return { set: set, run: run, reset: function () { o.search.value = ""; set("all"); } };
+    run();
+    return { set: set, run: run, reveal: reveal, reset: function () { o.search.value = ""; set("all"); } };
   }
   var axiomFilter = null, qaFilter = null;
   safe("axiom filter", function () {
-    axiomFilter = makeFilter({ cards: ".axiom", attr: "data-bucket", chips: $$("#axioms .chip"), chipAttr: "data-filter", search: $("#axiomSearch"), count: $("#axiomCount"), empty: $("#axiomEmpty"), groups: ".stage-group", noun: "axioms" });
+    axiomFilter = makeFilter({ cards: ".axiom", attr: "data-bucket", chips: $$("#axioms .chip"), chipAttr: "data-filter", search: $("#axiomSearch"), count: $("#axiomCount"), empty: $("#axiomEmpty"), groups: ".stage-group", noun: "axioms", page: 10, after: $("#axiomMount") });
     $$("[data-show-bucket]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         $("#axiomSearch").value = "";
@@ -904,19 +937,33 @@
     });
   });
   safe("qa filter", function () {
-    qaFilter = makeFilter({ cards: ".qa", attr: "data-cat", chips: $$("#debate .chip"), chipAttr: "data-q", search: $("#qaSearch"), count: $("#qaCount"), empty: $("#qaEmpty"), noun: "questions" });
+    qaFilter = makeFilter({ cards: ".qa", attr: "data-cat", chips: $$("#debate .chip"), chipAttr: "data-q", search: $("#qaSearch"), count: $("#qaCount"), empty: $("#qaEmpty"), noun: "questions", page: 20, after: $("#qaMount") });
   });
   var glossSearch = $("#glossSearch");
+  var glossAll = false, GLOSS_PAGE = 30, glossMore = null;
   function filterGloss() {
-    var q = norm(glossSearch.value.trim());
-    $$(".gloss-item").forEach(function (it) { it.hidden = !!q && norm(it.textContent).indexOf(q) === -1; });
+    var q = norm(glossSearch.value.trim()), n = 0, total = 0;
+    $$(".gloss-item").forEach(function (it) {
+      total++;
+      var hide = !!q && norm(it.textContent).indexOf(q) === -1;
+      if (!hide && !q && !glossAll) { n++; if (n > GLOSS_PAGE) hide = true; }
+      it.hidden = hide;
+    });
+    var list = $("#glossaryList");
+    if (!glossMore && list) {
+      glossMore = el("div", "show-more");
+      glossMore.innerHTML = '<button type="button" class="btn btn-secondary">Show all terms</button>';
+      list.parentNode.insertBefore(glossMore, list.nextSibling);
+      glossMore.addEventListener("click", function () { glossAll = true; filterGloss(); });
+    }
+    if (glossMore) { glossMore.hidden = !!q || glossAll || total <= GLOSS_PAGE; $("button", glossMore).textContent = "Show all " + total + " terms"; }
     $$(".gloss-group").forEach(function (h) {
       var n = h.nextElementSibling, any = false;
       while (n && !n.classList.contains("gloss-group")) { if (!n.hidden) any = true; n = n.nextElementSibling; }
       h.hidden = !any;
     });
   }
-  if (glossSearch) glossSearch.addEventListener("input", filterGloss);
+  if (glossSearch) { glossSearch.addEventListener("input", filterGloss); safe("glossary paging", filterGloss); }
 
   /* ---------- 9. Jumping to cards (axiom links, finder results, glossary) ---------- */
   function flash(e) {
@@ -929,15 +976,18 @@
   function scrollToEl(t, instant) {
     var now = window.pageYOffset || document.documentElement.scrollTop;
     var y = Math.max(0, t.getBoundingClientRect().top + now - 90);
-    if (Math.abs(y - now) > 5000) instant = true;
+    /* The page is very long, so smooth-scrolling across it left people staring at empty space for seconds.
+       Anything more than ~2.5 screens away is jumped to instantly. */
+    if (Math.abs(y - now) > Math.max(2200, (window.innerHeight || 800) * 2.5)) instant = true;
     try { window.scrollTo({ top: y, behavior: instant ? "instant" : scrollMode }); } catch (e) { window.scrollTo(0, y); }
   }
   function jumpTo(target, instant) {
     if (!target) return;
+    if (Q.beforeJump) { try { Q.beforeJump(target); } catch (err) { /* ignore */ } }
     if (target.hidden) {
-      if (target.classList.contains("axiom") && axiomFilter) axiomFilter.reset();
-      if (target.classList.contains("qa") && qaFilter) qaFilter.reset();
-      if (target.classList.contains("gloss-item") && glossSearch) { glossSearch.value = ""; filterGloss(); }
+      if (target.classList.contains("axiom") && axiomFilter) axiomFilter.reveal(target);
+      if (target.classList.contains("qa") && qaFilter) qaFilter.reveal(target);
+      if (target.classList.contains("gloss-item") && glossSearch) { glossAll = true; glossSearch.value = ""; filterGloss(); }
     }
     target.classList.add("bloomed");
     if (target.classList.contains("qa")) { var more = $("details.more", target); if (more) more.open = true; }
@@ -950,6 +1000,7 @@
     clearTimeout(target._dh);
     target._dh = setTimeout(function () { target.classList.remove("deep-hit"); }, 3400);
   }
+  Q.jumpTo = function (t, instant) { jumpTo(t, instant); };
 
   /* ---------- 10. Rebuttal Finder ---------- */
   var STOP = {};
@@ -982,6 +1033,7 @@
   var TYPE = {
     qa: { name: "Rebuttal", color: "#6ee7b7" }, axiom: { name: "Axiom", color: "#a78bfa" }, wv: { name: "Worldview", color: "#fb7185" },
     islam: { name: "Islam", color: "#fbbf77" }, glossary: { name: "Glossary", color: "#67e8f9" },
+    rel: { name: "Religions", color: "#f0abfc" },
     cb: { name: "Comeback", color: "#fbbf77" }
   };
   function addEntry(type, target, title, body, keys, snippet) {
@@ -997,8 +1049,11 @@
     $$(".wv").forEach(function (c) {
       addEntry("wv", c, plainText($("h3", c)), plainText($(".body", c)) + " " + plainText($(".back-list", c)), plainText($(".wv-cat", c)), plainText($(".body", c)));
     });
-    $$(".point").forEach(function (c) {
+    $$("#islam .point").forEach(function (c) {
       addEntry("islam", c, plainText($("h3", c)), plainText($(".body", c)), "islam muslim quran muhammad allah", plainText($(".body", c)));
+    });
+    $$(".rpoint").forEach(function (c) {
+      addEntry("rel", c, plainText($("h3", c)) + " (" + c.getAttribute("data-relname") + ")", plainText($(".body", c)) + " " + plainText($(".reply", c)), c.getAttribute("data-relkeys"), plainText($(".body", c)));
     });
     gloss.forEach(function (g) { addEntry("glossary", $("#g-" + g.slug), g.term, g.def, g.aliases.join(" "), g.def); });
     $$(".wv .back-list li, .point .back-list li").forEach(function (li) {
@@ -1306,6 +1361,12 @@
     var m = /^stress-([a-z]+)$/.exec(id);
     if (m) { if (Q.openStress) Q.openStress(m[1], true); return; }
     var t = document.getElementById(id);
+    if (t && t.tagName === "SECTION") {
+      /* Content above the section is drawn by script after the browser's own jump, so re-aim once it has settled. */
+      scrollToEl(t, true);
+      setTimeout(function () { if (Math.abs(t.getBoundingClientRect().top - 90) > 40) scrollToEl(t, true); }, 600);
+      return;
+    }
     if (t && (t.classList.contains("card") || t.classList.contains("gloss-item"))) {
       jumpTo(t, true);
       setTimeout(function () { if (Math.abs(t.getBoundingClientRect().top - 90) > 40) scrollToEl(t, true); }, 800);
@@ -1317,6 +1378,20 @@
       if (document.readyState === "complete") go(); else window.addEventListener("load", go);
     }
     window.addEventListener("hashchange", landOnHash);
+    /* Every in-page link (menu, bottom bar, "More →" links) goes through here: near targets glide, far ones jump. */
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute("href").slice(1);
+      if (!id) return;
+      var t = document.getElementById(id);
+      if (!t || /^stress-/.test(id)) return;
+      e.preventDefault();
+      if (t.classList.contains("card") || t.classList.contains("gloss-item")) jumpTo(t);
+      else scrollToEl(t);
+      try { history.pushState(null, "", "#" + id); } catch (err) { /* ignore */ }
+    });
   });
 
   /* ---------- 20. Expand-all and exports for the arena + reader ---------- */
@@ -2377,7 +2452,7 @@
   /* ---------- 26. Section rail (desktop), bottom bar (phones), and keyboard shortcuts ---------- */
   safe("navigation", function () {
     var SECTIONS = [["home", "Top"], ["axioms", "Axioms"], ["admitted", "Admitted"], ["syllogism", "Gates"], ["timeline", "Timeline"], ["debate", "Q&A"],
-      ["debate-arena", "Play"], ["opening", "Speech"], ["arena", "Arena"], ["bible", "Bible"], ["islam", "Islam"], ["what-now", "What now"]];
+      ["debate-arena", "Play"], ["opening", "Speech"], ["arena", "Arena"], ["bible", "Bible"], ["islam", "Islam"], ["religions", "Religions"], ["what-now", "What now"]];
     var GROUP = { axioms: ["map", "axioms", "admitted"], debate: ["debate"], "debate-arena": ["debate-arena", "opening", "arena"] };
     var rail = $("#rail"), bot = $("#botnav");
     var els = SECTIONS.map(function (s) { return s[0] === "home" ? $(".hero") : document.getElementById(s[0]); });

@@ -23,17 +23,17 @@
       cost: "Special Pleading (the universe gets a free pass God is refused) and an Argument from Ignorance. Denying the principle also saws off the branch science sits on.",
       roast: "“It's just a brute fact” is “because I said so” with a lab coat on." },
 
-    { n: 2, stage: 0, b: "cosmos", tag: "Cosmos", st: "Strong (three independent routes)",
+    { n: 2, stage: 0, b: "cosmos", tag: "Cosmos", st: "Strong (two scientific routes + one philosophical)",
       title: "The beginning: space, time and matter are not past-eternal",
-      claim: "The best physics and philosophy say the universe began to exist, so its cause is not physical, spatial or temporal.",
+      claim: "Leading evidence from physics and philosophy points to the universe having a beginning, so its cause is not physical, spatial or temporal.",
       prem: [
         "Whatever begins to exist has a cause (the Kalam argument).",
-        "The universe began to exist. Three routes: (a) the BGV theorem, any universe that has on average been expanding cannot be past-eternal; (b) thermodynamics, an infinitely old universe would already be in heat death; (c) an actual infinite number of past events cannot be completed (Hilbert's Hotel).",
+        "The universe began to exist. Three routes: (a) the BGV theorem: any universe that has on average been expanding has a past boundary, at least where classical spacetime applies; (b) thermodynamics, an infinitely old universe would already be in heat death; (c) an actual infinite number of past events cannot be completed (Hilbert's Hotel).",
         "So the universe has a cause beyond space, time and matter."
       ],
       receipts: "Borde-Guth-Vilenkin (<i>Physical Review Letters</i>, 2003), Mithani &amp; Vilenkin (2012, “Did the universe have a beginning?”), Clausius &amp; Boltzmann (thermodynamics), Al-Ghazali, William Lane Craig (<i>The Kalam Cosmological Argument</i>).",
       obj: "“BGV doesn't prove a beginning. Quantum gravity, cyclic models or Aguirre–Gratton could avoid it. And quantum events happen without causes.”",
-      ans: "Say it precisely: BGV covers any universe with average expansion, and Vilenkin himself says it leaves cosmologists no escape from a beginning in those models. The popular escapes (emergent universe, cyclic) were analyzed by Mithani &amp; Vilenkin and found unstable or incomplete. Quantum events happen inside a quantum field with laws, not out of nothing. And even if physics found a way around a beginning, Axiom 1 still stands.",
+      ans: "Say it precisely: BGV covers any classical spacetime with average expansion (it doesn\u2019t need general relativity to be exactly true), and Vilenkin himself says it leaves cosmologists no escape from a beginning in those models. The popular escapes (emergent universe, cyclic) were analyzed by Mithani &amp; Vilenkin and found unstable or incomplete. Quantum events happen inside a quantum field with laws, not out of nothing. And even if physics found a way around a beginning, Axiom 1 still stands.",
       cost: "Argument from Ignorance (“physics will fix it someday”) and Equivocation on “nothing” (a quantum vacuum is not nothing).",
       roast: "“Physics might fix it someday” is a promissory note, not a rebuttal." },
 
@@ -48,7 +48,7 @@
       receipts: "Roger Penrose (<i>The Emperor's New Mind</i>), Luke Barnes &amp; Geraint Lewis (<i>A Fortunate Universe</i>, 2016), Robin Collins, Steven Weinberg (cosmological constant), Sean Carroll (Boltzmann-brain problem, 2017).",
       obj: "“Multiverse.” “The anthropic principle.” “Life adapted to the universe, like a puddle fitting its hole.”",
       ans: "Observer selection explains why we see a life-friendly universe, not why one exists (the firing-squad point: surviving doesn't explain why they all missed). A multiverse needs a universe-generator with its own finely tuned laws, has never been observed, and in some models Boltzmann Brains may outnumber real observers, which wrecks trust in our own observations. Be honest that some physicists dispute the probabilities. Present design as the best explanation, not a proof.",
-      cost: "Red Herring and Special Pleading (an unobserved infinity of universes accepted without evidence, an unobserved Designer refused).",
+      cost: "Special Pleading (an unobserved infinity of universes accepted without evidence, an unobserved Designer refused).",
       roast: "A trillion invisible universes is still a bigger leap than one Designer." },
 
     { n: 4, stage: 0, b: "code", tag: "Code", st: "Strong inference",
@@ -69,7 +69,7 @@
       title: "The origin of life is the origin of information",
       claim: "The first cell required a coded, decoded, self-copying system. Codes of this kind are known to come from minds, and no unguided path is known.",
       prem: [
-        "DNA is a code: the link between codons and amino acids is symbolic, not chemically forced. The smallest synthetic cell (JCVI-syn3.0) still needs about 531,000 letters and 473 genes.",
+        "DNA is a code: the link between codons and amino acids is set by adapter molecules (tRNAs), not by direct chemical attraction. (A few weak codon–amino acid affinities have been proposed, but they don't explain the code.) The smallest synthetic cell (JCVI-syn3.0) still needs about 531,000 letters and 473 genes.",
         "Reading the code takes machinery (ribosomes, tRNAs, enzymes) that the code itself builds, so each depends on the other.",
         "Natural selection can't operate until replication already works, so it can't explain the first replicator.",
         "Every known source of codes is a mind, so design is the best current explanation."
@@ -78,7 +78,7 @@
       obj: "“RNA world solves it.” “Evolution explains complexity.” “God of the gaps.”",
       ans: "Don't attack evolution. It describes change in living things and has nothing to say about the first replicator. RNA-world work is real and interesting, but it still faces unresolved problems (hydrolysis, tar, chirality, concentration, and the code-decoder circle). The argument isn't “we don't know.” It's a positive inference: every code we've traced comes from a mind. Say “best explanation today,” not “impossible.” NEVER quote 3.2 billion letters for the first cell. That's the human genome and you'll get caught.",
       cost: "Strawman (evolution wasn't the target) and a Magic-Wand Hand-Wave (“it just happened somehow”).",
-      roast: "A tornado in a junkyard doesn't build a phone, and it doesn't write the code either." },
+      roast: "A Selection can edit a book. It can't write the first copy." },
 
     { n: 6, stage: 1, b: "mind", tag: "Mind &amp; Morals", st: "Strong inference",
       title: "Consciousness and aboutness need a mind at the root",
@@ -90,7 +90,7 @@
       ],
       receipts: "David Chalmers (1995), Thomas Nagel (<i>Mind and Cosmos</i>, 2012), Franz Brentano (1874), Roger Scruton (<i>Beauty</i>), J.P. Moreland.",
       obj: "“Illusionism.” “Consciousness emerges from complexity.” “It's just brain activity.”",
-      ans: "Illusionism says experience is an illusion, but an illusion needs a subject who is fooled, so the view undercuts itself. “Emergence” names the problem without solving it. Brain activity correlates with experience, but correlation isn't identity. Be fair: this is an argument to the best explanation, and materialists have replies. It's strong, not a proof.",
+      ans: "Illusionism says experience is an illusion, but critics point out that an illusion needs a subject who is fooled, so the view seems to undercut itself. “Emergence” names the problem without solving it. Brain activity correlates with experience, but correlation isn't identity. Be fair: this is an argument to the best explanation, and materialists have replies. It's strong, not a proof.",
       cost: "Self-Refutation (illusionism) and Begging the Question (assuming matter must be the whole story).",
       roast: "“Consciousness is an illusion”: who exactly is being fooled?" },
 
@@ -104,9 +104,9 @@
       ],
       receipts: "Alvin Plantinga (<i>Warrant and Proper Function</i>, 1993; <i>Where the Conflict Really Lies</i>, 2011), C.S. Lewis (<i>Miracles</i>), Charles Darwin's own “Horrid doubt” letter (1881).",
       obj: "“Evolution favors true beliefs because true beliefs help you survive.” “That's circular.”",
-      ans: "Often a false belief paired with the right behavior survives just fine (Paul Churchland's tiger example: it only matters that you run). Plantinga's point is that truth isn't what selection checks. The argument targets the combination of naturalism and unguided evolution, not evolution alone. Say honestly that philosophers contest it, and don't claim it's proven.",
+      ans: "Often a false belief paired with the right behavior survives just fine (Plantinga's own example: a hominid who wants to be eaten by a tiger but thinks running away is the best way to get eaten still survives). Plantinga's point is that truth isn't what selection checks. The argument targets the combination of naturalism and unguided evolution, not evolution alone. Say honestly that philosophers contest it, and don't claim it's proven.",
       cost: "Begging the Question (using reason to assume reason is reliable) and Moving the Goalposts.",
-      roast: "Using an accidental monkey brain to prove the brain is reliable is sawing off your own branch." },
+      roast: "Using an accidental brain built only for survival to prove the brain tracks truth is sawing off your own branch." },
 
     { n: 8, stage: 1, b: "mind", tag: "Mind &amp; Morals", st: "Transcendental (contested)",
       title: "Logic and truth are necessary, universal and not material",
@@ -132,7 +132,7 @@
       ],
       receipts: "C.S. Lewis (<i>Mere Christianity</i>, <i>The Abolition of Man</i>), Immanuel Kant, J.L. Mackie (argued objective values would be “queer” on atheism, so he denied them), Sharon Street (evolutionary debunking), Jacob Seibert (“Random Pear” illustration), Genesis 1:27 (Imago Dei).",
       obj: "“Atheists can be good.” “Euthyphro: is something good because God says so or does God say so because it's good?” “Secular moral realism exists.”",
-      ans: "“Atheists can be good” confuses knowing morality with grounding it (Ignoratio Elenchi). Euthyphro is a False Dilemma: goodness flows from God's unchanging nature, so God neither invents it nor answers to something above Him. Secular realists are respectable, but they posit brute abstract oughts that can't command anyone, and can't say why a person is worth more than a pear. Say: theism explains both duty and worth.",
+      ans: "“Atheists can be good” confuses knowing morality with grounding it (Ignoratio Elenchi). Euthyphro is a False Dilemma: goodness flows from God's unchanging nature, so God neither invents it nor answers to something above Him. Secular realists (like Erik Wielenberg) are serious thinkers: they say moral facts are necessary brute facts. The reply: brute, impersonal oughts don't explain who we're accountable to, why our minds can know them, or why a person is worth more than a pear. Say: theism explains both duty and worth.",
       cost: "Genetic Fallacy (explaining where moral feelings came from isn't showing they're false) and Stolen Concept when they then call God evil.",
       roast: "Without God you've got rearranged stardust, not rights." },
 
@@ -171,7 +171,7 @@
       prem: [
         "Calling anything evil assumes an objective standard of good (Axiom 9).",
         "Evil is a privation, a corruption of good, like rust on a car or a hole in a shirt (Augustine).",
-        "Real love needs real freedom, and a God who can't force free love can allow its abuse (Plantinga's Free Will Defense, which most philosophers, atheists included, now accept answers the logical problem).",
+        "Real love needs real freedom, and a God who can't force free love can allow its abuse (Plantinga's Free Will Defense, which is widely regarded, including by many atheist philosophers, as answering the logical problem).",
         "In the Cross, God doesn't watch suffering from the sky. He enters it and defeats it (Hebrews 2:14; Revelation 21:4)."
       ],
       receipts: "Augustine (<i>Enchiridion</i>), Alvin Plantinga (<i>God, Freedom, and Evil</i>, 1974), William Rowe (conceded the logical problem has been answered), C.S. Lewis (<i>The Problem of Pain</i>), Romans 8:18.",
@@ -193,7 +193,7 @@
       obj: "“God's love can be an eternal attribute without an object (Islam: Al-Wadud).” “Why three, not two or five?”",
       ans: "A capacity to love that waits for creatures to exercise it is a potential, not perfect love. For why three: say plainly that philosophy supports a relational God and revelation gives the number. That's honest and still strong.",
       cost: "Moving the Goalposts (love becomes a “potential” when pressed) and a Category Error (confusing an attribute with its exercise).",
-      roast: "A lonely god had to make us to learn how to love. The Tri-Une God didn't." },
+      roast: "Love with no beloved is only a possibility. The Tri-Une God never had to wait." },
 
     { n: 14, stage: 2, b: "trinity", tag: "Trinity &amp; Evil", st: "Coherence + supplementary",
       title: "The Trinity is coherent, and God needs no maker",
@@ -214,7 +214,7 @@
       claim: "We can reconstruct the New Testament text with very high confidence, and early copies from across the Mediterranean rule out a secret rewrite.",
       prem: [
         "5,800+ Greek manuscripts, 19,000+ early translations, and huge quotations from early Church writers survive, far more than any other ancient book.",
-        "The earliest fragment (P52, John 18) is dated around AD 125 (range 100–175), and the Bodmer and Chester Beatty papyri (P46, P66, P75) are around AD 175–225, with complete Bibles (Vaticanus, Sinaiticus) in the 300s.",
+        "The earliest fragment (P52, John 18) is usually dated to the 2nd century (estimates run from about AD 100 to 200), and the Bodmer and Chester Beatty papyri (P46, P66, P75) are around AD 175–225, with complete Bibles (Vaticanus, Sinaiticus) in the 300s.",
         "Cross-checking these independent lines exposes any later change. Textual critics recover the text with very high confidence, and the differences that remain are mostly spelling and word order."
       ],
       receipts: "Bruce Metzger (<i>The Text of the New Testament</i>), Daniel Wallace (CSNTM), F.F. Bruce (<i>The New Testament Documents</i>), Dead Sea Scrolls (Great Isaiah Scroll, ~125 BC), Bart Ehrman (<i>Misquoting Jesus</i>: concedes the doctrines don't hang on variants).",
@@ -228,13 +228,13 @@
       claim: "Jesus claimed to be God in ways first-century Jews understood, and worship of Him as God began immediately, not at Nicaea.",
       prem: [
         "Jesus forgave sins (Mark 2:5–7), used God's name (John 8:58, Exodus 3:14), claimed to sit at God's right hand before the Sanhedrin (Mark 14:62), and accepted worship (Matthew 14:33; John 20:28).",
-        "Earliest devotion: Paul's creed (1 Corinthians 15:3–7) comes within 3–5 years of the cross, “Maranatha” (1 Corinthians 16:22), and the Philippians 2 hymn put Jesus in the Shema (1 Corinthians 8:6).",
+        "Earliest devotion: Paul's creed (1 Corinthians 15:3–7) comes within 3–5 years of the cross, “Maranatha” (1 Corinthians 16:22), 1 Corinthians 8:6 puts Jesus inside the Shema, and the Philippians 2 hymn applies God's words in Isaiah 45:23 to Him.",
         "Pliny (AD 112) says Christians sang to Christ “as to a god.”",
         "So the Trilemma's other options (legend, nice teacher) don't fit the earliest evidence."
       ],
       receipts: "C.S. Lewis (<i>Mere Christianity</i>), Larry Hurtado (<i>Lord Jesus Christ</i>), Richard Bauckham (<i>Jesus and the Eyewitnesses</i>; <i>Jesus and the God of Israel</i>), Pliny the Younger (<i>Epistles</i> 10.96), Ignatius (<i>To the Ephesians</i> 18).",
       obj: "“Jesus never said ‘I am God.’” “Deity was invented at Nicaea.” “Lewis's Trilemma ignores ‘Legend.’”",
-      ans: "Jesus said it the way a first-century Jew would: using God's name and claiming God's prerogatives, and His enemies picked up stones because they understood. Nicaea didn't vote Jesus into divinity (that was settled in worship long before), it answered Arius. And Legend is closed by the 3–5 year creed and eyewitness-era Gospels.",
+      ans: "Jesus said it the way a first-century Jew would: using God's name and claiming God's prerogatives, and His enemies picked up stones because they understood. Nicaea didn't vote Jesus into divinity (that was settled in worship long before), it answered Arius. And Legend has very little time to grow: the creed dates to within a few years of the cross, and the Gospels were written while eyewitnesses were still alive.",
       cost: "Argument from Silence (“he never used the exact words”) and Chronological Snobbery.",
       roast: "They picked up stones because they understood exactly what He meant." },
 
@@ -245,7 +245,7 @@
         "Jesus was crucified and died (Tacitus, Josephus, Lucian; Crossan calls it as certain as anything in ancient history).",
         "His followers sincerely believed they saw Him alive (the creed in 1 Corinthians 15; Ehrman agrees they believed it).",
         "Paul, an enemy, and James, a skeptic, were transformed (Galatians 1; 1 Corinthians 15:7; Josephus on James).",
-        "The tomb was empty (women as first witnesses, public proclamation in Jerusalem, and the enemies' ‘stolen body’ story in Matthew 28:11–15 all concede it).",
+        "The tomb was empty (women as first witnesses, public proclamation in Jerusalem, and the enemies' ‘stolen body’ story in Matthew 28:11–15 all point to it). A majority of scholars accept this, though less widely than the other facts.",
         "Rival theories (hallucination, theft, swoon, legend, wrong tomb) each fail at one or more of these facts. The resurrection explains all of them."
       ],
       receipts: "Gary Habermas &amp; Michael Licona (<i>The Case for the Resurrection of Jesus</i>), N.T. Wright (<i>The Resurrection of the Son of God</i>), Bart Ehrman (concedes crucifixion, the disciples' belief, Paul and James), Josephus (<i>Antiquities</i> 20.9.1), 1 Corinthians 15:3–8.",
@@ -259,26 +259,26 @@
       claim: "The first witnesses suffered and died for what they claimed to have personally seen, and the movement exploded inside the city where the execution happened.",
       prem: [
         "People die for false beliefs they were taught, but not for claims about what they saw themselves, if they know they're lying.",
-        "Well-attested martyrs: James son of Zebedee (Acts 12:2), James the brother of Jesus (Josephus), Peter and Paul (1 Clement 5; Tacitus on Nero's persecution), Stephen (Acts 7).",
+        "Well-attested martyrs: James son of Zebedee (Acts 12:2), James the brother of Jesus (Josephus), Peter and Paul (1 Clement 5; Tacitus describes the Neronian persecution in which early tradition says they died), Stephen (Acts 7).",
         "Fake messiahs fizzled when their leader died, but Christianity grew roughly 40% per decade (Rodney Stark) in a hostile empire."
       ],
       receipts: "Tacitus (<i>Annals</i> 15.44), Pliny (<i>Epistles</i> 10.96), 1 Clement 5, Josephus (<i>Antiquities</i> 20.9.1), Eusebius (<i>Ecclesiastical History</i>), Rodney Stark (<i>The Rise of Christianity</i>).",
       obj: "“People die for false beliefs all the time. 9/11 hijackers, Heaven's Gate.” “Martyr stories are legend.”",
       ans: "Distinguish secondhand belief from firsthand knowledge. The apostles were in the position to know whether they'd seen Jesus. And don't claim “all twelve apostles were martyred.” Only some deaths are well-attested; the rest is later tradition. Use the strong ones and say so.",
       cost: "False Equivalence (secondhand belief vs. firsthand witness) and Hasty Generalization.",
-      roast: "You can die for a lie you believe. You can't die for a lie you made up." },
+      roast: "You can die for a lie you believe. Dying for a lie you made up is another thing entirely." },
 
     { n: 19, stage: 3, b: "jesus", tag: "Jesus &amp; History", st: "Supporting (cumulative)",
       title: "Prophecy and the Temple: a story that points to one Person",
       claim: "A handful of Old Testament texts, copied centuries before Jesus, line up with Him, and the end of the sacrificial system in AD 70 fits what Hebrews says.",
       prem: [
-        "The Great Isaiah Scroll (~125 BC) contains Isaiah 53, the Greek Septuagint (3rd–2nd century BC, translated by Jews) has Micah 5:2 and Psalm 22.",
-        "Best texts: Isaiah 53 (a suffering Servant who bears sin), Psalm 22 (pierced hands and feet, dividing garments), Micah 5:2 (Bethlehem), Zechariah 12:10 (“they will look on Me whom they have pierced”), Daniel 9:26 (Messiah cut off before the Temple is destroyed).",
+        "The Great Isaiah Scroll (~125 BC) contains Isaiah 53, the Greek Septuagint (translated by Jews before Jesus: the Torah in the 3rd century BC, most other books by the 1st century BC) has Micah 5:2 and Psalm 22.",
+        "Best texts: Isaiah 53 (a suffering Servant who bears sin), Psalm 22 (dividing garments, and “pierced hands and feet,” which follows the Septuagint; the standard Hebrew text reads “like a lion,” so be ready for that), Micah 5:2 (Bethlehem), Zechariah 12:10 (“they will look on Me whom they have pierced”), Daniel 9:26 (Messiah cut off before the Temple is destroyed).",
         "In AD 70 Rome destroyed the Temple and animal sacrifice ended; the Talmud (Yoma 39b) records the Temple signs ceasing 40 years earlier, and Hebrews 7–10 says Jesus' sacrifice is once for all."
       ],
       receipts: "Dead Sea Scrolls (1QIsa-a; Nahal Hever Psalms scroll for Psalm 22:16, verify the reading before you cite it), Septuagint, Targum Jonathan (reads Isaiah 52:13 as the Messiah), Josephus (<i>Jewish War</i>), Babylonian Talmud (Yoma 39b), Hebrews 7–10.",
       obj: "“Isaiah 53 is Israel.” “Gospel writers shaped the story to fit the prophecies.” “Daniel is dated late.”",
-      ans: "Isaiah 53 distinguishes the Servant from “my people” who are healed by his wounds, and ancient Jewish tradition (Targum Jonathan) read it of the Messiah. Jesus can't control his birthplace or how Rome executed him. Don't use the claim of “300 prophecies”: that number is inflated. Use five or six strong ones. Daniel 9's dating is debated, so it's supporting, not a lead.",
+      ans: "Isaiah 53 distinguishes the Servant from “my people” who are healed by his wounds, and ancient Jewish tradition (Targum Jonathan) read it of the Messiah. Jesus can't control his birthplace or how Rome executed him. As for writers inventing fulfillments: Bethlehem is reported by two independent birth accounts (Matthew and Luke), and the crucifixion is one of the best-attested facts in ancient history (Axiom 17). Don't use the claim of “300 prophecies”: that number is inflated. Use five or six strong ones. Daniel 9's dating is debated, so it's supporting, not a lead.",
       cost: "Special Pleading (rejecting Christian readings that earlier Jewish readers shared) and Moving the Goalposts.",
       roast: "He couldn't have picked his own birthplace or his own execution." },
 
@@ -286,7 +286,7 @@
       title: "The human condition and the only Savior who fits it",
       claim: "People are both glorious and broken, forgiveness can't just ignore justice, and the gospel meets both needs: God Himself pays.",
       prem: [
-        "Humans are made in God's image (worth) and fallen (rebellion). This matches history from Solzhenitsyn's Gulag to every failed utopia (Pascal; Chesterton called Original Sin the one empirically verifiable doctrine).",
+        "Humans are made in God's image (worth) and fallen (rebellion). This matches history from Solzhenitsyn's Gulag to every failed utopia (Pascal; Chesterton called Original Sin the only part of Christian theology that can really be proved).",
         "A good judge doesn't simply wave away wrongdoing, and no creature has the merit to pay a debt against an infinitely holy God.",
         "So the Savior must be fully man (to stand in our place, Hebrews 2:14–17) and fully God (to bear it, John 1:1; 8:58; 10:30), and His resurrection confirms it.",
         "This is by grace through faith alone (Ephesians 2:8–9; Romans 3:28), not rituals, works or a priestly ladder."
@@ -295,6 +295,6 @@
       obj: "“God can just forgive. He doesn't need a sacrifice.” “That's cosmic child abuse.” “Why isn't good works enough?”",
       ans: "A judge who forgives by ignoring the crime is not good. Here the Judge takes the penalty Himself, and the Son went willingly (John 10:18), so “child abuse” misreads the Trinity. And no ladder of works works because the debt is already too big to pay.",
       cost: "Strawman (“divine child abuse”) and False Dilemma (justice or mercy, when the Cross gives both).",
-      roast: "Every other religion says climb the ladder. Jesus climbed down." }
+      roast: "Religion says climb the ladder. Jesus climbed down." }
   ];
 })();

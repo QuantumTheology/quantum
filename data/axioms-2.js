@@ -54,12 +54,12 @@
     "Stars make carbon only because a nuclear energy level sits right where it needs to. Hoyle predicted it before it was found.",
     ["Carbon forms in stars when three helium nuclei combine (the triple-alpha process).",
      "That only works efficiently because carbon-12 has an energy level, the Hoyle state at about 7.65 MeV, right where it's needed.",
-     "Hoyle predicted it in 1953 from the fact that carbon-based life exists, and experiment confirmed it. Shift the forces slightly and the universe runs short of carbon."],
+     "Hoyle predicted it in 1953 from how much carbon exists in the universe, and experiment confirmed it. The link to life was emphasized later, so tell it that way. Shift the forces slightly and the universe runs short of carbon."],
     "Fred Hoyle (1953 prediction, confirmed by Ward Whaling's team at Caltech the same year), Epelbaum et al. (<i>Physical Review Letters</i>, 2013, on how sensitive it is to the light quark masses), Fred Hoyle (<i>Engineering and Science</i>, 1981).",
     "“The Hoyle state isn't as finely tuned as people claim.”",
-    "Studies disagree on exactly how sensitive it is, so don't overstate the number. But Hoyle, an atheist at the time, said the facts suggested a superintellect had monkeyed with physics. Use it as a concrete example inside Axiom 3.",
+    "Studies disagree on exactly how sensitive it is, so don't overstate the number. But Hoyle, a long-time atheist who never became a Christian, said the facts suggested a superintellect had monkeyed with physics. Use it as a concrete example inside Axiom 3.",
     "Moving the Goalposts if every example of tuning is dismissed one at a time.",
-    "Even the atheist who found it said it looked rigged.");
+    "Even Hoyle, no friend of religion, said it looked rigged.");
 
   a(25, 4, "code", "Supporting",
     "The genetic code is built to resist errors",
@@ -81,7 +81,7 @@
      "If that's even roughly right, blind search is hopeless, and an intelligent source is the better explanation."],
     "Douglas Axe (<i>Journal of Molecular Biology</i>, 2004), Anthony Keefe &amp; Jack Szostak (<i>Nature</i>, 2001: about 1 in 10^11 random sequences bound ATP).",
     "“Keefe and Szostak found functional proteins at about 1 in 10^11, far more common than Axe says.”",
-    "Be upfront: the estimates differ enormously and depend on what counts as “functional.” Binding ATP isn't the same as a folded working enzyme. This is a live scientific dispute, so use it as support, never as your lead.",
+    "Be upfront: the estimates differ enormously and depend on what counts as “functional.” Binding ATP isn't the same as a folded working enzyme. Also fair: evolution usually modifies existing proteins rather than searching from scratch, so Axe's number bears mostly on the origin of brand-new protein folds. This is a live scientific dispute, so use it as support, never as your lead.",
     "Cherry-Picking, if either side quotes only the number it likes.",
     "Random typing gets you a word now and then. A working chapter is another story.");
 
@@ -113,7 +113,7 @@
   a(29, 5, "mind", "Supporting",
     "Most professional philosophers accept objective morality",
     "Objective moral facts aren't a fringe religious idea. Most philosophers accept them, which supports the first premise of Axiom 9.",
-    ["The 2020 PhilPapers survey found about 62% of philosophers accept moral realism.",
+    ["The 2020 PhilPapers survey found about 62% of philosophers accept or lean toward moral realism.",
      "So “there are objective moral facts” is the mainstream view, not special pleading.",
      "The remaining question is what grounds those facts, which is where Axiom 9 does its work."],
     "David Bourget &amp; David Chalmers (“Philosophers on Philosophy: The 2020 PhilPapers Survey,” <i>Philosophers' Imprint</i>, 2023).",
@@ -259,7 +259,7 @@
     "Jesus is reported by many independent sources",
     "Jesus' life and death are attested by several independent streams, which is more than most ancient figures get.",
     ["Christian sources: Paul's letters (AD 50s), Mark, material unique to Matthew and to Luke, the shared sayings tradition, and John.",
-     "Non-Christian sources: Josephus (about AD 93), Pliny (about AD 112), Tacitus (about AD 116), and a hostile reference in the Babylonian Talmud (Sanhedrin 43a).",
+     "Non-Christian sources: Josephus (about AD 93; his longer passage was added to by later Christians, but most scholars think a core is genuine, and the James passage is rarely disputed), Pliny (about AD 112), Tacitus (about AD 116), and a hostile reference in the Babylonian Talmud (Sanhedrin 43a, late and debated).",
      "Historians treat multiple independent attestation as a strong sign of authenticity."],
     "Bart Ehrman (<i>Did Jesus Exist?</i>, 2012), Robert Van Voorst (<i>Jesus Outside the New Testament</i>, 2000), Josephus (<i>Antiquities</i> 18.3.3; 20.9.1), Tacitus (<i>Annals</i> 15.44).",
     "“The Christian sources are biased, and the others are late.”",
@@ -332,7 +332,7 @@
     "Good works can't erase a moral debt",
     "Doing good tomorrow doesn't undo wrong done today. Every works-based system leaves the debt unpaid.",
     ["You already owe good behavior every day, so it can't also pay off past wrongs, the way a speeding driver can't cancel a ticket by driving legally afterward.",
-     "Islam (Qur'an 21:47), karma-based faiths, and LDS teaching (“after all we can do,” 2 Nephi 25:23) ask you to outweigh or work off your wrongs.",
+     "Islam weighs deeds on the scales (Qur'an 21:47) alongside hope in God's mercy; karma-based faiths have you work off past actions; and LDS teaching speaks of grace “after all we can do” (2 Nephi 25:23). None has a substitute who pays the debt itself.",
      "Only a substitute who pays the debt satisfies justice and gives grace (Romans 3:26; Axiom 20)."],
     "Anselm (<i>Cur Deus Homo</i>, 1098), Romans 3:20–26, Galatians 2:16, Ephesians 2:8–9.",
     "“A merciful God can just forgive whoever He likes.”",
@@ -355,14 +355,14 @@
   a(49, 7, "trinity", "Comparative",
     "Every rival handles evil worse",
     "Evil is hard for every worldview. Christianity is the only one where evil is real, judged, and personally suffered by God Himself.",
-    ["Atheism can't call anything objectively evil (Axiom 9).",
-     "Karma-based religions imply suffering is deserved from past lives, which blames victims, and pantheism makes evil part of God.",
+    ["Atheism has no clear ground for calling anything objectively evil (Axiom 9).",
+     "Strict karma implies suffering is deserved from past lives, which critics (including some inside those traditions) say blames victims, and pantheism makes evil part of God.",
      "Christianity says evil is real, opposed by God, and defeated by God suffering on the Cross and promising to end it (Revelation 21:4)."],
     "Augustine (<i>Confessions</i> VII), John Stott (<i>The Cross of Christ</i>, 1986), Alvin Plantinga (<i>God, Freedom, and Evil</i>, 1974), Revelation 21:4.",
     "“Christianity's God still allowed evil. That's worse.”",
     "He allowed freedom, then entered the suffering Himself. Compare the alternatives: no God at all (no justice), karma (you deserved it), or a God who never suffers. Which is better news for someone in pain?",
     "Tu Quoque, if they ignore their own worldview's answer to evil.",
-    "Atheism says pain means nothing. Karma says you earned it. Jesus says, “I'll carry it with you.”");
+    "Atheism says pain just happens. Karma says you earned it. Jesus says, “I'll carry it with you.”");
 
   a(50, 7, "jesus", "Coherence + historical",
     "Christianity can be falsified, and it hasn't been",

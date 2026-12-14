@@ -90,7 +90,7 @@
   ], [["Framing any criticism as persecution.", "Make clear you respect the person. You're testing claims, not attacking them."]]);
 
   w("Mormonism (LDS)", [
-    ["We believe in Jesus Christ too.", "LDS teaching makes Jesus a spirit child of heavenly parents and brother of Lucifer. The Bible's Jesus made all things and is eternal (John 1:1–3). Same name, different person."],
+    ["We believe in Jesus Christ too.", "LDS teaching makes Jesus the firstborn spirit child of heavenly parents (with Lucifer as another of their spirit children). The Bible's Jesus made all things and is eternal (John 1:1–3). Same name, different person."],
     ["The Bible was corrupted, so we need modern revelation.", "The manuscripts show careful transmission (Axiom 15), and the Book of Mormon quotes the King James Bible, including its translation choices."],
     ["Pray about it and you'll feel the burning in the bosom.", "Feelings can be mistaken. Scripture says to test claims (Acts 17:11; 1 John 4:1), and the Book of Mormon's history can be tested."]
   ], [["Polite missionaries leading with family and feelings.", "Be kind, then ask about God once being a man (King Follett Discourse) and Isaiah 43:10."]]);

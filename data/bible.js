@@ -23,7 +23,7 @@
 
   /* Key passages for debates: [reference to open, short label] */
   Q.keyPassages = [
-    ["Genesis 1", "Creation"], ["Isaiah 53", "The Suffering Servant"], ["Psalm 22", "Pierced hands and feet"], ["Micah 5", "Bethlehem"],
+    ["Genesis 1", "Creation"], ["Isaiah 53", "The Suffering Servant"], ["Psalm 22", "The cry from the cross"], ["Micah 5", "Bethlehem"],
     ["Daniel 9", "70 weeks"], ["John 1", "The Word was God"], ["John 8", "Before Abraham was, I am"], ["John 14", "I am the way"],
     ["Mark 14", "Before the Sanhedrin"], ["1 Corinthians 15", "The resurrection creed"], ["Romans 3", "All have sinned"],
     ["Ephesians 2", "By grace through faith"], ["Philippians 2", "The early hymn"], ["Colossians 1", "Creator of all things"],

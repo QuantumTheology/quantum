@@ -161,14 +161,14 @@
     bKeys.hidden = false;
     var name = tr.toUpperCase();
     var help = tr === "esv"
-      ? 'Get a free key at <a href="https://api.esv.org/" target="_blank" rel="noopener">api.esv.org</a> (free for personal use), paste it here, and the ESV loads right in this page.'
-      : 'Get a free key at <a href="https://scripture.api.bible/" target="_blank" rel="noopener">scripture.api.bible</a>. NIV access needs approval from Biblica through that service.';
+      ? 'Get a free key at <a href="https://api.esv.org/" target="_blank" rel="noopener noreferrer">api.esv.org</a> (free for personal use), paste it here, and the ESV loads right in this page.'
+      : 'Get a free key at <a href="https://scripture.api.bible/" target="_blank" rel="noopener noreferrer">scripture.api.bible</a>. NIV access needs approval from Biblica through that service.';
     bKeys.innerHTML =
       '<p class="body"><strong>' + name + ' is copyrighted</strong>, so it can\'t be bundled into this page. ' + help + '</p>' +
       '<form class="bkeyform" id="bKeyForm"><input type="password" id="bKeyIn" placeholder="' + name + ' API key" autocomplete="off" value="' + (have ? "••••••••" : "") + '" aria-label="' + name + ' API key"><button class="copy-btn" type="submit">Save key</button>' + (have ? '<button class="copy-btn" type="button" id="bKeyClear">Remove key</button>' : "") + '</form>' +
       '<p class="sheet-note">Your key stays in this browser only and is sent only to ' + (tr === "esv" ? "api.esv.org" : "scripture.api.bible") + '. ' +
       (err ? '<strong>' + esc(err) + '</strong> ' : "") +
-      '<a href="' + gatewayUrl(tr) + '" target="_blank" rel="noopener">Read this chapter in the ' + name + ' on Bible Gateway ↗</a></p>';
+      '<a href="' + gatewayUrl(tr) + '" target="_blank" rel="noopener noreferrer">Read this chapter in the ' + name + ' on Bible Gateway ↗</a></p>';
     var f = $("#bKeyForm", bKeys);
     f.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -256,7 +256,7 @@
       bTitle.textContent = S.book.n + " " + S.ch + " · " + S.tr.toUpperCase();
       var msg = failMsg(e, S.tr);
       renderKeys(S.tr, msg);
-      bText.innerHTML = '<p class="body">' + (e && e.nokey ? "Add your " + S.tr.toUpperCase() + " key above to read it here." : esc(msg)) + ' <a href="' + gatewayUrl(S.tr) + '" target="_blank" rel="noopener">Open on Bible Gateway ↗</a></p>' +
+      bText.innerHTML = '<p class="body">' + (e && e.nokey ? "Add your " + S.tr.toUpperCase() + " key above to read it here." : esc(msg)) + ' <a href="' + gatewayUrl(S.tr) + '" target="_blank" rel="noopener noreferrer">Open on Bible Gateway ↗</a></p>' +
         (TR[S.tr].free ? '<p class="sheet-note">Tip: the free reader allows about 15 loads every 30 seconds. Wait a moment and press → again.</p>' : "");
       bNote.textContent = "";
       selToolbar();

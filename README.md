@@ -19,6 +19,12 @@ Live at https://quantumtheology.github.io/quantum/
 - **Training Arena** with 10 activities, XP, streaks and badges (`js/arena.js`, `data/arena.js`)
 - **Bible reader:** KJV and WEB built in (public domain). ESV and NIV load through their official free APIs with your own key, or open on Bible Gateway (`js/bible.js`)
 
+## Page speed
+
+The page is long, so big lists load in batches: axioms 10 at a time, Q&A 20, timeline 15, glossary 30, each with "Show more" and "Show all". Search and filters always look through everything, and links to a specific card (like `#q-250`) open it directly. Jumps to far sections are instant instead of a slow smooth scroll.
+
+Extra features (Gospel of John reading plan, Islam ranking at a glance, random objection, speech practice timer) live in `js/extras.js`.
+
 ## Editing content
 
 Everything is data. Add a Q&A with one line in the right `data/qa-*.js` file:
@@ -31,7 +37,7 @@ Categories: `sci god mor bib con jes isl rel chu`.
 
 When you correct or soften a claim, add a line to `Q.fixes` in `data/worldviews.js`. It shows up in the public hardening log.
 
-After editing, bump `?v=13` to the next number in `index.html` so browsers fetch the new files.
+After editing, bump `?v=14` to the next number in `index.html` so browsers fetch the new files.
 
 ## Security
 

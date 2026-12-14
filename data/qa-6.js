@@ -7,7 +7,7 @@
   /* ---------- OTHER RELIGIONS ---------- */
   q("rel", "“All religions teach basically the same thing.”", "False Equivalence",
     "They agree on a few moral rules and disagree on the big things: who God is, what's wrong with us, and how we're saved. Those are contradictions.",
-    "Jesus says He is the only way (John 14:6). Islam says He wasn't crucified. Buddhism says there's no Creator. Hinduism says all is one. They can't all be true. And “all religions are the same” is itself a truth claim.",
+    "Jesus says He is the only way (John 14:6). Islam says He wasn't crucified. Buddhism says there's no Creator. Advaita Hinduism says all is one. They can't all be true. And “all religions are the same” is itself a truth claim.",
     "all religions same teach all paths lead to god pluralism", 8);
   q("rel", "“Many paths up the same mountain: the blind men and the elephant.”", "Self-Refutation",
     "The story only works if the narrator sees the whole elephant. The claim “nobody sees the whole truth” is a claim to see the whole truth.",
@@ -21,9 +21,9 @@
     "No one remembers a past life under controlled conditions, and a justice system where nobody remembers the crime isn't justice.",
     "Ian Stevenson's cases have been widely criticized and never independently replicated, and many are explained by cultural contamination or suggestion. Karma without memory or a judge can't teach or correct.",
     "reincarnation karma past lives children remember stevenson", 9);
-  q("rel", "“Suffering comes from desire, so get rid of desire.”", "Self-Refutation",
-    "Desiring to get rid of desire is still a desire. Christianity points your deepest longings to the only One who can satisfy them (Psalm 16:11; John 6:35).",
-    "The Buddhist path wants nirvana, which is a desire. And C.S. Lewis argued that a hunger that no earthly thing satisfies suggests we were made for something beyond this world.",
+  q("rel", "“Suffering comes from desire, so get rid of desire.”", "Incomplete Diagnosis",
+    "Buddhism targets craving, not every desire, so be fair about that. But the diagnosis still leaves your deepest longings with nothing to aim at. Christianity points your deepest longings to the only One who can satisfy them (Psalm 16:11; John 6:35).",
+    "Buddhists distinguish craving (tanha) from wholesome aspiration, so don't say “wanting nirvana is a desire, gotcha.” And C.S. Lewis argued that a hunger that no earthly thing satisfies suggests we were made for something beyond this world.",
     "buddhism desire suffering nirvana eliminate craving buddha", 12);
   q("rel", "“Buddhism needs no God: no creator, just cause and effect.”", "Argument from Ignorance",
     "That doesn't answer why there is anything, why it began, or why cause and effect obey moral rules. Karma without a judge can't be moral.",
@@ -59,11 +59,11 @@
     "firstborn colossians 1 15 created jesus arius jehovah witness", 16);
   q("rel", "“Jesus can't be the Messiah. He didn't bring world peace.”", "False Dilemma",
     "The Hebrew Scriptures describe a Messiah who suffers (Isaiah 53) and one who reigns (Isaiah 9:6–7), which is fulfilled in two comings.",
-    "Daniel 9:26 says the Messiah is “cut off” before the Temple is destroyed (AD 70), and Zechariah 12:10 says they will look on the one they pierced. The Messiah has to come before the Temple's destruction.",
+    "Daniel 9:26 says the Messiah is “cut off” before the Temple is destroyed (AD 70), and Zechariah 12:10 says they will look on the one they pierced. On this reading, the Messiah has to come before the Temple's destruction.",
     "messiah judaism world peace didn't fulfill prophecies third temple", 19);
   q("rel", "“Isaiah 53 is about Israel, not the Messiah.”", "Special Pleading",
     "The Servant suffers for “my people” (Isaiah 53:8), distinct from the Servant. And the Targum Jonathan, an ancient Jewish translation, calls the Servant the Messiah.",
-    "The “Israel” reading became common in the Middle Ages (Rashi). The earlier Targum Jonathan introduces Isaiah 52:13 with “my servant the Messiah.” The Servant is innocent (53:9), and Israel as a nation is not described that way.",
+    "The “Israel” reading is old (Origen mentions Jews holding it in the 3rd century) and became dominant through Rashi in the Middle Ages. The earlier Targum Jonathan introduces Isaiah 52:13 with “my servant the Messiah.” The Servant is innocent (53:9), and Israel as a nation is not described that way.",
     "isaiah 53 israel messiah servant rashi targum jonathan", 19);
   q("rel", "“The Torah is eternal. Jesus can't change it.”", "Equivocation",
     "Jesus didn't abolish the Torah. He fulfilled it. Jeremiah 31:31–34 itself promises a new covenant, and the Temple's end has made the sacrificial system impossible.",
@@ -105,15 +105,15 @@
     "James 2 speaks of justification before men (evidence of faith), and Abraham was credited righteous in Genesis 15 before the work in Genesis 22 (Romans 4:2–3). Works prove saving faith; they don't earn it.",
     "catholic faith works sacraments sola fide trent canon 9 justification", 20);
   q("chu", "“Jesus made Peter the first pope (Matthew 16:18).”", "Non Sequitur",
-    "The “rock” is Peter's confession (Greek <i>petra</i> vs. <i>Petros</i>), and nothing says it passes to successors. Paul rebuked Peter (Galatians 2:11), and James led the Jerusalem Council (Acts 15).",
-    "Peter was married (Matthew 8:14), called himself a fellow elder (1 Peter 5:1), and isn't greeted in Romans 16 though Paul names 27 people there. Gregory the Great (about AD 595) rejected the title “universal bishop.”",
+    "The “rock” is Peter's confession (Greek <i>petra</i> vs. <i>Petros</i>), and nothing says it passes to successors. (Catholics reply that in Aramaic both words are <i>kepha</i>. Even granting Peter is the rock, the text says nothing about Rome or successors.) Paul rebuked Peter (Galatians 2:11), and James led the Jerusalem Council (Acts 15).",
+    "Peter was married (Matthew 8:14), called himself a fellow elder (1 Peter 5:1), and isn't greeted in Romans 16 though Paul greets over two dozen people there. Gregory the Great (about AD 595) rejected the title “universal bishop.”",
     "peter pope matthew 16 rock petra petros first pope", 20);
   q("chu", "“The Pope is infallible.”", "Special Pleading",
-    "It was defined in 1870 (Vatican I). Pope Honorius I was condemned as a heretic by an ecumenical council in AD 680. That's a historical problem for infallibility.",
-    "The Third Council of Constantinople anathematized Honorius for supporting Monothelitism, and Pope Leo II confirmed it. If popes can teach error, no pope was infallible then.",
+    "It was defined in 1870 (Vatican I). Pope Honorius I was condemned as a heretic by an ecumenical council in AD 680. Catholics answer that Honorius never taught ex cathedra, but the case still shows a pope could promote heresy in his official letters.",
+    "The Third Council of Constantinople anathematized Honorius for supporting Monothelitism, and Pope Leo II confirmed it. If a pope's official teaching can be condemned as heresy, the burden is on the claim that any pope is protected from error.",
     "papal infallibility honorius vatican 1870 pope", 20);
   q("chu", "“Mary was sinless (Immaculate Conception) and assumed into heaven.”", "Argument from Silence",
-    "Defined in 1854 and 1950, with no support in Scripture or the earliest church. Mary called God her Savior (Luke 1:47) and offered a sin offering (Luke 2:22–24).",
+    "Defined in 1854 and 1950, with no clear support in Scripture or the earliest church. Mary called God her Savior (Luke 1:47) and offered a sin offering (Luke 2:22–24).",
     "“Full of grace” (Luke 1:28) uses the same root as Ephesians 1:6 for all believers. Romans 3:23 says all have sinned. Honor Mary as blessed and a model of faith (Luke 1:48), but don't build doctrines on silence.",
     "immaculate conception assumption mary sinless catholic dogma 1854", 20);
   q("chu", "“We can pray to Mary and the saints.”", "Equivocation",
@@ -121,12 +121,12 @@
     "Revelation 5:8 shows elders offering prayers, not answering them. Asking living believers to pray for us is biblical (James 5:16), but praying to the dead isn't.",
     "pray to mary saints intercession communion of saints catholic", 20);
   q("chu", "“Purgatory is a place to be purified before heaven.”", "Begging the Question",
-    "Christ's sacrifice was “once for all” (Hebrews 10:10–14), and the believer is “absent from the body, present with the Lord” (2 Corinthians 5:8). The doctrine rests on 2 Maccabees, which the Jews never accepted.",
+    "Christ's sacrifice was “once for all” (Hebrews 10:10–14), and the believer is “absent from the body, present with the Lord” (2 Corinthians 5:8). The doctrine leans heavily on 2 Maccabees 12, which the Jews never accepted as Scripture, and on a contested reading of 1 Corinthians 3:15.",
     "It was formalized at the Council of Lyons in 1274. Romans 8:1 says there's no condemnation for those in Christ, and 1 John 1:7 says the blood of Jesus cleanses us from all sin.",
     "purgatory catholic doctrine 2 maccabees cleansing temporal punishment", 20);
   q("chu", "“The Mass re-presents Christ's sacrifice, and the bread becomes His body.”", "Equivocation",
     "Hebrews 10:10–14 says Christ's sacrifice was once for all, and John 19:30 says “It is finished.” Jesus said, “the flesh is no help” (John 6:63) and spoke in metaphors (“I am the door”).",
-    "Transubstantiation was defined in AD 1215. At the Last Supper, His body was visibly present while He spoke of the bread as His body, which Protestants take as a symbol and sign. Luke 22:19 says “in remembrance of me.”",
+    "The term “transubstantiation” was made official in AD 1215. At the Last Supper, His body was visibly present while He spoke of the bread as His body, which Protestants take as a symbol and sign. Luke 22:19 says “in remembrance of me.”",
     "mass transubstantiation eucharist john 6 catholic real presence", 20);
   q("chu", "“We need Sacred Tradition, not Scripture alone.”", "Circular Reasoning",
     "Jesus condemned traditions that nullify God's word (Mark 7:8–9). The Bereans tested even an apostle against Scripture (Acts 17:11), and 2 Timothy 3:16–17 says Scripture equips for every good work.",
@@ -145,8 +145,8 @@
     "1 Peter 3:21 says baptism saves as “an appeal to God for a good conscience,” not “the removal of dirt.” Baptism follows faith in Acts. The gospel isn't “faith plus a ritual.”",
     "baptism saves baptismal regeneration infant acts 2 38 1 peter 3 21", 20);
   q("chu", "“Why did Protestants remove seven books from the Bible?”", "Loaded Question",
-    "The Jews never included them in the Hebrew canon, Jesus never quoted them as Scripture, and Jerome rejected them. Trent formally added them in 1546 in response to the Reformation.",
-    "Luke 24:44 names the Law, Prophets and Psalms. The deuterocanonical books have historical value, but they're not on par with Scripture. 2 Maccabees 12 supports prayers for the dead, which is why Trent defended them.",
+    "The Jews never included them in the Hebrew canon, Jesus never quoted them as Scripture, and Jerome didn't count them as canonical. Trent formally defined them as Scripture in 1546, during the Reformation.",
+    "Luke 24:44 names the Law, Prophets and Psalms. The deuterocanonical books have historical value, but they're not on par with Scripture. 2 Maccabees 12 is also the main text cited for prayers for the dead.",
     "deuterocanon apocrypha seven books removed protestant catholic canon", 15);
   q("chu", "“The early Church Fathers were Catholic.”", "Anachronism",
     "“Catholic” (universal) meant the whole church, as in Ignatius, and the Fathers didn't teach papal supremacy, the Immaculate Conception, or purgatory as later defined. They also disagreed with each other.",

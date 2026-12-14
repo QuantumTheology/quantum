@@ -7,7 +7,7 @@
   /* ---------- JESUS ---------- */
   q("jes", "“The disciples just hallucinated the resurrection.”", "Ad Hoc Hypothesis",
     "Hallucinations are private, but Jesus appeared to 500 at once, to a skeptic (James), and to an enemy (Paul). And hallucinations can't empty a tomb.",
-    "Group hallucinations aren't a recognized phenomenon, and the appearances happened to different people in different places and moods (1 Corinthians 15:5–8). Even if the disciples hallucinated, the body would still be in the tomb, and the authorities could have produced it.",
+    "Shared, matching hallucinations by groups aren't well documented in psychology, and the appearances happened to different people in different places and moods (1 Corinthians 15:5–8). Even if the disciples hallucinated, the body would still be in the tomb, and the authorities could have produced it.",
     "hallucination hallucinated visions dreams grief resurrection", 17);
   q("jes", "“The disciples stole the body.”", "Ad Hoc Hypothesis",
     "Then they suffered and died for what they knew was a lie. Liars make terrible martyrs. And the “stolen body” story admits the tomb was empty.",
@@ -27,15 +27,15 @@
     "legend grew over time myth resurrection creed early", 17);
   q("jes", "“Other religions have resurrection claims too (Osiris, Apollonius, Krishna).”", "False Equivalence",
     "Those stories are myths without historical roots or a date, or aren't bodily resurrections to a permanent life. None has early, multiple, hostile eyewitnesses or died for it.",
-    "Osiris is a seasonal myth with no historical person. Apollonius' story comes from Philostratus about 150 years later. Jesus' claim is a datable event in a known place, with named witnesses.",
+    "Osiris is a seasonal myth with no historical person. Apollonius' story comes from Philostratus more than a century later. Jesus' claim is a datable event in a known place, with named witnesses.",
     "other religions resurrection osiris apollonius krishna dying rising gods", 17);
   q("jes", "“Why did Jesus only appear to believers?”", "Hasty Generalization",
-    "He didn't. He appeared to James and Paul, who were skeptics and enemies, and the 500 included many unconvinced people.",
+    "He didn't. He appeared to James and Paul, who were skeptics and enemies.",
     "The earliest creed names Peter, the Twelve, 500, James, all apostles, and Paul (1 Corinthians 15:5–8). Two of them (James and Paul) weren't believers beforehand. Matthew 28:17 even says some doubted.",
     "why only believers saw jesus celsus appearances skeptics", 17);
   q("jes", "“People die for false beliefs all the time, so martyrdom doesn't prove anything.”", "False Equivalence",
     "Right: people die for what they believe is true. The apostles weren't dying for a second-hand belief. They claimed to have seen Jesus themselves.",
-    "A lie can't be a good reason to die, and if they'd made it up, they'd know. Nobody tortured for a claim about what they personally did or didn't see would stick with it if false.",
+    "A lie can't be a good reason to die, and if they'd made it up, they'd know. It's very hard to explain why people would accept suffering and death for a claim about what they personally saw if they knew it was false.",
     "martyrs die for false beliefs 9/11 hijackers martyrdom proves nothing", 18);
   q("jes", "“Jesus never said ‘I am God.’”", "Argument from Silence",
     "He said it the way a first-century Jew would: forgiving sins (Mark 2:5–7), claiming God's name (John 8:58), and accepting worship (John 20:28). His enemies picked up stones.",
@@ -78,7 +78,7 @@
     "Jesus said no one knows the day (Matthew 24:36), He said His kingdom has come in part (Luke 17:21), and He predicted Jerusalem's fall. The early church wasn't crushed by a delay.",
     "failed apocalyptic prophet schweitzer ehrman jesus kingdom", 16);
   q("jes", "“Isaiah 7:14 says ‘young woman,’ not ‘virgin.’”", "Word-Concept Fallacy",
-    "Jewish translators rendered <i>almah</i> as “parthenos” (virgin) in the Septuagint about 200 years before Jesus. And a sign needs to be miraculous.",
+    "Jewish translators rendered <i>almah</i> as “parthenos” (virgin) in the Septuagint about 200 years before Jesus.",
     "<i>Almah</i> refers to a young woman of marriageable age who was, in practice, a virgin. The Septuagint translators, who were Jews, chose “parthenos.” Matthew follows them (Matthew 1:23).",
     "isaiah 7 14 almah virgin young woman mistranslation", 19);
   q("jes", "“The virgin birth was copied from pagan myths.”", "Parallelomania",
@@ -87,7 +87,7 @@
     "virgin birth pagan myth copied hercules zeus", 16);
   q("jes", "“Jesus was just a good moral teacher.”", "False Dilemma",
     "He didn't leave that option open. A man who claims to forgive sins and judge the world is either who He said or not a good teacher (C.S. Lewis).",
-    "Lewis' point is that “good teacher” is the one option His claims rule out. He'd be a liar or a lunatic (or legend, which the early creed rules out).",
+    "Lewis' point is that “good teacher” is the one option His claims rule out. He'd be a liar or a lunatic (or legend, which the early creed makes very hard to sustain).",
     "just a good moral teacher lewis trilemma liar lunatic lord", 16);
   q("jes", "“Lewis' Trilemma is a false trilemma. What about ‘Legend’?”", "Moving the Goalposts",
     "Legend takes time. The resurrection creed in 1 Corinthians 15 comes within about 5 years, the Gospels within the lifetime of eyewitnesses. That doesn't leave time for legend.",
@@ -128,7 +128,7 @@
     "Literary beauty is subjective, and Arabic scholars have said the same about pre-Islamic poetry. A real miracle would be something like a verified prophecy or an event.",
     "quran miracle challenge produce surah literary 2 23", 15);
   q("isl", "“The Qur'an contains scientific miracles (embryology, mountains as pegs).”", "Cherry-Picking",
-    "The same book has claims that conflict with science (the sun setting in a muddy spring, Mary as Aaron's sister). Read generously, you can find “science” in anything.",
+    "The same book has claims that conflict with science (the sun setting in a muddy spring, Mary as Aaron's sister). Muslims answer that these are figures of speech, which shows how much depends on generous reading. Read generously enough, you can find “science” in anything.",
     "The embryology claims echo Galen's ancient views, and “mountains as pegs” can be read many ways. A supposed miracle has to be specific and unexpected, not vague and fitted after the fact.",
     "quran scientific miracles embryology mountains pegs science", 15);
   q("isl", "“The Bible predicts Muhammad (Deuteronomy 18:18; John 14:16).”", "Proof-Texting",
@@ -140,7 +140,7 @@
     "Qur'an 5:116 describes Jesus denying that he told people to worship him and Mary. The earliest sources don't say that. And no Christian taught that Mary was divine.",
     "jesus never claimed god quran isa worship allah 5 116", 16);
   q("isl", "“The Trinity is polytheism. Christians worship three gods.”", "Strawman",
-    "Christians have always taught one God in three persons. The Qur'an describes the Trinity as Father, Mary and Jesus (5:116), which no Christian holds.",
+    "Christians have always taught one God in three persons. The Qur'an's criticism (5:73; 5:116) seems aimed at worshiping Jesus and Mary as gods besides God, which the Trinity has never taught.",
     "The “three gods” complaint refutes a view no Christian has. The Bible says “the LORD is one” (Deuteronomy 6:4) and that the Father, Son and Spirit share one name (Matthew 28:19).",
     "trinity polytheism three gods christians worship mary quran", 14);
   q("isl", "“Jesus wasn't crucified. Someone else was made to look like him (4:157).”", "Argument from Ignorance",
