@@ -1,0 +1,316 @@
+#!/usr/bin/env node
+/* QuantumTheology · tools/build.js
+   Builds standalone, search-engine-friendly, printable pages from the data files:
+     topics/index.html            hub of everything
+     topics/axioms.html           all 50 axioms in full
+     topics/<category>.html       Q&A by category
+     q/<slug>.html                one page per Q&A
+     religions/<id>.html          one page per religion (+ religions/islam.html)
+     topics/timeline.html, topics/glossary.html, topics/admitted.html, topics/atheism.html
+     sources.html                 bibliography
+   Also writes sitemap.xml and sw.js (offline mode).
+   Run from the repo root:  node tools/build.js
+   The interactive site (index.html) doesn't depend on any of this. */
+"use strict";
+const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto");
+const ROOT = path.resolve(__dirname, "..");
+const BASE = "https://quantumtheology.github.io/quantum/";
+const TODAY = new Date().toISOString().slice(0, 10);
+
+/* ---------- load data the same way the browser does ---------- */
+const ctx = { window: {}, document: undefined, console };
+ctx.window.QT = {};
+vm.createContext(ctx);
+const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const dataFiles = [...indexHtml.matchAll(/<script src="((?:data|js)\/[^"?]+)\?v=\d+"><\/script>/g)].map(m => m[1])
+  .filter(f => (f.startsWith("data/") && f !== "data/pages.js") || f === "js/core.js");
+if (fs.existsSync(path.join(ROOT, "data/sources.js"))) dataFiles.push("data/sources.js"); // bibliography: pages only
+for (const f of dataFiles) {
+  try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f }); }
+  catch (e) { /* core.js touches the DOM; data files don't */ if (f.startsWith("data/")) throw e; }
+}
+const Q = ctx.window.QT;
+// glossary lives inside app.js
+const appSrc = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+const gStart = appSrc.indexOf("var GLOSSARY = ["), gEnd = appSrc.indexOf("];", gStart) + 2;
+const gctx = {}; vm.runInNewContext(appSrc.slice(gStart, gEnd).replace("var GLOSSARY", "GLOSSARY"), gctx);
+const GLOSS = gctx.GLOSSARY.concat(Q.glossExtra || []).map(g => ({ term: g[0], aliases: g[1], group: g[2], def: g[3] }));
+const QA_CATS = [["sci", "Science"], ["god", "God & Logic"], ["mor", "Morality & Evil"], ["bib", "Bible & History"],
+  ["con", "Bible Contradictions"], ["jes", "Jesus & Resurrection"], ["isl", "Islam"], ["rel", "Other Religions"], ["chu", "Catholic & Church"], ["hard", "Hard Questions"]];
+const CAT = Object.fromEntries(QA_CATS);
+const CAT_SLUG = { sci: "science", god: "god-and-logic", mor: "morality-and-evil", bib: "bible-and-history", con: "bible-contradictions",
+  jes: "jesus-and-resurrection", isl: "islam-questions", rel: "other-religions", chu: "catholic-and-church", hard: "hard-questions" };
+const STR = { strong: "Lead with this", medium: "Good support", contested: "Handle with care" };
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const plain = s => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+// keep only harmless inline tags from the data
+const rich = s => String(s).replace(/<(?!\/?(i|em|strong|b|sup|sub|br)\b)[^>]*>/g, "");
+const clip = (s, n) => { s = plain(s); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…"; };
+function slugify(s, max = 70) {
+  let t = plain(s).toLowerCase().replace(/[‘’'“”"]/g, "").replace(/&/g, " and ").normalize("NFKD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  if (t.length > max) t = t.slice(0, max).replace(/-[^-]*$/, "");
+  return t || "page";
+}
+const written = [];
+function out(rel, html) {
+  const p = path.join(ROOT, rel);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, html);
+  written.push(rel);
+}
+// very small Bible-reference linker for static pages
+const BOOKS = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms?","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
+const REF_RX = new RegExp("\\b(" + BOOKS.join("|") + ")\\s(\\d{1,3}(?::\\d{1,3}(?:[–-]\\d{1,3})?)?)", "g");
+const linkRefs = html => html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => tag ? tag : text.replace(REF_RX, (r) =>
+  '<a href="https://www.biblegateway.com/passage/?search=' + encodeURIComponent(r) + '&amp;version=ESV" rel="noopener noreferrer" target="_blank">' + r + "</a>"));
+const body = s => linkRefs(rich(s));
+
+function page({ rel, title, desc, h1, kicker, content, crumbs = [], jsonld }) {
+  const depth = rel.split("/").length - 1, up = "../".repeat(depth);
+  const url = BASE + rel.replace(/index\.html$/, "");
+  const crumbHtml = crumbs.length ? '<nav class="crumbs" aria-label="Breadcrumb"><a href="' + up + 'topics/">All topics</a>' +
+    crumbs.map(c => ' <span>›</span> ' + (c.href ? '<a href="' + up + c.href + '">' + esc(c.name) + "</a>" : esc(c.name))).join("") + "</nav>" : "";
+  const ld = jsonld ? '<script type="application/ld+json">' + JSON.stringify(jsonld).replace(/</g, "\\u003c") + "</script>\n" : "";
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)} · QuantumTheology</title>
+<meta name="description" content="${esc(clip(desc, 158))}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QuantumTheology">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(clip(desc, 200))}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${BASE}img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06070f">
+<link rel="icon" href="${up}img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${up}img/apple-touch-icon.png">
+<link rel="stylesheet" href="${up}fonts/fonts.css">
+<link rel="stylesheet" href="${up}pages.css">
+${ld}</head>
+<body>
+<header class="pg-head">
+  <a class="pg-logo" href="${up}">QUANTUM<span>THEOLOGY</span></a>
+  <nav class="pg-nav"><a href="${up}topics/">Topics</a><a href="${up}#debate">Q&amp;A</a><a href="${up}sources.html">Sources</a><a class="pg-cta" href="${up}">Open the archive</a></nav>
+</header>
+<main class="pg">
+  ${crumbHtml}
+  ${kicker ? '<p class="pg-kicker">' + esc(kicker) + "</p>" : ""}
+  <h1>${h1 || esc(title)}</h1>
+  ${content}
+  <div class="pg-tools"><button type="button" class="pg-btn" data-print>🖨 Print or save as PDF</button><a class="pg-btn" href="${up}">← Back to the interactive archive</a></div>
+</main>
+<footer class="pg-foot">
+  <p>QuantumTheology · S-GUOT 2.0 · Every claim is sourced and stress-tested. <a href="${up}sources.html">See all sources</a>. Found a mistake? <a href="https://github.com/QuantumTheology/quantum/issues/new?title=${encodeURIComponent("Correction: " + clip(title, 70))}&amp;body=${encodeURIComponent("Page: " + url + "\n\nWhat's wrong (quote the sentence):\n\n\nWhat it should say, with a source:\n")}" target="_blank" rel="noopener noreferrer">Report it</a>.</p>
+</footer>
+<script src="${up}js/page.js"></script>
+</body>
+</html>
+`;
+}
+const list = items => '<ul class="pg-list">' + items.join("") + "</ul>";
+
+/* ---------- Q&A: one page each ---------- */
+const used = new Set();
+const qa = Q.qa.map((x, i) => {
+  let s = slugify(x.q), k = s, n = 2;
+  while (used.has(k)) k = s + "-" + n++;
+  used.add(k);
+  return Object.assign({}, x, { i, n: i + 1, slug: k });
+});
+const axByN = Object.fromEntries((Q.axioms || []).map(a => [a.n, a]));
+for (const x of qa) {
+  const same = qa.filter(y => y.c === x.c), pos = same.indexOf(x);
+  const prev = same[pos - 1], next = same[pos + 1];
+  const hard = x.c === "hard";
+  const ax = x.x && axByN[x.x];
+  const content = `
+  <p class="pg-lede">${body(x.a)}</p>
+  <section class="pg-card">
+    <p class="pg-label">${hard ? "Topic" : "The fallacy"}</p><p>${body(x.f)}</p>
+  </section>
+  <section class="pg-card">
+    <p class="pg-label">${hard ? "Going deeper" : "Full rebuttal"}</p><p>${body(x.b)}</p>
+  </section>
+  ${ax ? `<section class="pg-card pg-ax"><p class="pg-label">Related axiom</p><p><a href="../topics/axioms.html#axiom-${ax.n}">Axiom ${ax.n}: ${esc(plain(ax.title))}</a>. ${esc(plain(ax.claim))}</p></section>` : ""}
+  <nav class="pg-pn">${prev ? `<a href="${prev.slug}.html">← ${esc(clip(prev.q, 70))}</a>` : "<span></span>"}${next ? `<a href="${next.slug}.html">${esc(clip(next.q, 70))} →</a>` : ""}</nav>
+  <p class="pg-open"><a href="../#q-${x.n}">Open question ${x.n} in the interactive archive</a> to copy it, save it to your kit, or practice it in the Debate Arena.</p>`;
+  out("q/" + x.slug + ".html", page({
+    rel: "q/" + x.slug + ".html", title: plain(x.q).replace(/^“|”$/g, ""), desc: plain(x.a),
+    kicker: (hard ? "Hard question" : "Objection") + " · " + CAT[x.c], h1: rich(x.q), content,
+    crumbs: [{ name: CAT[x.c], href: "topics/" + CAT_SLUG[x.c] + ".html" }, { name: "Question " + x.n }],
+    jsonld: { "@context": "https://schema.org", "@type": "Article", headline: clip(x.q, 110), description: clip(x.a, 200),
+      author: { "@type": "Organization", name: "QuantumTheology" }, mainEntityOfPage: BASE + "q/" + x.slug + ".html", dateModified: TODAY }
+  }));
+}
+// category pages
+for (const [c, name] of QA_CATS) {
+  const items = qa.filter(x => x.c === c);
+  if (!items.length) continue;
+  const rel = "topics/" + CAT_SLUG[c] + ".html";
+  out(rel, page({
+    rel, title: name + ": " + items.length + " questions answered", desc: `${items.length} ${c === "hard" ? "honest questions about faith" : "common objections"} on ${name.toLowerCase()}, each with a quick answer and a full breakdown.`,
+    kicker: "Debate Q&A", h1: esc(name), crumbs: [{ name }],
+    content: `<p class="pg-lede">${items.length} ${c === "hard" ? "honest questions from doubters and believers" : "objections you'll hear"}, each with ${c === "hard" ? "an answer" : "the fallacy behind it, a quick answer"} and a full breakdown.</p>` +
+      list(items.map(x => `<li><a href="../q/${x.slug}.html"><strong>${rich(x.q)}</strong><span>${esc(clip(x.a, 170))}</span></a></li>`))
+  }));
+}
+
+/* ---------- axioms ---------- */
+{
+  const ax = (Q.axioms || []).slice().sort((a, b) => a.n - b.n);
+  out("topics/axioms.html", page({
+    rel: "topics/axioms.html", title: "The 50 axioms of S-GUOT", desc: "Fifty arguments for the Christian worldview, each with its premises, receipts, the best objection, an answer and the cost of escape.",
+    kicker: "The case", h1: "The 50 Axioms", crumbs: [{ name: "Axioms" }],
+    content: `<p class="pg-lede">Each axiom states a claim at its real strength, with premises, sources, the strongest objection and an answer.</p>
+      <nav class="pg-toc">${ax.map(a => `<a href="#axiom-${a.n}">${a.n}. ${esc(plain(a.title))}</a>`).join("")}</nav>` +
+      ax.map(a => `<section class="pg-card" id="axiom-${a.n}">
+        <p class="pg-label">Axiom ${a.n} · ${esc(plain(a.st))}</p><h2>${rich(a.title)}</h2>
+        <p><strong>${body(a.claim)}</strong></p>
+        <ol>${a.prem.map(p => "<li>" + body(p) + "</li>").join("")}</ol>
+        <p class="pg-small"><strong>Receipts:</strong> ${body(a.receipts)}</p>
+        <p><strong>Best objection:</strong> ${body(a.obj)}</p>
+        <p><strong>Answer:</strong> ${body(a.ans)}</p>
+        <p class="pg-small"><strong>Cost of escape:</strong> ${body(a.cost)}</p>
+      </section>`).join("")
+  }));
+}
+
+/* ---------- religions + Islam ---------- */
+const relPages = [];
+for (const r of Q.religions || []) {
+  const pts = r.points.map((p, i) => ({ st: p[0], title: p[1], text: p[2], reply: p[3], n: i + 1 }))
+    .sort((a, b) => ({ strong: 0, medium: 1, contested: 2 }[a.st] - { strong: 0, medium: 1, contested: 2 }[b.st]) || a.n - b.n);
+  const rel = "religions/" + r.id + ".html";
+  relPages.push({ rel, name: r.name, n: pts.length });
+  out(rel, page({
+    rel, title: "The case against " + r.name + ": " + pts.length + " points", desc: `${pts.length} ranked, sourced points on ${r.name}, with what they believe, common ground, and their best reply and your answer.`,
+    kicker: "Every major religion, tested", h1: esc(r.name), crumbs: [{ name: "Religions", href: "topics/#religions" }, { name: r.name }],
+    content: `<section class="pg-card"><p class="pg-label">What they believe</p><p>${body(r.believe)}</p></section>
+      <section class="pg-card pg-green"><p class="pg-label">Common ground</p><p>${body(r.common)}</p></section>` +
+      pts.map((p, i) => `<section class="pg-card" id="point-${i + 1}"><p class="pg-label">Point ${i + 1} · <span class="pg-str pg-${p.st}">${STR[p.st]}</span></p>
+        <h2>${rich(p.title)}</h2><p>${body(p.text)}</p><p class="pg-reply"><strong>Their reply and yours:</strong> ${body(p.reply)}</p></section>`).join("") +
+      `<p class="pg-open"><a href="../#rel-${r.id}">Open ${esc(r.short)} in the interactive archive</a>.</p>`
+  }));
+}
+if (Q.islam) {
+  const pts = Q.islam.slice().sort((a, b) => ({ strong: 0, medium: 1, contested: 2 }[a.st] - { strong: 0, medium: 1, contested: 2 }[b.st]) || a.n - b.n);
+  relPages.unshift({ rel: "religions/islam.html", name: "Islam", n: pts.length });
+  out("religions/islam.html", page({
+    rel: "religions/islam.html", title: "The case against Islam: 8 points, ranked", desc: "Eight ranked, sourced points on Islam, from the Islamic Dilemma to the crucifixion, with their replies and your answers.",
+    kicker: "Every major religion, tested", h1: "The Case Against Islam", crumbs: [{ name: "Religions", href: "topics/#religions" }, { name: "Islam" }],
+    content: pts.map(p => `<section class="pg-card" id="point-${p.n}"><p class="pg-label">Point ${p.n} · <span class="pg-str pg-${p.st}">${STR[p.st]}</span></p>
+      <h2>${rich(p.title)}</h2><p>${body(p.text)}</p><p class="pg-reply"><strong>Their reply and yours:</strong> ${body(p.reply)}</p>` +
+      ((Q.islamBack && Q.islamBack[p.n]) ? '<ul class="pg-back">' + Q.islamBack[p.n].map(b => `<li><strong>They'll say:</strong> ${body(b[0])}<br><strong>You say:</strong> ${body(b[1])}</li>`).join("") + "</ul>" : "") +
+      "</section>").join("") + `<p class="pg-open"><a href="../#islam">Open the Islam section in the interactive archive</a>.</p>`
+  }));
+}
+
+/* ---------- admitted ---------- */
+if (Q.concessions) out("topics/admitted.html", page({
+  rel: "topics/admitted.html", title: "Admitted by the other side", desc: "What atheist and skeptical scholars have conceded about the universe, design, morality and Jesus, in their own words, with sources.",
+  kicker: "Receipts", h1: "Admitted by the Other Side", crumbs: [{ name: "Admitted" }],
+  content: '<p class="pg-lede">Statements from atheists, agnostics and skeptical scholars. Quotes are marked as quotes; paraphrases as paraphrases.</p>' +
+    Q.concessions.map(c => `<section class="pg-card"><p class="pg-label">${esc(c.who)} · ${esc(c.role)}</p>
+      <p class="pg-quote">${c.q ? "“" + rich(c.text) + "”" : rich(c.text) + " <em>(paraphrase)</em>"}</p>
+      <p class="pg-small">Source: ${esc(plain(c.src))}${c.ax ? ` · <a href="axioms.html#axiom-${c.ax}">Axiom ${c.ax}</a>` : ""}</p><p>${body(c.use)}</p></section>`).join("")
+}));
+
+/* ---------- timeline ---------- */
+if (Q.timeline) {
+  const rows = Q.timeline.slice().sort((a, b) => a[0] - b[0]);
+  out("topics/timeline.html", page({
+    rel: "topics/timeline.html", title: "4,000 years, carefully dated: the receipts timeline", desc: "A sourced timeline from Abraham to modern science, with a certainty label on every date.",
+    kicker: "Receipts", h1: "4,000 Years, Carefully Dated", crumbs: [{ name: "Timeline" }],
+    content: '<p class="pg-lede">Every entry has a date, a certainty label and a source. Where scholars disagree, it says so.</p><ol class="pg-tl">' +
+      rows.map(r => `<li><p class="pg-label">${esc(plain(r[1]))} · ${esc(plain(Q.tlCert[r[3]] || r[3]))} · ${esc(plain(Q.tlKinds[r[2]] || r[2]))}</p><h3>${rich(r[4])}</h3><p>${body(r[5])}</p><p class="pg-small">Source: ${body(r[6])}</p></li>`).join("") + "</ol>"
+  }));
+}
+
+/* ---------- glossary ---------- */
+out("topics/glossary.html", page({
+  rel: "topics/glossary.html", title: "Glossary: " + GLOSS.length + " terms in apologetics", desc: "Plain-English definitions of " + GLOSS.length + " terms in philosophy, science, theology and logic, defined neutrally.",
+  kicker: "Reference", h1: "Glossary", crumbs: [{ name: "Glossary" }],
+  content: '<p class="pg-lede">Every term is defined neutrally. Arguments go in the axioms, not in the definitions.</p><dl class="pg-gloss">' +
+    GLOSS.slice().sort((a, b) => a.term.localeCompare(b.term)).map(g => `<dt id="${slugify(g.term, 50)}">${esc(g.term)}</dt><dd>${body(g.def)}</dd>`).join("") + "</dl>"
+}));
+
+/* ---------- atheism (static section from index.html) ---------- */
+{
+  const m = indexHtml.match(/<section id="atheism">([\s\S]*?)<\/section>/);
+  if (m) {
+    let h = m[1].replace(/\sdata-link/g, "").replace(/<div class="section-heading">[\s\S]*?<\/div>/, "")
+      .replace(/href="#q-(\d+)"/g, (s, n) => 'href="../q/' + (qa[n - 1] ? qa[n - 1].slug : "") + '.html"')
+      .replace(/class="card[^"]*"/g, 'class="pg-card"').replace(/class="grid[^"]*"/g, 'class="pg-grid"')
+      .replace(/<span class="str str-(\w+)">/g, '<span class="pg-str pg-$1">');
+    h = h.replace(/\(Axioms? ([\d, –-]+)\)/g, (s, n) => '(<a href="axioms.html#axiom-' + parseInt(n, 10) + '">' + s.slice(1, -1) + "</a>)");
+    out("topics/atheism.html", page({
+      rel: "topics/atheism.html", title: "Why atheism fails: six debts naturalism can't pay", desc: "Six things every worldview must explain, each with its real strength, the best atheist reply, and why that reply falls short.",
+      kicker: "Part 5 · Formal thesis", h1: "Why Atheism Fails", crumbs: [{ name: "Atheism" }], content: linkRefs(h)
+    }));
+  }
+}
+
+/* ---------- sources ---------- */
+if (Q.sources) out("sources.html", page({
+  rel: "sources.html", title: "Sources and bibliography", desc: "Every major book, paper, council and primary source the QuantumTheology archive relies on, grouped by topic.",
+  kicker: "Receipts", h1: "Sources", crumbs: [{ name: "Sources" }],
+  content: '<p class="pg-lede">The books, papers and primary sources behind the archive. Check them. That\'s the point.</p>' +
+    Q.sources.map(g => `<section class="pg-card"><h2>${esc(g.group)}</h2><ul class="pg-src">` + g.items.map(s =>
+      `<li><strong>${esc(s[0])}</strong>, ${s[4] ? `<a href="${esc(s[4])}" target="_blank" rel="noopener noreferrer"><cite>${esc(s[1])}</cite></a>` : `<cite>${esc(s[1])}</cite>`}${s[2] ? ". " + esc(s[2]) : ""}.<span>${esc(s[3])}</span></li>`).join("") + "</ul></section>").join("")
+}));
+
+/* ---------- hub ---------- */
+{
+  const qaLinks = QA_CATS.map(([c, n]) => { const k = qa.filter(x => x.c === c).length; return k ? `<li><a href="${CAT_SLUG[c]}.html"><strong>${esc(n)}</strong><span>${k} questions</span></a></li>` : ""; });
+  out("topics/index.html", page({
+    rel: "topics/index.html", title: "All topics", desc: "Every part of the QuantumTheology archive as a readable, printable page: axioms, atheism, religions, Q&A, timeline, glossary and sources.",
+    kicker: "QuantumTheology", h1: "All Topics", crumbs: [],
+    content: `<p class="pg-lede">Every part of the archive as a page you can read, share or print as a handout. For search, quizzes and the Debate Arena, <a href="../">open the interactive archive</a>.</p>
+      <h2>The case</h2>` + list([
+        `<li><a href="axioms.html"><strong>The 50 Axioms</strong><span>The full argument, step by step</span></a></li>`,
+        `<li><a href="atheism.html"><strong>Why Atheism Fails</strong><span>Six debts naturalism can't pay</span></a></li>`,
+        `<li><a href="admitted.html"><strong>Admitted by the Other Side</strong><span>${(Q.concessions || []).length} concessions from skeptics</span></a></li>`,
+        `<li><a href="timeline.html"><strong>Timeline</strong><span>4,000 years, carefully dated</span></a></li>`]) +
+      `<h2 id="religions">Every major religion, tested</h2>` + list(relPages.map(r => `<li><a href="../${r.rel}"><strong>${esc(r.name)}</strong><span>${r.n} ranked points</span></a></li>`)) +
+      `<h2>Debate Q&amp;A</h2>` + list(qaLinks) +
+      `<h2>Reference</h2>` + list([`<li><a href="glossary.html"><strong>Glossary</strong><span>${GLOSS.length} terms</span></a></li>`, `<li><a href="../sources.html"><strong>Sources</strong><span>The bibliography</span></a></li>`])
+  }));
+}
+
+/* ---------- slug map for the interactive app (links from cards to their pages) ---------- */
+out("data/pages.js", "/* Generated by tools/build.js: Q&A number -> standalone page slug. */\n(function () { var Q = window.QT = window.QT || {}; Q.qaSlugs = " +
+  JSON.stringify(qa.map(x => x.slug)) + "; })();\n");
+
+/* ---------- sitemap ---------- */
+{
+  const urls = ["", ...written.filter(f => f.endsWith(".html")).map(f => f.replace(/index\.html$/, ""))];
+  out("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.map(u => `  <url><loc>${BASE}${u}</loc><lastmod>${TODAY}</lastmod>${u === "" ? "<priority>1.0</priority>" : ""}</url>`).join("\n") + "\n</urlset>\n");
+}
+
+/* ---------- service worker (offline mode) ---------- */
+{
+  const assets = new Set(["./", "index.html", "pages.css", "manifest.webmanifest", "404.html"]);
+  for (const m of indexHtml.matchAll(/(?:src|href)="((?!https?:|#|data:)[^"]+\.(?:js|css|svg|png|jpg|woff2|webmanifest)(?:\?v=\d+)?)"/g)) assets.add(m[1]);
+  for (const f of fs.readdirSync(path.join(ROOT, "fonts"))) if (f.endsWith(".woff2")) assets.add("fonts/" + f);
+  assets.add("topics/"); assets.add("sources.html"); assets.add("js/page.js");
+  const list = [...assets];
+  const hash = crypto.createHash("sha1");
+  for (const a of list) { const f = path.join(ROOT, a.split("?")[0]); if (fs.existsSync(f) && fs.statSync(f).isFile()) hash.update(fs.readFileSync(f)); }
+  const version = hash.digest("hex").slice(0, 10);
+  const sw = fs.readFileSync(path.join(ROOT, "tools/sw.template.js"), "utf8")
+    .replace("__VERSION__", version).replace("__ASSETS__", JSON.stringify(list, null, 2));
+  out("sw.js", sw);
+}
+
+console.log(`Built ${written.length} files (${qa.length} Q&A pages, ${relPages.length} religion pages).`);

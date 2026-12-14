@@ -281,14 +281,14 @@
       var c = panel('<span class="label">Live Panel Simulator</span><h3>Five objections. Twenty seconds each.</h3><p class="body">Answer out loud in one or two sentences, like you would on a TikTok panel. Then reveal the quick answer and grade yourself honestly.</p>' +
         '<div class="chips" id="lpCats"></div><div class="fc-controls"><button class="fc-btn" id="lpFast" type="button" aria-pressed="false">Speed mode: 12 seconds</button><button class="fc-btn fc-flip" id="lpGo" type="button">Start</button></div>');
       box.appendChild(c);
-      $("#lpCats", c).innerHTML = Q.qaCats.map(function (k, i) { return '<button class="chip" type="button" data-cat="' + k[0] + '" aria-pressed="' + (i === 0) + '">' + k[1] + "</button>"; }).join("");
+      $("#lpCats", c).innerHTML = Q.qaCats.filter(function (k) { return k[0] !== "hard"; }).map(function (k, i) { return '<button class="chip" type="button" data-cat="' + k[0] + '" aria-pressed="' + (i === 0) + '">' + k[1] + "</button>"; }).join("");
       $("#lpCats", c).addEventListener("click", function (e) {
         var b = e.target.closest("[data-cat]"); if (!b) return; cat = b.getAttribute("data-cat");
         Array.prototype.forEach.call($("#lpCats", c).children, function (n) { n.setAttribute("aria-pressed", String(n === b)); });
       });
       $("#lpFast", c).addEventListener("click", function () { secs = secs === 20 ? 12 : 20; this.textContent = secs === 12 ? "Speed mode: ON (12 seconds)" : "Speed mode: 12 seconds"; });
       $("#lpGo", c).addEventListener("click", function () {
-        var pool = Q.qa.filter(function (x) { return cat === "all" || x.c === cat; });
+        var pool = Q.qa.filter(function (x) { return x.c !== "hard" && (cat === "all" || x.c === cat); });
         run(pick(pool, 5));
       });
     }

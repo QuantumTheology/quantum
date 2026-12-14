@@ -314,7 +314,7 @@
 
   /* ---------- Q&A ---------- */
   Q.qaCats = [["all", "All"], ["sci", "Science"], ["god", "God & Logic"], ["mor", "Morality & Evil"], ["bib", "Bible & History"],
-    ["con", "Bible Contradictions"], ["jes", "Jesus & Resurrection"], ["isl", "Islam"], ["rel", "Other Religions"], ["chu", "Catholic & Church"]];
+    ["con", "Bible Contradictions"], ["jes", "Jesus & Resurrection"], ["isl", "Islam"], ["rel", "Other Religions"], ["chu", "Catholic & Church"], ["hard", "Hard Questions"]];
   var catName = {};
   Q.qaCats.forEach(function (c) { catName[c[0]] = c[1]; });
   Q.catName = catName;
@@ -336,10 +336,10 @@
       c.innerHTML =
         '<div class="card-top"><span class="label">Question ' + pad(i + 1, 3) + ' · ' + catName[x.c] + '</span></div>' +
         '<h3>' + x.q + '</h3>' +
-        '<div class="fallacy" data-link><strong>Fallacy:</strong> ' + x.f + '</div>' +
+        '<div class="fallacy" data-link><strong>' + (x.c === "hard" ? "Topic:" : "Fallacy:") + '</strong> ' + x.f + '</div>' +
         '<div class="evidence quick" data-link><strong>Quick answer:</strong> ' + x.a + '</div>' +
         '<details class="more"><summary>Full breakdown</summary>' +
-        '<div class="evidence full" data-link><strong>Rebuttal:</strong> ' + x.b + (x.x ? ' (Axiom ' + x.x + ')' : '') + '</div></details>';
+        '<div class="evidence full" data-link><strong>' + (x.c === "hard" ? "Going deeper:" : "Rebuttal:") + '</strong> ' + x.b + (x.x ? ' (Axiom ' + x.x + ')' : '') + '</div></details>';
       m.appendChild(c);
     });
   }

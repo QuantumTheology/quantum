@@ -415,6 +415,8 @@
     var close = $(".icon-btn", sheet);
     if (close) close.focus({ preventScroll: true });
   }
+  Q.openSheet = function (o) { openSheet(o); };
+  Q.copyText = function (t) { return copyToClipboard(t); };
   function closeSheet() {
     if (sheet.hidden) return;
     sheet.hidden = true;
@@ -1966,7 +1968,7 @@
     function fallacyPool() {
       if (Q.fallacyPool && Q.fallacyPool.length) return Q.fallacyPool;
       var seen = {}, out = [];
-      Q.qa.forEach(function (x) { var f = strip(x.f); if (!seen[f]) { seen[f] = 1; out.push(f); } });
+      Q.qa.forEach(function (x) { if (x.c === "hard") return; var f = strip(x.f); if (!seen[f]) { seen[f] = 1; out.push(f); } });
       return out;
     }
     function defOf(name) {
@@ -1984,7 +1986,7 @@
       var x = Q.qa[i], ans = strip(x.a);
       var idx = Q.qa.map(function (_, j) { return j; });
       var near = shuffle(idx.filter(function (j) { return j !== i && Q.qa[j].c === x.c && strip(Q.qa[j].a) !== ans; }));
-      if (near.length < 2) near = near.concat(shuffle(idx.filter(function (j) { return j !== i && near.indexOf(j) === -1; })));
+      if (near.length < 2) near = near.concat(shuffle(idx.filter(function (j) { return j !== i && Q.qa[j].c !== "hard" && near.indexOf(j) === -1; })));
       var w = WEAK[Math.floor(Math.random() * WEAK.length)];
       var list = [{ t: ans, ok: true }].concat(near.slice(0, 2).map(function (j) {
         return { t: strip(Q.qa[j].a), ok: false, why: "A real answer, but to a different objection: " + strip(Q.qa[j].q) };
@@ -2002,7 +2004,7 @@
     /* ----- transitions ----- */
     function go(phase) { stopTimer(); paused = false; S.phase = phase; render(); }
     function startDefend() {
-      var pool = Q.qa.map(function (_, i) { return i; }).filter(function (i) { return S.cat === "all" || Q.qa[i].c === S.cat; });
+      var pool = Q.qa.map(function (_, i) { return i; }).filter(function (i) { return Q.qa[i].c !== "hard" && (S.cat === "all" || Q.qa[i].c === S.cat); });
       S.mode = "defend"; S.deck = shuffle(pool).slice(0, ROUND); S.n = 0; S.score = 0; S.streak = 0; S.best = 0;
       S.hearts = HEARTS; S.rOk = 0; S.fOk = 0; S.hist = []; S.rankI = 0; S.newBest = false;
       nextQ();
@@ -2117,7 +2119,7 @@
         "</div>" + (best ? '<p class="da-best">Your best: <strong>' + fmt(best.score) + "</strong> points · " + esc(best.rank) + " · best streak " + best.streak + "</p>" : "") + "</div>";
     }
     function vSetup() {
-      var cats = (Q.qaCats || [["all", "All"]]).map(function (c) {
+      var cats = (Q.qaCats || [["all", "All"]]).filter(function (c) { return c[0] !== "hard"; }).map(function (c) {
         return '<button type="button" class="chip" data-act="cat" data-v="' + c[0] + '" aria-pressed="' + (S.cat === c[0]) + '">' + c[1] + "</button>";
       }).join("");
       return '<div class="card da-panel bloomed"><span class="label">Defend the Faith</span><h3>Pick your battlefield</h3><div class="chips da-cats">' + cats + "</div>" +

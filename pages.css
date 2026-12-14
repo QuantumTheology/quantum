@@ -1,0 +1,108 @@
+/* QuantumTheology · pages.css
+   Styles for the standalone topic pages (topics/, q/, religions/, sources.html).
+   Designed to read well on phones and to print cleanly as handouts. */
+:root{
+  --bg:#06070f;--text:#f5f6ff;--body:#d6d9ec;--muted:#a6abc2;--line:rgba(255,255,255,.09);
+  --violet:#a78bfa;--blue:#60a5fa;--cyan:#67e8f9;--green:#6ee7b7;--amber:#fbbf77;--rose:#fb7185;
+  --card:linear-gradient(145deg,rgba(24,27,48,.9),rgba(11,13,25,.93));
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--body);font:400 17px/1.7 'DM Sans',system-ui,sans-serif;
+  background:radial-gradient(900px 600px at 10% -10%,rgba(124,92,240,.28),transparent 60%),
+             radial-gradient(800px 600px at 100% 30%,rgba(56,189,248,.14),transparent 60%),var(--bg);background-attachment:fixed}
+a{color:var(--cyan);text-underline-offset:3px}
+a:hover{color:#fff}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;color:var(--text);line-height:1.2;letter-spacing:-.01em}
+h1{font-size:clamp(30px,5vw,46px);margin:.2em 0 .5em}
+h2{font-size:23px;margin:.2em 0 .5em}
+h3{font-size:19px;margin:.2em 0 .4em}
+strong{color:var(--text)}
+::selection{background:rgba(167,139,250,.35);color:#fff}
+
+.pg-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:14px max(20px,calc(50% - 470px));background:rgba(6,7,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.pg-logo{font:700 19px 'Space Grotesk',sans-serif;color:#fff;text-decoration:none;letter-spacing:.02em}
+.pg-logo span{background:linear-gradient(90deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg-nav{display:flex;gap:6px;flex-wrap:wrap}
+.pg-nav a{padding:8px 12px;border-radius:10px;color:var(--body);text-decoration:none;font-size:14px;font-weight:600}
+.pg-nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.pg-nav .pg-cta{background:linear-gradient(100deg,#7c5cf0,#3b82f6);color:#fff}
+
+.pg{max-width:900px;margin:0 auto;padding:28px 20px 40px}
+.crumbs{font-size:13.5px;color:var(--muted)}
+.crumbs a{color:var(--muted)}
+.crumbs span{margin:0 4px;opacity:.6}
+.pg-kicker{display:inline-block;margin:18px 0 0;padding:5px 12px;border:1px solid rgba(167,139,250,.4);border-radius:30px;
+  font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#c4b5fd}
+.pg-lede{font-size:19px;color:var(--text);line-height:1.65}
+.pg-card{margin:16px 0;padding:20px 22px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+.pg-card p:last-child{margin-bottom:0}
+.pg-green{border-color:rgba(110,231,183,.3)}
+.pg-ax{border-color:rgba(167,139,250,.35)}
+.pg-label{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.pg-small{font-size:14.5px;color:var(--muted)}
+.pg-reply{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.14);font-size:15.5px}
+.pg-quote{font-size:19px;color:var(--text);font-style:italic}
+.pg-str{padding:3px 9px;border-radius:20px;border:1px solid}
+.pg-strong{color:var(--green);border-color:rgba(110,231,183,.5)}
+.pg-medium{color:var(--cyan);border-color:rgba(103,232,249,.5)}
+.pg-contested{color:var(--amber);border-color:rgba(251,191,119,.5)}
+.pg-back{margin:12px 0 0;padding-left:20px;font-size:15px}
+.pg-back li{margin:8px 0}
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.pg-card .card-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.pg-card .label{font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.pg-card .objection,.pg-card .evidence{font-size:15.5px}
+.pg-card .big{font-size:18px;color:var(--text)}
+
+.pg-list{list-style:none;padding:0;margin:12px 0 28px;display:grid;gap:8px}
+.pg-list a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-decoration:none;color:var(--body)}
+.pg-list a:hover{border-color:rgba(167,139,250,.5);background:rgba(167,139,250,.07)}
+.pg-list strong{font-size:16.5px}
+.pg-list span{font-size:14.5px;color:var(--muted)}
+.pg-toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 20px}
+.pg-toc a{padding:5px 10px;border-radius:9px;border:1px solid var(--line);font-size:13px;color:var(--body);text-decoration:none}
+.pg-toc a:hover{border-color:var(--violet);color:#fff}
+.pg-tl{list-style:none;padding:0;margin:0;border-left:2px solid rgba(167,139,250,.35)}
+.pg-tl li{position:relative;padding:4px 0 18px 22px}
+.pg-tl li::before{content:"";position:absolute;left:-7px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 4px var(--bg)}
+.pg-gloss dt{margin-top:18px;font:700 18px 'Space Grotesk',sans-serif;color:var(--text)}
+.pg-gloss dd{margin:4px 0 0}
+.pg-src{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pg-src li{line-height:1.5}
+.pg-src cite{font-style:italic}
+.pg-src span{display:block;font-size:14px;color:var(--muted)}
+.pg-pn{display:flex;justify-content:space-between;gap:14px;margin:24px 0 8px;font-size:15px}
+.pg-pn a{max-width:48%}
+.pg-open{font-size:15px;color:var(--muted)}
+.pg-tools{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+.pg-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--text);font:600 14.5px 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
+.pg-btn:hover{border-color:var(--violet)}
+.pg-foot{max-width:900px;margin:0 auto;padding:10px 20px 40px;font-size:13.5px;color:var(--muted)}
+.pg-foot a{color:var(--muted)}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .pg-head{padding:12px 16px}
+  .pg-nav a:not(.pg-cta){display:none}
+  .pg-card{padding:16px}
+  .pg-pn{flex-direction:column}
+  .pg-pn a{max-width:100%}
+}
+/* Handouts: clean black-on-white printing */
+@media print{
+  body{background:#fff;color:#111;font-size:11.5pt;line-height:1.5}
+  .pg-head,.pg-tools,.pg-foot,.pg-pn,.pg-open,.crumbs,.pg-toc{display:none !important}
+  .pg{max-width:none;padding:0}
+  h1,h2,h3,strong,.pg-lede,.pg-quote{color:#000}
+  .pg-kicker{border-color:#999;color:#444}
+  .pg-card{background:none;border:1px solid #bbb;break-inside:avoid;padding:12px 14px;margin:10px 0}
+  .pg-label,.pg-small,.pg-src span,.pg-list span{color:#555}
+  .pg-reply{background:#f4f4f4;border-color:#bbb}
+  a{color:#000;text-decoration:none}
+  .pg-list a{border-color:#bbb}
+  .pg-tl{border-color:#999}
+  .pg-tl li::before{background:#555;box-shadow:none}
+}

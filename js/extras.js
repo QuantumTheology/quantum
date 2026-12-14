@@ -114,4 +114,125 @@
     });
     stop.addEventListener("click", end);
   });
+
+  /* ---------- TikTok script + "Report a mistake" on every argument card ---------- */
+  safe("card footer", function () {
+    var SITE = "quantumtheology.github.io/quantum";
+    function txt(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+    function strip(label, s) { return s.replace(label, "").trim(); }
+    /* First n sentences, never splitting inside “quotes” or (parentheses). */
+    function sentences(s, n) {
+      var out = [], cur = "", depth = 0;
+      for (var i = 0; i < s.length; i++) {
+        var ch = s.charAt(i);
+        cur += ch;
+        if (ch === "“" || ch === "(") depth++;
+        else if ((ch === "”" || ch === ")") && depth > 0) depth--;
+        if (depth === 0 && /[.!?]/.test(ch) && (i + 1 >= s.length || /\s/.test(s.charAt(i + 1)))) { out.push(cur.trim()); cur = ""; if (out.length >= n) break; }
+        else if (depth === 0 && ch === "”" && /[.!?]/.test(s.charAt(i - 1)) && (i + 1 >= s.length || /\s/.test(s.charAt(i + 1)))) { out.push(cur.trim()); cur = ""; if (out.length >= n) break; }
+      }
+      if (out.length < n && cur.trim()) out.push(cur.trim());
+      return out.join(" ");
+    }
+    function endStop(s) { return /[.!?”"]$/.test(s) ? s : s + "."; }
+    function scriptFor(card) {
+      var h = txt($("h3", card)), lines = [];
+      if (card.classList.contains("qa")) {
+        var fal = strip(/^(Fallacy|Topic):\s*/, txt($(".fallacy", card)));
+        var quick = strip(/^Quick answer:\s*/, txt($(".evidence.quick", card)));
+        var full = strip(/^(Rebuttal|Going deeper):\s*/, txt($(".evidence.full", card)));
+        if (card.getAttribute("data-cat") === "hard") {
+          lines.push("[HOOK] " + h.replace(/^“|”$/g, "") + " Let's talk about it honestly.");
+          lines.push("[ANSWER] " + quick);
+          lines.push("[DEEPER] " + sentences(full, 2));
+        } else {
+          lines.push("[HOOK] They say: " + h + " Here's why that falls apart.");
+          lines.push("[NAME IT] That's a fallacy called " + endStop(fal));
+          lines.push("[ANSWER] " + quick);
+          lines.push("[PROOF] " + sentences(full, 2));
+        }
+      } else if (card.classList.contains("axiom")) {
+        lines.push("[HOOK] " + txt($(".label", card)) + ": " + endStop(h));
+        lines.push("[CLAIM] " + txt($(".claim", card)));
+        var prem = $$(".prem li", card).slice(0, 2).map(txt);
+        if (prem.length) lines.push("[WHY] " + prem.join(" "));
+        var obj = txt($(".objection", card)).replace(/^Best objection:\s*/, "");
+        var ans = txt($(".stress-box .evidence", card)).replace(/^Your answer:\s*/, "");
+        if (obj) lines.push("[THEY'LL SAY] " + sentences(obj, 1));
+        if (ans) lines.push("[YOUR ANSWER] " + sentences(ans, 2));
+        var roast = txt($(".roast", card));
+        if (roast) lines.push("[PUNCHLINE] " + roast);
+      } else {
+        lines.push("[HOOK] " + endStop(h));
+        lines.push("[POINT] " + sentences(txt($(".body", card)), 3));
+        var rep = strip(/^Their reply and yours:\s*/, txt($(".reply", card)));
+        if (rep) lines.push("[THEY'LL SAY] " + sentences(rep, 2));
+      }
+      lines.push("[CLOSE] Follow @quantumtheology for more, and get the full breakdown at " + SITE + ".");
+      var body = lines.join("\n\n");
+      var words = body.replace(/\[[^\]]+\]/g, "").split(/\s+/).filter(Boolean).length;
+      var cat = card.getAttribute("data-cat") || (card.classList.contains("rpoint") ? "religion" : card.classList.contains("axiom") ? "apologetics" : "islam");
+      var tags = "#christian #apologetics #jesus #bible #debate" + (cat === "isl" || cat === "islam" ? " #islam" : cat === "chu" ? " #catholic" : cat === "sci" ? " #science" : "");
+      return { text: body + "\n\n" + tags, secs: Math.round(words / 2.6) };
+    }
+    function openScript(card) {
+      var s = scriptFor(card), wrap = document.createElement("div");
+      wrap.className = "tt-script";
+      wrap.innerHTML = '<p class="sheet-note">About ' + s.secs + ' seconds spoken. Film the hook in the first 2 seconds, then one idea per cut.</p><textarea rows="14" aria-label="TikTok script"></textarea><div class="tt-actions"><button type="button" class="btn btn-primary" data-copy>Copy script</button></div>';
+      $("textarea", wrap).value = s.text;
+      $("[data-copy]", wrap).addEventListener("click", function () {
+        var b = this;
+        (Q.copyText ? Q.copyText($("textarea", wrap).value) : Promise.resolve(false)).then(function (ok) {
+          b.textContent = ok ? "Copied ✓" : "Select and copy by hand";
+          setTimeout(function () { b.textContent = "Copy script"; }, 1800);
+        });
+      });
+      if (Q.openSheet) Q.openSheet({ kicker: "TikTok script", title: txt($("h3", card)), body: wrap });
+    }
+    function pageUrl(card) {
+      var id = card.id || "", m;
+      if ((m = /^q-(\d+)$/.exec(id)) && Q.qaSlugs && Q.qaSlugs[+m[1] - 1]) return "q/" + Q.qaSlugs[+m[1] - 1] + ".html";
+      if ((m = /^axiom-(\d+)$/.exec(id))) return "topics/axioms.html#axiom-" + m[1];
+      if ((m = /^islam-(\d+)$/.exec(id))) return "religions/islam.html#point-" + m[1];
+      if ((m = /^rel-([a-z]+)-\d+$/.exec(id))) {
+        var k = /Point (\d+)/.exec(txt($(".label", card)));
+        return "religions/" + m[1] + ".html" + (k ? "#point-" + k[1] : "");
+      }
+      return "";
+    }
+    function reportUrl(card) {
+      var title = "Correction: " + txt($("h3", card)).slice(0, 80);
+      var body = "Card: " + location.href.split("#")[0].split("?")[0] + "#" + card.id + "\n\n" +
+        "What's wrong (quote the exact sentence):\n\n\n" +
+        "What it should say, with a source (book, page, verse or link):\n\n";
+      return "https://github.com/QuantumTheology/quantum/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+    }
+    $$(".qa[id], .axiom[id], .point[id]").forEach(function (card) {
+      var f = document.createElement("div");
+      f.className = "card-foot";
+      f.innerHTML = '<button type="button" class="foot-btn" data-tt>🎬 TikTok script</button>' +
+        '<a class="foot-btn" data-report target="_blank" rel="noopener noreferrer">⚑ Report a mistake</a>';
+      $("[data-report]", f).href = reportUrl(card);
+      var pg = pageUrl(card);
+      if (pg) { var a = document.createElement("a"); a.className = "foot-btn"; a.href = pg; a.textContent = "📄 Page & handout"; f.insertBefore(a, $("[data-report]", f)); }
+      $("[data-tt]", f).addEventListener("click", function () { openScript(card); });
+      card.appendChild(f);
+    });
+  });
+
+  /* ---------- Offline mode ---------- */
+  safe("offline", function () {
+    if (!("serviceWorker" in navigator) || location.protocol !== "https:") return;
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").then(function (reg) {
+        reg.addEventListener("updatefound", function () {
+          var w = reg.installing;
+          if (!w) return;
+          w.addEventListener("statechange", function () {
+            if (w.state === "installed" && !navigator.serviceWorker.controller && Q.toast) Q.toast("Saved for offline use. The archive now works without a signal.");
+          });
+        });
+      }).catch(function () { /* offline mode is optional */ });
+    });
+  });
 })();
