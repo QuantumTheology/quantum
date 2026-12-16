@@ -5,6 +5,12 @@
 (function () {
   var Q = window.QT = window.QT || {};
   var R = [
+    ["“There are many theories about the crucifixion:", [
+      ["Basilides, a 2nd-century Christian, taught that Simon of Cyrene was crucified instead of Jesus. So the idea is early.",
+       "Basilides was a Gnostic teacher, and our report of him comes from Irenaeus (Against Heresies 1.24.4) around AD 180. In that account Jesus takes Simon's form and stands by laughing at those crucifying the wrong man. That comes from Gnostic belief that the true Christ couldn't really suffer in a physical body, not from historical evidence, and it appears about a century after the earliest sources. Islam rejects Gnostic theology anyway. And even Basilides agrees that a crucifixion took place and that it looked like Jesus to everyone there."],
+      ["Jesus survived the cross. Roman crucifixion could take days, and he was only up for a few hours.",
+       "The Gospels explain why it was short: He was flogged first, and Pilate was surprised and checked with the centurion that He was already dead (Mark 15:44–45). The soldiers pierced His side and blood and water came out (John 19:34). Roman soldiers executed people for a living. And a half-dead man staggering out of a tomb would have convinced no one that he had conquered death; the 19th-century skeptic David Strauss made exactly that point against the swoon theory."]
+    ]],
     ["“The Injil was a book given to Jesus (5:46)", [
       ["5:47 is about the Christians of Jesus' time, not the Christians in Muhammad's day.",
        "5:68 settles it: Muhammad is told to say to the People of the Book in his own day that they have nothing to stand on until they uphold the Torah and the Injil. And 5:43 asks why the Jews come to Muhammad for judgment when they “have the Torah, in which is Allah's judgment”: present tense, in their hands. The Qur'an treats both books as available to its own audience."],
