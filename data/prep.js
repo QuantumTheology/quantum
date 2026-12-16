@@ -27,7 +27,7 @@
     { id: "muslim", name: "Muslim",
       core: ["God is one, and the Trinity is shirk (associating partners with God).", "Jesus was a great prophet, but not God, and he wasn't crucified (Qur'an 4:157).", "The Bible was corrupted; the Qur'an is God's final, preserved word."],
       lead: ["islam-1", "islam-2", "islam-3"],
-      qa: [206, 211, 212, 213, 280, 218],
+      qa: [333, 337, 213, 345, 352, 353],
       verses: ["John 1:1", "John 8:58", "Mark 14:61–62", "1 Corinthians 15:3–4", "Galatians 1:8"],
       tip: "Show respect for their reverence for God and Jesus. Ask what the Qur'an says about the Torah and Gospel (5:47) before you say anything about the Bible." },
     { id: "catholic", qa: [243, 244, 245, 247, 250], verses: ["Ephesians 2:8–9", "Romans 3:28", "1 Timothy 2:5", "Hebrews 10:10–14", "Galatians 2:16"],

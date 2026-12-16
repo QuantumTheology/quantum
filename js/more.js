@@ -306,6 +306,20 @@
       if (!row) return;
     });
 
+
+    /* ---------- Islam: jump to every Muslim objection in the Q&A ---------- */
+    safe("islam all", function () {
+      var b = $("#islamAllQA");
+      if (!b) return;
+      var n = (Q.qa || []).filter(function (x) { return x.c === "isl"; }).length;
+      if (n) b.textContent = "📚 See all " + n + " Muslim objections answered";
+      b.addEventListener("click", function () {
+        var chip = $('#debate .chip[data-q="isl"]'), sec = $("#debate");
+        if (chip) chip.click();
+        if (sec && Q.jumpTo) Q.jumpTo(sec, true);
+      });
+    });
+
     /* ---------- Explain it simply ---------- */
     safe("simple", function () {
       var btn = $("#simpleToggle");
