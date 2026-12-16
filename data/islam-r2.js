@@ -5,6 +5,12 @@
 (function () {
   var Q = window.QT = window.QT || {};
   var R = [
+    ["“The Injil was a book given to Jesus (5:46)", [
+      ["5:47 is about the Christians of Jesus' time, not the Christians in Muhammad's day.",
+       "5:68 settles it: Muhammad is told to say to the People of the Book in his own day that they have nothing to stand on until they uphold the Torah and the Injil. And 5:43 asks why the Jews come to Muhammad for judgment when they “have the Torah, in which is Allah's judgment”: present tense, in their hands. The Qur'an treats both books as available to its own audience."],
+      ["The four Gospels still contain pieces of the real Injil, Jesus' own words, mixed with additions.",
+       "Then look at Jesus' own words in them. In all four Gospels, Jesus predicts His death and resurrection (Mark 8:31; John 2:19–22), says He came “to give his life as a ransom for many” (Mark 10:45), and at the Last Supper calls the cup “my blood of the covenant, poured out for many” (Mark 14:24). If even the words of Jesus contradict Islam, separating His words from the additions doesn't help the Muslim position."]
+    ]],
     ["“The Bible has been corrupted.”", [
       ["Even your own scholars admit we don't have the originals. Bart Ehrman says we have copies of copies of copies.",
        "That's true of every ancient book, the Qur'an included: its earliest manuscripts are copies too, and Uthman had the other codices burned (Bukhari 4987). The real question is whether the original can be reconstructed. With over 5,800 Greek manuscripts, early translations and church fathers' quotations, it can for nearly all of the text. Ehrman himself has written that his position doesn't contradict his teacher Bruce Metzger's view that essential Christian beliefs aren't affected by the variants."],
