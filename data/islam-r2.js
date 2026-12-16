@@ -8,6 +8,8 @@
     ["“The Injil was a book given to Jesus (5:46)", [
       ["5:47 is about the Christians of Jesus' time, not the Christians in Muhammad's day.",
        "5:68 settles it: Muhammad is told to say to the People of the Book in his own day that they have nothing to stand on until they uphold the Torah and the Injil. And 5:43 asks why the Jews come to Muhammad for judgment when they “have the Torah, in which is Allah's judgment”: present tense, in their hands. The Qur'an treats both books as available to its own audience."],
+      ["Injil means Gospel, not the Bible. The Qur'an never affirmed Paul's letters or the rest of the New Testament.",
+       "Agreed, and the argument doesn't need them. The Qur'an names the Torah (Tawrat), the Psalms (Zabur, 4:163) and the Gospel (Injil). The Gospels alone teach that Jesus was crucified, died, rose, and is the Son of God who gives His life for many. So even if you set aside Paul and every other New Testament letter, the Injil the Qur'an affirms still contradicts Islam on every central point."],
       ["The four Gospels still contain pieces of the real Injil, Jesus' own words, mixed with additions.",
        "Then look at Jesus' own words in them. In all four Gospels, Jesus predicts His death and resurrection (Mark 8:31; John 2:19–22), says He came “to give his life as a ransom for many” (Mark 10:45), and at the Last Supper calls the cup “my blood of the covenant, poured out for many” (Mark 14:24). If even the words of Jesus contradict Islam, separating His words from the additions doesn't help the Muslim position."]
     ]],
