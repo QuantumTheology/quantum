@@ -32,6 +32,13 @@
         '<p class="body steel-case" data-link><strong>Their case at full strength:</strong> ' + s.cas + "</p>" +
         '<p class="reply" data-link><strong>Honest answer:</strong> ' + s.answer + ax + "</p>" +
         '<p class="steel-hard" data-link><strong>What stays hard:</strong> ' + s.hard + "</p>" +
+        (s.followup ? '<details class="steel-r2"><summary>Round two: their comeback and your answer</summary>' +
+          '<p class="steel-fu" data-link><strong>Their comeback:</strong> ' + s.followup + "</p>" +
+          '<p class="steel-rp" data-link><strong>Your answer:</strong> ' + s.reply + "</p>" +
+          '<p class="steel-vd" data-link><strong>Bottom line:</strong> ' + s.verdict + "</p>" +
+          '<p class="steel-ts"><strong>Test it:</strong> ' + esc(s.test) + "</p>" +
+          (s.reading ? '<p class="steel-rd"><strong>Read both sides:</strong> ' + s.reading.map(esc).join(" · ") + "</p>" : "") +
+          "</details>" : "") +
         "</article>";
     }).join("");
   });

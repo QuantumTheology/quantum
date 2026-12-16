@@ -269,12 +269,15 @@ if (Q.guides) Q.guides.forEach(g => out("topics/guide-" + g.id + ".html", page({
 })));
 /* ---------- steelman, famous debates, 30-day plan ---------- */
 if (Q.steelman) out("topics/steelman.html", page({
-  rel: "topics/steelman.html", title: "The best case against Christianity, and honest answers", desc: "The ten strongest arguments against Christianity, stated at full strength, each with an honest answer and what stays hard.",
+  rel: "topics/steelman.html", title: "The best case against Christianity, and how to answer it", desc: "The 16 strongest arguments against Christianity at full strength, each with an answer, their comeback, a second answer and what stays hard.",
   kicker: "Part 9 · Steelman", h1: "The Best Case Against Us", crumbs: [{ name: "Steelman" }],
   content: '<p class="pg-lede">If you can\'t state the other side\'s case well, you aren\'t ready to answer it. Each objection is written the way its best defenders would put it.</p>' +
     Q.steelman.map((x, i) => `<section class="pg-card" id="steel-${i + 1}"><p class="pg-label">Objection ${i + 1} · ${esc(x.weight)} · ${esc(x.who)}</p><h2>${esc(x.title)}</h2>
       <p><strong>Their case at full strength:</strong> ${body(x.cas)}</p><p><strong>Honest answer:</strong> ${body(x.answer)}${x.ax ? ` <a href="axioms.html#axiom-${x.ax}">See Axiom ${x.ax}</a>` : ""}</p>
-      <p><strong>What stays hard:</strong> ${body(x.hard)}</p></section>`).join("")
+      <p><strong>What stays hard:</strong> ${body(x.hard)}</p>${x.followup ? `<h3>Round two</h3>
+      <p><strong>Their comeback:</strong> ${body(x.followup)}</p><p><strong>Your answer:</strong> ${body(x.reply)}</p>
+      <p><strong>Bottom line:</strong> ${body(x.verdict)}</p><p><strong>Test it:</strong> ${esc(x.test)}</p>
+      ${x.reading ? `<p class="pg-small"><strong>Read both sides:</strong> ${x.reading.map(esc).join(" · ")}</p>` : ""}` : ""}</section>`).join("")
 }));
 if (Q.debates) out("topics/debates.html", page({
   rel: "topics/debates.html", title: "Famous debates, broken down", desc: "Study notes on famous God debates: Craig vs. Hitchens, Craig vs. Ehrman, Lennox vs. Dawkins, Craig vs. Carroll and more.",
@@ -364,9 +367,8 @@ if (Q.sources) out("sources.html", page({
         `<li><a href="atheism.html"><strong>Why Atheism Fails</strong><span>Six debts naturalism can't pay</span></a></li>`,
         `<li><a href="admitted.html"><strong>Admitted by the Other Side</strong><span>${(Q.concessions || []).length} concessions from skeptics</span></a></li>`,
         `<li><a href="timeline.html"><strong>Timeline</strong><span>4,000 years, carefully dated</span></a></li>`,
-        `<li><a href="guide-evil.html"><strong>Guide: The Problem of Evil</strong><span>The hardest objection, start to finish</span></a></li>`,
-        `<li><a href="guide-resurrection.html"><strong>Guide: The Resurrection</strong><span>Sources, facts and every alternative</span></a></li>`,
-        `<li><a href="steelman.html"><strong>The Best Case Against Us</strong><span>10 strongest objections, honestly answered</span></a></li>`,
+        ...(Q.guides || []).map(g => `<li><a href="guide-${g.id}.html"><strong>Guide: ${esc(g.short)}</strong><span>${esc(clip(g.lede, 70))}</span></a></li>`),
+        `<li><a href="steelman.html"><strong>The Best Case Against Us</strong><span>16 strongest objections, two rounds deep</span></a></li>`,
         `<li><a href="debates.html"><strong>Famous Debates</strong><span>Study notes on ${(Q.debates || []).length} debates</span></a></li>`,
         `<li><a href="tiktok-plan.html"><strong>30-Day TikTok Plan</strong><span>A month of video ideas</span></a></li>`]) +
       `<h2 id="religions">Every major religion, tested</h2>` + list(relPages.map(r => `<li><a href="../${r.rel}"><strong>${esc(r.name)}</strong><span>${r.n} ranked points</span></a></li>`)) +

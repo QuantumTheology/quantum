@@ -161,6 +161,7 @@
     ["Book of Abraham papyri dated “1st century BC”", "The church's own essay dates them between the 3rd century BC and the 1st century AD. Now says “the last centuries BC.”"],
     ["“All three witnesses left the church”", "True, but two (Oliver Cowdery and Martin Harris) later came back. Saying so is fairer and still makes the point."],
     ["Pali Canon written “four centuries” after the Buddha", "Depends on the Buddha's dates, which are debated. Now says three to four centuries."],
-    ["Arguing without the other side's best case", "Added Part 9, the Steelman: the ten strongest objections stated at full strength, with what stays hard. Credibility comes from facing the best version."]
+    ["Arguing without the other side's best case", "Added Part 9, the Steelman: the 16 strongest objections stated at full strength, each with a second round (their comeback and your answer). Credibility comes from facing the best version."],
+    ["“Quantum physics proves God” and “a universe from nothing”", "Added a guide chapter on what quantum mechanics does and doesn't show. It doesn't prove consciousness creates reality, and Krauss's “nothing” is quantum fields and laws, which is something."]
   ];
 })();

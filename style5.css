@@ -132,12 +132,23 @@ html.simple-on .simple-box{display:block}
 .guide-body ul{margin:0 0 12px;padding-left:20px;display:grid;gap:6px}
 /* Many tabs: scroll sideways on phones instead of stacking rows */
 @media (max-width:600px){
-  .rel-tabs,#prepWho{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
-  .rel-tabs::-webkit-scrollbar,#prepWho::-webkit-scrollbar{display:none}
-  .rel-tabs .chip,#prepWho .chip{flex:0 0 auto;scroll-snap-align:start}
+  .rel-tabs,#prepWho,#guideTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .rel-tabs::-webkit-scrollbar,#prepWho::-webkit-scrollbar,#guideTabs::-webkit-scrollbar{display:none}
+  .rel-tabs .chip,#prepWho .chip,#guideTabs .chip{flex:0 0 auto;scroll-snap-align:start}
 }
 
 /* ---------- Speed: skip rendering sections that are off screen ---------- */
 /* The browser lays out and paints only what's near the viewport; "auto" remembers each section's real size once seen. */
 main section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 1400px}
 @media print{main section:not(.hero){content-visibility:visible}}
+.steel-r2{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.steel-r2 summary{cursor:pointer;font-weight:800;color:var(--purple);list-style:none}
+.steel-r2 summary::-webkit-details-marker{display:none}
+.steel-r2 summary::before{content:"▸ ";}
+.steel-r2[open] summary::before{content:"▾ ";}
+.steel-r2 p{margin:10px 0 0;color:var(--body);font-size:15px;line-height:1.6}
+.steel-r2 .steel-fu{border-left:3px solid var(--red);padding-left:12px}
+.steel-r2 .steel-rp{border-left:3px solid var(--green);padding-left:12px}
+.steel-r2 .steel-rd{font-size:13.5px;color:var(--muted)}
+/* A card that has already appeared and flashed never replays its entrance animation */
+.js .card.bloomed.settled:not(.flash){animation:none}

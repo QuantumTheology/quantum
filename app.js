@@ -989,7 +989,8 @@
     void e.offsetWidth;
     e.classList.add("flash");
     clearTimeout(e._flash);
-    e._flash = setTimeout(function () { e.classList.remove("flash"); }, 2000);
+    /* When the flash ends, mark the card as settled so its entrance animation doesn't replay (which made it blink). */
+    e._flash = setTimeout(function () { e.classList.add("settled"); e.classList.remove("flash"); }, 2000);
   }
   function scrollToEl(t, instant) {
     var now = window.pageYOffset || document.documentElement.scrollTop;
@@ -1018,6 +1019,7 @@
       if (target.classList.contains("qa") && qaFilter) qaFilter.reveal(target);
       if (target.classList.contains("gloss-item") && glossSearch) { glossAll = true; glossSearch.value = ""; filterGloss(); }
     }
+    target.style.setProperty("--d", "0ms");   /* the card you jumped to appears at once, not after a stagger */
     target.classList.add("bloomed");
     if (target.classList.contains("qa")) { var more = $("details.more", target); if (more) more.open = true; }
     var bb = $("details.back-box", target);
@@ -1091,7 +1093,8 @@
       addEntry("steel", c, plainText($("h3", c)), plainText($(".body", c)) + " " + plainText($(".reply", c)), "steelman objection strongest argument against christianity " + (c.getAttribute("data-keys") || ""), stripLead(plainText($(".reply", c))));
     });
     $$(".guide-ch").forEach(function (c) {
-      addEntry("guide", c, plainText($("h4", c)), plainText($(".guide-body", c)), "guide " + (c.id.indexOf("evil") > -1 ? "problem of evil suffering" : "resurrection empty tomb"), plainText($(".guide-body", c)).slice(0, 220));
+      var gp = c.closest(".guide-panel"), gh = gp ? $(".guide-head h3", gp) : null;
+      addEntry("guide", c, plainText($("h4", c)) + (gh ? " (" + plainText(gh).replace(/:.*$/, "") + ")" : ""), plainText($(".guide-body", c)), "guide " + (gh ? plainText(gh) : ""), plainText($(".guide-body", c)).slice(0, 220));
     });
     $$(".deb").forEach(function (c) {
       addEntry("deb", c, plainText($("h3", c)) + " (" + plainText($(".deb-who", c)) + ")", plainText(c), "debate " + plainText($(".deb-who", c)), plainText($(".deb-when", c)));

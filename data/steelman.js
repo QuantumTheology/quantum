@@ -1,5 +1,5 @@
 /* QuantumTheology · data/steelman.js
-   The 10 strongest arguments against Christianity, stated the way their best defenders would,
+   The strongest arguments against Christianity (10 here, 6 more and round two in data/steelman-2.js), stated the way their best defenders would,
    each with an honest answer and what remains genuinely hard.
    Rule: if a skeptic reads the "case" and thinks "yes, that's my argument, well put," it's right. */
 (function () {
