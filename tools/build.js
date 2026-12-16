@@ -142,6 +142,7 @@ for (const x of qa) {
   <section class="pg-card">
     <p class="pg-label">${hard ? "Going deeper" : "Full rebuttal"}</p><p>${body(x.b)}</p>
   </section>
+  ${x.r2 ? `<section class="pg-card"><p class="pg-label">Round two: when they push back</p>${x.r2.map(r => `<p><strong>They say:</strong> ${body(r[0])}</p><p><strong>You answer:</strong> ${body(r[1])}</p>`).join("")}</section>` : ""}
   ${ax ? `<section class="pg-card pg-ax"><p class="pg-label">Related axiom</p><p><a href="../topics/axioms.html#axiom-${ax.n}">Axiom ${ax.n}: ${esc(plain(ax.title))}</a>. ${esc(plain(ax.claim))}</p></section>` : ""}
   <nav class="pg-pn">${prev ? `<a href="${prev.slug}.html">← ${esc(clip(prev.q, 70))}</a>` : "<span></span>"}${next ? `<a href="${next.slug}.html">${esc(clip(next.q, 70))} →</a>` : ""}</nav>
   <p class="pg-open"><a href="../#q-${x.n}">Open question ${x.n} in the interactive archive</a> to copy it, save it to your kit, or practice it in the Debate Arena.</p>`;

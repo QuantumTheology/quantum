@@ -339,7 +339,10 @@
         '<div class="fallacy" data-link><strong>' + (x.c === "hard" ? "Topic:" : "Fallacy:") + '</strong> ' + x.f + '</div>' +
         '<div class="evidence quick" data-link><strong>Quick answer:</strong> ' + x.a + '</div>' +
         '<details class="more"><summary>Full breakdown</summary>' +
-        '<div class="evidence full" data-link><strong>' + (x.c === "hard" ? "Going deeper:" : "Rebuttal:") + '</strong> ' + x.b + (x.x ? ' (Axiom ' + x.x + ')' : '') + '</div></details>';
+        '<div class="evidence full" data-link><strong>' + (x.c === "hard" ? "Going deeper:" : "Rebuttal:") + '</strong> ' + x.b + (x.x ? ' (Axiom ' + x.x + ')' : '') + '</div>' +
+        (x.r2 ? '<details class="steel-r2 qa-r2"><summary>Round two: when they push back</summary>' + x.r2.map(function (r) {
+          return '<p class="steel-fu" data-link><strong>They say:</strong> ' + r[0] + '</p><p class="steel-rp" data-link><strong>You answer:</strong> ' + r[1] + '</p>';
+        }).join("") + '</details>' : '') + '</details>';
       m.appendChild(c);
     });
   }
