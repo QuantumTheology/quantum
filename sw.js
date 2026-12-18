@@ -4,7 +4,7 @@
    - Scripts, styles, fonts, images: served from the cache, refreshed in the background.
    - Bible chapters and Qur'an verses: saved once read, so they work offline too. */
 "use strict";
-var VERSION = "qt-7169c036ed";
+var VERSION = "qt-37eae5ebf5";
 var ASSETS = [
   "./",
   "index.html",
@@ -14,12 +14,12 @@ var ASSETS = [
   "img/favicon.svg",
   "img/favicon-32.png",
   "img/apple-touch-icon.png",
-  "js/boot.js?v=32",
+  "js/boot.js?v=33",
   "fonts/dm-sans-latin-wght-normal.woff2",
   "fonts/space-grotesk-latin-wght-normal.woff2",
-  "fonts/fonts.css?v=32",
-  "site.css?v=32",
-  "js/site.js?v=32",
+  "fonts/fonts.css?v=33",
+  "site.css?v=33",
+  "js/site.js?v=33",
   "fonts/dm-sans-latin-ext-wght-normal.woff2",
   "fonts/space-grotesk-latin-ext-wght-normal.woff2",
   "topics/",

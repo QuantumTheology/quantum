@@ -147,7 +147,7 @@
       c.id = "wv-" + n;
       c.innerHTML = '<span class="wv-num">' + n + '</span><div>' +
         '<span class="tag wv-cat">' + w.cat + '</span><span class="tag wv-cat gate-tag">Gate ' + w.g + '</span>' +
-        '<h3>' + w.name + '</h3><span class="badge elim">✕ Eliminated</span>' +
+        '<h3>' + w.name + '</h3>' + (w.g === 6 ? '<span class="badge elim">✕ Stopped at Gate 6: shares the creed, differs on the gospel or authority</span>' : '<span class="badge elim">✕ Eliminated</span>') +
         '<p class="body" data-link>' + w.text + ' <span class="axnote">(Axioms ' + w.ax + ')</span></p>' +
         whyList(w.name, false) +
         '<p class="reply" data-link><strong>Their best reply:</strong> ' + w.reply + '</p>' +

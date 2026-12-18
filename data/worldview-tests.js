@@ -146,7 +146,7 @@
         step("Shared ground", [1, 2, 3], ["Science has disproved miracles"], "If God made the universe, why couldn't He act in it?",
           "A God able to create space, time and matter can act within them. Miracles aren't broken laws; they're the Lawgiver acting.",
           [["Intervening would mean God made a mistake.", "Not if He made persons and wants to be known. Speaking isn't fixing a mistake."]]),
-        step("A silent Creator?", [11], ["why doesn't God appear"], "Would a personal Creator stay silent forever?",
+        step("A silent Creator?", [11], ["why doesn't He appear"], "Would a personal Creator stay silent forever?",
           "A Creator who made minds that seek Him and never speaks is strange. A personal God is likely to reveal Himself, so check the claims that He has.",
           [["Nature is His only revelation.", "Nature shows power and design (Romans 1:20). It doesn't tell you His name or how to be forgiven."]]),
         step("The test case", [17], ["hallucinated", "stole the body"], "What best explains the earliest Easter facts?",
