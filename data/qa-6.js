@@ -57,15 +57,15 @@
     "“Firstborn” (<i>prōtotokos</i>) is a title of rank and inheritance (Psalm 89:27), and the next verse says all things were created through Him, so He isn't a creature.",
     "Colossians 1:16–17 says “all things were created through him and for him” and that He is “before all things.” Creator can't be a created thing. Hebrews 1:2–3 says the same.",
     "firstborn colossians 1 15 created jesus arius jehovah witness", 16);
-  q("rel", "“Jesus can't be the Messiah. He didn't bring world peace.”", "False Dilemma",
+  q("jud", "“Jesus can't be the Messiah. He didn't bring world peace.”", "False Dilemma",
     "The Hebrew Scriptures describe a Messiah who suffers (Isaiah 53) and one who reigns (Isaiah 9:6–7), which is fulfilled in two comings.",
     "Daniel 9:26 says the Messiah is “cut off” before the Temple is destroyed (AD 70), and Zechariah 12:10 says they will look on the one they pierced. On this reading, the Messiah has to come before the Temple's destruction.",
     "messiah judaism world peace didn't fulfill prophecies third temple", 19);
-  q("rel", "“Isaiah 53 is about Israel, not the Messiah.”", "Special Pleading",
+  q("jud", "“Isaiah 53 is about Israel, not the Messiah.”", "Special Pleading",
     "The Servant suffers for “my people” (Isaiah 53:8), distinct from the Servant. And the Targum Jonathan, an ancient Jewish translation, calls the Servant the Messiah.",
     "The “Israel” reading is old (Origen mentions Jews holding it in the 3rd century) and became dominant through Rashi in the Middle Ages. The earlier Targum Jonathan introduces Isaiah 52:13 with “my servant the Messiah.” The Servant is innocent (53:9), and Israel as a nation is not described that way.",
     "isaiah 53 israel messiah servant rashi targum jonathan", 19);
-  q("rel", "“The Torah is eternal. Jesus can't change it.”", "Equivocation",
+  q("jud", "“The Torah is eternal. Jesus can't change it.”", "Equivocation",
     "Jesus didn't abolish the Torah. He fulfilled it. Jeremiah 31:31–34 itself promises a new covenant, and the Temple's end has made the sacrificial system impossible.",
     "Leviticus 17:11 says blood makes atonement, and there's been no Temple altar since AD 70. Hosea 6:6 and Daniel 9:24 look beyond animal sacrifice. The Messiah brings the better covenant.",
     "torah eternal jesus change law new covenant jeremiah 31 temple", 19);

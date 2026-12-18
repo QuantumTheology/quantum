@@ -80,7 +80,7 @@
     "Practices can help without the worldview behind them being true. Breathing slowly calms you whether or not there's a Creator. Christians have practiced prayerful stillness for centuries too (Psalm 46:10).",
     "Feeling calmer doesn't show that there's no self, no Creator, and an endless cycle of rebirth. Those are claims about reality and need evidence. The questions in Axioms 1–3 still need answers.",
     "meditation works buddhism true mindfulness benefits", 0);
-  q("rel", "“The Trinity breaks the Shema: ‘The LORD is one’ (Deuteronomy 6:4).”", "Equivocation",
+  q("jud", "“The Trinity breaks the Shema: ‘The LORD is one’ (Deuteronomy 6:4).”", "Equivocation",
     "Christians affirm the Shema completely: there is one God. The Hebrew word for one (echad) can describe a unity, as when man and wife become “one flesh” (Genesis 2:24, the same word).",
     "Jesus quoted the Shema as the greatest commandment (Mark 12:29). Paul places Jesus inside it: “one God, the Father… and one Lord, Jesus Christ” (1 Corinthians 8:6). The Trinity isn't three gods; it's one God in three persons. The Hebrew Scriptures already hint at this (Genesis 1:26; Isaiah 48:16).",
     "shema trinity deuteronomy 6:4 one god echad jewish", 14);
