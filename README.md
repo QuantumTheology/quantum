@@ -13,7 +13,7 @@ Live at https://quantumtheology.github.io/quantum/
 - **50 hardened axioms** with strength labels, best objection, answer and cost of escape (`data/axioms.js`, `data/axioms-2.js`)
 - **Why Atheism Fails (Part 5):** six debts, each with its strength, the best atheist reply, and why that reply falls short (`index.html`, `#atheism`)
 - **29 admissions from the other side**, with quotes and paraphrases marked (`data/concessions.js`)
-- **Six gates + 35 worldviews**, the ranked Islam section and the hardening log (`data/worldviews.js`)
+- **Six gates + 41 worldviews**, the ranked Islam section and the hardening log (`data/worldviews.js`)
 - **Sourced timeline** with certainty labels and a gap calculator (`data/timeline.js`)
 - **296 debate answers** in seven files (`data/qa-1.js` to `data/qa-7.js`), including Hard Questions for doubters and believers, each with fallacy, quick answer and full breakdown
 - **Training Arena** with 10 activities, XP, streaks and badges (`js/arena.js`, `data/arena.js`)

@@ -9,11 +9,11 @@
   /* ---------- Gates: name the new groups where each gate presses them ---------- */
   var G = {};
   (Q.gates || []).forEach(function (g) { G[g.n] = g; });
-  if (G[2]) G[2].out = "Eliminates: polytheism, Shinto, Wicca, Kemetic revival, Mormon plurality of gods, Zoroastrian dualism.";
+  if (G[2]) G[2].out = "Eliminates: polytheism, Shinto, Wicca, Kemetic revival, Mormon plurality of gods, the Nation of Islam, Zoroastrian and Gnostic dualism.";
   if (G[3]) G[3].out = "Eliminates: pantheism, Advaita Hinduism, New Age “we are all God,” Christian Science's “matter is unreal.”";
-  if (G[4]) G[4].out = "Presses: Islam, Judaism, Deism, Jehovah's Witnesses, Sikhism, Oneness Pentecostalism, Iglesia ni Cristo.";
-  if (G[5]) G[5].out = "Eliminates: Deism, Judaism, Islam, Bahá'í, pluralism, Scientology, Rastafari, devotional Hinduism, Sikhism's lack of atonement.";
-  if (G[6]) G[6].out = "Presses groups that share the creed but differ on the gospel or on authority: Roman Catholic and Orthodox sacramental salvation and Tradition, Adventist prophetic authority, the prosperity gospel, Hebrew Israelite law-keeping, and any works-based “Christianity.”";
+  if (G[4]) G[4].out = "Presses: Islam, Judaism, Deism, Jehovah's Witnesses, Sikhism, Oneness Pentecostalism, Iglesia ni Cristo, Christadelphians.";
+  if (G[5]) G[5].out = "Eliminates: Deism, Judaism, Islam, Bahá'í, pluralism, Unitarian Universalism, Scientology, Rastafari, devotional Hinduism, Sikhism's lack of atonement.";
+  if (G[6]) G[6].out = "Presses groups that share the creed but differ on the gospel or on authority: Roman Catholic and Orthodox sacramental salvation and Tradition, Adventist prophetic authority, the prosperity gospel, progressive Christianity, Hebrew Israelite law-keeping, and any works-based “Christianity.”";
 
   /* ---------- New worldview cards ---------- */
   var add = [
@@ -24,7 +24,7 @@
       text: "Mary Baker Eddy's <em>Science and Health</em> (1875) teaches that God is All-in-all, Mind, and that matter, sin, sickness and death are unreal. But Genesis 1 calls the material world created and good, and the universe began (Axiom 2). If suffering is an illusion, whose mind is deceived? And Eddy wrote that Jesus' material blood was no more effective to cleanse from sin when it was shed than when it flowed in His veins, which denies the atonement the New Testament teaches.",
       reply: "“Healing proves it works.” People of every faith report healings; that doesn't prove sickness isn't real. Christian Scientists still die, as Jesus did, bodily." },
     { cat: "One Lord, many paths", name: "Devotional Hinduism (Vaishnava, Shaiva)", g: 5, ax: "10, 17, 20, 44",
-      text: "Many devoted Hindus worship one supreme, personal Lord, such as Krishna or Shiva, and Christians can honor that longing (Acts 17:27). But the avatar stories are mythic, not historical records with early sources, karma and rebirth remain with no one to pay the moral debt, and grace (bhakti) without atonement leaves justice unanswered.",
+      text: "Many devoted Hindus worship one supreme, personal Lord, such as Krishna (as in the Hare Krishna movement) or Shiva, and Christians can honor that longing (Acts 17:27). But the avatar stories are mythic, not historical records with early sources, karma and rebirth remain with no one to pay the moral debt, and grace (bhakti) without atonement leaves justice unanswered.",
       reply: "“Krishna is an avatar like Jesus.” Avatars appear again and again in mythic time; Jesus is a dated person with early sources, and He rose once for all (Axioms 17, 41)." },
     { cat: "New messiah", name: "Rastafari", g: 5, ax: "15, 17, 44",
       text: "Rastafari, which began in Jamaica in the 1930s, honors Ethiopia's Emperor Haile Selassie I (crowned 1930) as Jah, God incarnate or the returned Messiah. But Selassie was a devout Ethiopian Orthodox Christian who worshiped Jesus Christ, and he died in 1975. The New Testament's Messiah is the one who died and rose, and promised to return visibly (Acts 1:11).",
@@ -47,6 +47,24 @@
     { cat: "Another gospel", name: "Word of Faith / Prosperity Gospel", g: 6, ax: "12, 20, 47",
       text: "Most of its teachers affirm the Trinity and the resurrection. But they turn faith into a force that brings health and wealth through positive confession, and some call believers “little gods.” Jesus had nowhere to lay His head (Matthew 8:20), Paul left Trophimus sick (2 Timothy 4:20), and Paul warns about those who think godliness is a means of gain (1 Timothy 6:5–10).",
       reply: "“3 John 2 says God wants you to prosper.” It's a greeting, like “I hope you're well,” not a promise of wealth." },
+    { cat: "No God", name: "Satanism (Church of Satan, Satanic Temple)", g: 1, ax: "6, 9, 33",
+      text: "The main modern Satanist groups don't believe in a literal Satan: the Church of Satan (Anton LaVey, 1966) is atheistic and makes the self supreme, and the Satanic Temple (2013) is nontheistic and activist. So they face every problem atheism faces, plus one more: if nothing is objectively right, their tenets about compassion and justice have no binding force.",
+      reply: "“Satan is a symbol of rebellion against tyranny.” In Scripture he's a liar and murderer who enslaves (John 8:44); Jesus is the one who sets people free (John 8:36)." },
+    { cat: "Many gods", name: "Nation of Islam", g: 2, ax: "1, 11, 44",
+      text: "Teaches that Allah appeared in the person of W. D. Fard (around 1930) and that the original Black man is God, with white people created by a scientist named Yakub. A God who is a man, or many men, isn't the uncaused Creator. Mainstream Islam rejects these teachings too, and in 1975 most of the movement followed Warith Deen Mohammed into Sunni Islam.",
+      reply: "“Christianity is the slave master's religion.” Slaveholders twisted it; Black Christians, abolitionists and the civil rights movement used it to fight back, and Christianity was in Africa before Europe." },
+    { cat: "Dualism", name: "Gnosticism (ancient and revived)", g: 2, ax: "11, 12, 44",
+      text: "Teaches a hidden true God above an ignorant creator god who made the material world, a prison the soul escapes through secret knowledge. Two divine powers, one of them flawed, can't both be ultimate; the material world is good (Genesis 1:31); and the Gnostic texts date from the 2nd century onward, after the apostolic writings.",
+      reply: "“The church suppressed the real gospels.” The four Gospels were accepted by the mid-2nd century, before the church had any power. The Gnostic texts were rejected because they were late." },
+    { cat: "One god, no Trinity", name: "Christadelphians", g: 4, ax: "13, 14, 16",
+      text: "Teaches that Jesus didn't exist before His birth, that the Holy Spirit is God's power, and that the devil is a personification of sin. But Jesus shared the Father's glory before the world existed (John 17:5), came down from heaven (John 6:38), and all things were created through Him (Colossians 1:16).",
+      reply: "“The glory existed only in God's plan.” Jesus says He had it “with” the Father; and all things were made through Him (John 1:3), which requires that He existed." },
+    { cat: "All paths", name: "Unitarian Universalism", g: 5, ax: "8, 9, 45",
+      text: "Formed in 1961, with no required creed: members may be Christian, Buddhist, atheist or pagan. But contradictory beliefs, such as whether Jesus rose, can't all be true, and the worth of every person that UU rightly defends needs a foundation that “no view is true” can't supply.",
+      reply: "“We value the search, not the answer.” A search assumes there's something true to find." },
+    { cat: "Revised faith", name: "Progressive Christianity", g: 6, ax: "15, 17, 43",
+      text: "Keeps Christian language but treats Scripture as a human record to be edited by modern values, and some leaders (John Shelby Spong, Marcus Borg) treat the resurrection as a metaphor. Those who deny the bodily resurrection don't even pass Gate 5: “if Christ has not been raised, your faith is futile” (1 Corinthians 15:17). Jesus said Scripture cannot be broken (John 10:35).",
+      reply: "“We follow Jesus' teaching, not doctrines.” His teaching included His death and resurrection (Mark 8:31) and His definition of marriage from Genesis (Matthew 19:4–6)." },
     { cat: "Another gospel", name: "Hebrew Israelites", g: 6, ax: "20, 44, 45",
       text: "A family of movements teaching that Black people, Native Americans and Latinos are the true descendants of Israel, and that salvation comes through keeping the Law and belonging to Israel. Some camps also deny the Trinity or say other peoples can't be saved. But the apostles ruled that Gentile believers don't have to keep the Law of Moses (Acts 15), and salvation reaches “every nation, tribe, people and language” (Revelation 7:9).",
       reply: "“Deuteronomy 28:68 is the slave ships.” The verse says “to Egypt,” and Josephus records Jewish captives sent to Egypt after AD 70 (Jewish War 6.418)." }
@@ -59,6 +77,11 @@
     for (var j = 0; j < winIdx; j++) if (Q.worldviews[j].cat === w.cat) at = j + 1;
     Q.worldviews.splice(at, 0, w);
     winIdx++;
+  });
+
+  /* ---------- The winner includes many denominations ---------- */
+  Q.worldviews.forEach(function (x) {
+    if (x.win && x.text.indexOf("Baptist") === -1) x.text += " This includes Bible-believing Baptists, Methodists, Presbyterians, Lutherans, Anglicans, Pentecostals and nondenominational churches: their disagreements over baptism, predestination, spiritual gifts and the end times are in-house debates among people who share the gospel (see Christian Debates in the Q&amp;A).";
   });
 
   /* ---------- Why each fails ---------- */
@@ -168,6 +191,62 @@
     ["You're an Edomite, so you can't be saved.", "The Edomites were absorbed into the Jewish people around 125 BC, and Revelation 7:9 has every nation before the throne."],
     ["Jesus is Yahusha, and Jesus is pagan.", "His Greek name Iēsous is the same form the Septuagint uses for Joshua; it has nothing to do with Zeus."]
   ], [["Loud, rapid-fire street preaching.", "Stay calm, ask one question at a time, and acknowledge real historical injustice."]]);
+
+
+  R["Satanism (Church of Satan, Satanic Temple)"] = [
+    ["Atheism's debts", "No explanation for existence, mind or reason.", "1, 6, 7"],
+    ["Ethics without a ground", "Compassion and justice can't be binding if nothing is objectively right.", "9"],
+    ["Self as god", "Putting the self first gives no reason to care for others.", "33"]
+  ];
+  R["Nation of Islam"] = [
+    ["A man isn't the Creator", "A God who appeared as a man in Detroit isn't the uncaused source of the universe.", "1, 11"],
+    ["Rejected by Islam itself", "Mainstream Islam says God never becomes a man and Muhammad was the last prophet.", "45"],
+    ["One human family", "God made all peoples from one ancestor (Acts 17:26).", "9, 30"]
+  ];
+  R["Gnosticism (ancient and revived)"] = [
+    ["Two gods can't both be ultimate", "A flawed creator under a higher God isn't the Creator.", "11"],
+    ["Creation is good", "Matter isn't a prison; God made it and called it good.", "12"],
+    ["Late texts", "Gnostic writings come after the apostolic ones.", "44"]
+  ];
+  R["Christadelphians"] = [
+    ["Jesus existed before creation", "He shared the Father's glory before the world (John 17:5).", "16"],
+    ["The Creator is the Son", "All things were made through Him (Colossians 1:16).", "14, 16"],
+    ["Love before creation", "God was love before He made anyone.", "13"]
+  ];
+  R["Unitarian Universalism"] = [
+    ["Contradictions can't all be true", "Jesus rose or didn't; both can't be true.", "45"],
+    ["Worth needs a foundation", "Human dignity needs more than preference.", "9, 30"],
+    ["“No creed” is a creed", "It's a claim about truth that excludes others.", "8"]
+  ];
+  R["Progressive Christianity"] = [
+    ["Denies what the apostles staked their lives on", "The resurrection was preached as a public event.", "17, 43"],
+    ["The reader becomes the authority", "Editing Scripture by modern values leaves nothing that can correct us.", "15"],
+    ["Late revisions", "Its revisions come 1,900 years after the sources.", "44"]
+  ];
+  w("Satanism (Church of Satan, Satanic Temple)", [
+    ["We're just atheists with a symbol.", "Then every argument for God applies, and you've chosen the Bible's figure of deception as your emblem."],
+    ["Religion causes harm; we fight it.", "Where Christians have done harm, they broke Jesus' commands. Jesus commanded love of enemies."]
+  ], [["Provocation for attention.", "Stay calm and answer the argument, not the shock."]]);
+  w("Nation of Islam", [
+    ["Black people are the original people of God.", "All peoples come from one ancestor and bear God's image (Genesis 1:27; Acts 17:26)."],
+    ["Christianity was used to enslave us.", "And it was used to free people: abolitionists and the civil rights movement drew on Scripture."]
+  ], [["Shifting to injustice when theology is questioned.", "Acknowledge the injustice fully, then return to who God is."]]);
+  w("Gnosticism (ancient and revived)", [
+    ["The Gospel of Thomas is as old as the Gospels.", "Most scholars date it to the 2nd century; a minority argue some sayings are earlier. It has no narrative of Jesus' death and resurrection."],
+    ["Secret knowledge frees the soul.", "Jesus taught openly (John 18:20) and offered salvation to everyone, not an elite."]
+  ], [["Appealing to “suppressed” texts.", "Ask for dates and sources. The four Gospels are earlier."]]);
+  w("Christadelphians", [
+    ["Preexistence is a pagan Greek idea.", "John's Gospel and Paul's letters teach it in Jewish terms (John 1:1; Philippians 2:6)."],
+    ["Satan is just our own sin.", "Jesus spoke with Satan in the wilderness and called him a murderer from the beginning (John 8:44)."]
+  ], [["Careful Bible study habits.", "Match them: read John 1, 6, 8 and 17 slowly together."]]);
+  w("Unitarian Universalism", [
+    ["All religions are paths up the same mountain.", "Paths that contradict at the summit can't all arrive there (Axiom 45)."],
+    ["We focus on deeds, not creeds.", "Deeds need a reason they're good. That's a belief."]
+  ], [["Kindness and openness.", "Be equally kind, and ask what they believe about Jesus' resurrection."]]);
+  w("Progressive Christianity", [
+    ["The Bible was written by fallible people.", "Jesus treated Scripture as God's word (John 10:35). If He's Lord, His view of Scripture matters."],
+    ["We're just following love.", "Love in the Bible is defined by God, including His commands (John 14:15)."]
+  ], [["Using Christian words with new meanings.", "Ask directly: did Jesus' body leave the tomb?"]]);
 
   /* ---------- Stress-tests for the new groups ---------- */
   function step(t, ax, q, ask, x, back) { return { t: t, ax: ax, q: q, ask: ask, x: x, back: back }; }

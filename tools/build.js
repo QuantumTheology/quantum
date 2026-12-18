@@ -37,10 +37,10 @@ const gStart = appSrc.indexOf("var GLOSSARY = ["), gEnd = appSrc.indexOf("];", g
 const gctx = {}; vm.runInNewContext(appSrc.slice(gStart, gEnd).replace("var GLOSSARY", "GLOSSARY"), gctx);
 const GLOSS = gctx.GLOSSARY.concat(Q.glossExtra || []).map(g => ({ term: g[0], aliases: g[1], group: g[2], def: g[3] }));
 const QA_CATS = [["sci", "Science"], ["god", "God & Logic"], ["mor", "Morality & Evil"], ["bib", "Bible & History"],
-  ["con", "Bible Contradictions"], ["jes", "Jesus & Resurrection"], ["isl", "Islam"], ["jud", "Judaism"], ["rel", "Other Religions"], ["chu", "Catholic & Church"], ["trend", "Trending Online"], ["hard", "Hard Questions"]];
+  ["con", "Bible Contradictions"], ["jes", "Jesus & Resurrection"], ["isl", "Islam"], ["jud", "Judaism"], ["rel", "Other Religions"], ["chu", "Catholic & Church"], ["den", "Christian Debates"], ["trend", "Trending Online"], ["hard", "Hard Questions"]];
 const CAT = Object.fromEntries(QA_CATS);
 const CAT_SLUG = { sci: "science", god: "god-and-logic", mor: "morality-and-evil", bib: "bible-and-history", con: "bible-contradictions",
-  jes: "jesus-and-resurrection", isl: "islam-questions", jud: "judaism-questions", rel: "other-religions", chu: "catholic-and-church", trend: "trending-online", hard: "hard-questions" };
+  jes: "jesus-and-resurrection", isl: "islam-questions", jud: "judaism-questions", rel: "other-religions", chu: "catholic-and-church", den: "christian-debates", trend: "trending-online", hard: "hard-questions" };
 const STR = { strong: "Lead with this", medium: "Good support", contested: "Handle with care" };
 
 /* ---------- helpers ---------- */
