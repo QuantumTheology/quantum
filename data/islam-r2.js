@@ -5,6 +5,24 @@
 (function () {
   var Q = window.QT = window.QT || {};
   var R = [
+    ["“Icons are just pictures, like a photo of a loved one.", [
+      ["We don't worship icons. We venerate them, meaning respect. The Second Council of Nicaea (787) made that distinction.",
+       "Exodus 20:5 doesn't say 'bow down to them as God.' It says 'you shall not bow down to them or serve them.' The command is about the bowing. Peter refused a bow out of respect (Acts 10:26), and the angel refused John's bow (Revelation 22:9). Respect was the very thing refused, and Scripture gives no example of God's people bowing to images for honor. The distinction is also a 787 innovation, centuries after the commandment."],
+      ["Honor given to an icon passes to the saint it shows, as Basil taught.",
+       "Scripture never says honor to a picture is credited to the person pictured. The honor the Bible describes goes to God, and to people through love and obedience. If the honor really reached the saint, the prayers and candles would need no image at all. The image is the step the commandment forbids."]
+    ]],
+    ["“‘This is my body’ (Matthew 26:26) means the bread is Jesus' body.", [
+      ["Jesus said 'this is my blood of the covenant' too. Why read one word as figurative and not the other?",
+       "Fair question, and Protestants don't read every word figuratively. The difference is in the genre and context: Jesus also said 'I am the vine' and 'I am the door' (John 15:1; 10:9), and the Lord's Supper is introduced as a memorial (Luke 22:19, 'do this in remembrance of me'). Those are signs and memory, which are consistent with the sign reading. Catholics answer that the words are plain literal claims. Name the real question: is a sign of Christ's body given for us the same as a change in substance?"]
+    ]],
+    ["“Matthew 16:18 says ‘You are Peter, and on this rock I will build my church.’", [
+      ["Peter's name Petros and 'rock' petra make a pun. That shows Jesus meant Peter.",
+       "Concede the pun, and that Peter is named first and given something special. But 'rock' can be the confession, Christ, or the apostles as a group, and Matthew 18:18 gives the same binding and loosing to all of them. The pun shows Peter is one of the foundations, not that his office was passed to successors."]
+    ]],
+    ["“The keys mean Peter had the leadership of the church, and that became the papal office.”", [
+      ["Peter's successors are the bishops of Rome. The keys passed with the office, as the Catholic church holds.",
+       "The succession is what has to be shown, not assumed. The early evidence shows Rome honored and a leader among bishops, but Cyprian (around 251) treated all bishops as sharing one episcopate, and the supreme jurisdiction and infallibility were defined only in 1870. Ask the Catholic to show, from the first four centuries, a bishop of Rome claiming universal jurisdiction and the other bishops accepting it."]
+    ]],
     ["“There are many theories about the crucifixion:", [
       ["Basilides, a 2nd-century Christian, taught that Simon of Cyrene was crucified instead of Jesus. So the idea is early.",
        "Basilides was a Gnostic teacher, and our report of him comes from Irenaeus (Against Heresies 1.24.4) around AD 180. In that account Jesus takes Simon's form and stands by laughing at those crucifying the wrong man. That comes from Gnostic belief that the true Christ couldn't really suffer in a physical body, not from historical evidence, and it appears about a century after the earliest sources. Islam rejects Gnostic theology anyway. And even Basilides agrees that a crucifixion took place and that it looked like Jesus to everyone there."],
@@ -82,7 +100,7 @@
   ];
   R.forEach(function (r) {
     for (var i = 0; i < Q.qa.length; i++) {
-      if (Q.qa[i].c === "isl" && Q.qa[i].q.indexOf(r[0]) === 0) { Q.qa[i].r2 = r[1]; return; }
+      if (Q.qa[i].q.indexOf(r[0]) === 0) { Q.qa[i].r2 = r[1]; return; }
     }
     if (typeof console !== "undefined") console.warn("islam-r2: no match for " + r[0]);
   });
