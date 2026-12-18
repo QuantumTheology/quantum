@@ -465,20 +465,46 @@
       return { verses: d.verses.map(function (v) { return { n: v.verse, t: v.text }; }), note: tr === "web" ? "World English Bible (public domain)" : "King James Version (public domain)" };
     });
   }
+  /* Qur'an text: Saheeh International (the translation most English-speaking Muslims use).
+     One request per reference to api.alquran.cloud, with api.quran.com as a backup.
+     A whole-surah reference shows its opening verses; long ranges show the first 15. */
+  var QMAX = 15;
+  function cleanQ(t) { return String(t).replace(/<sup[^>]*>.*?<\/sup>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); }
   function loadQuran(ref) {
     var p = dash(ref).split(":");
     var s = parseInt(p[0], 10);
-    if (!p[1]) return Promise.reject(new Error("whole surah"));
-    var r = p[1].split("-"), a = parseInt(r[0], 10), b = r[1] ? parseInt(r[1], 10) : a;
-    if (!(s > 0 && a > 0 && b >= a && b - a < 15)) return Promise.reject(new Error("range"));
-    var jobs = [];
-    for (var i = a; i <= b; i++) {
-      jobs.push(fetchJSON("https://api.alquran.cloud/v1/ayah/" + s + ":" + i + "/en.sahih").then(function (d) {
-        if (!d || !d.data || !d.data.text) throw new Error("bad ayah");
-        return { n: d.data.numberInSurah, t: d.data.text };
-      }));
+    if (!(s >= 1 && s <= 114)) return Promise.reject(new Error("surah"));
+    var whole = !p[1], r = whole ? ["1"] : p[1].split("-");
+    var a = parseInt(r[0], 10), b = r[1] ? parseInt(r[1], 10) : a;
+    if (whole) b = a + 6;
+    if (!(a > 0 && b >= a)) return Promise.reject(new Error("range"));
+    var cut = b - a + 1 > QMAX;
+    if (cut) b = a + QMAX - 1;
+    var n = b - a + 1;
+    function done(verses) {
+      if (!verses.length) throw new Error("empty");
+      var note = "Saheeh International translation";
+      if (whole) note = "Opening verses of Surah " + s + ". " + note;
+      else if (cut) note = "First " + verses.length + " verses shown. " + note;
+      return { verses: verses, note: note };
     }
-    return Promise.all(jobs).then(function (verses) { return { verses: verses, note: "Saheeh International translation" }; });
+    function primary() {
+      return fetchJSON("https://api.alquran.cloud/v1/surah/" + s + "/en.sahih?offset=" + (a - 1) + "&limit=" + n).then(function (d) {
+        var list = d && d.data && d.data.ayahs;
+        if (!list || !list.length) throw new Error("bad surah");
+        return done(list.map(function (v) { return { n: v.numberInSurah, t: cleanQ(v.text) }; }));
+      });
+    }
+    function backup() {
+      var jobs = [];
+      for (var i = a; i <= b; i++) jobs.push(fetchJSON("https://api.quran.com/api/v4/verses/by_key/" + s + ":" + i + "?translations=20").then(function (d) {
+        var v = d && d.verse, tr = v && v.translations && v.translations[0];
+        if (!tr) throw new Error("bad ayah");
+        return { n: v.verse_number, t: cleanQ(tr.text) };
+      }));
+      return Promise.all(jobs).then(done);
+    }
+    return primary().catch(backup);
   }
   function openVerse(a) {
     var kind = a.getAttribute("data-verse"), ref = a.getAttribute("data-ref"), href = a.href;

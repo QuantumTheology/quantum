@@ -2,7 +2,7 @@
    Offline mode: the archive works with no signal after the first visit.
    - Pages: network first, falling back to the saved copy.
    - Scripts, styles, fonts, images: served from the cache, refreshed in the background.
-   - Bible chapters from bible-api.com: saved once read, so they work offline too. */
+   - Bible chapters and Qur'an verses: saved once read, so they work offline too. */
 "use strict";
 var VERSION = "qt-__VERSION__";
 var ASSETS = __ASSETS__;
@@ -31,7 +31,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   var sameOrigin = url.origin === self.location.origin;
-  var bible = url.hostname === "bible-api.com";
+  var bible = url.hostname === "bible-api.com" || url.hostname === "api.alquran.cloud" || url.hostname === "api.quran.com";
   if (!sameOrigin && !bible) return;
 
   if (req.mode === "navigate") {
